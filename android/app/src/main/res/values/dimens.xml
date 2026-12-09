@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_margin">16dp</dimen>
+    <dimen name="card_margin">10dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="section_spacing">24dp</dimen>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_md">16dp</dimen>
+    <dimen name="space_lg">24dp</dimen>
+    <dimen name="space_xl">32dp</dimen>
+    <dimen name="radius_sm">8dp</dimen>
+    <dimen name="radius_md">12dp</dimen>
+    <dimen name="radius_lg">16dp</dimen>
+    <dimen name="radius_xl">24dp</dimen>
+    <dimen name="button_min_height">52dp</dimen>
+    <dimen name="field_min_height">48dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="avatar_size">64dp</dimen>
+    <dimen name="gutter_xs">4dp</dimen>
+    <dimen name="gutter_sm">8dp</dimen>
+    <dimen name="gutter_md">16dp</dimen>
+    <dimen name="gutter_lg">24dp</dimen>
+    <dimen name="gutter_xl">32dp</dimen>
+    <dimen name="section">40dp</dimen>
+    <dimen name="page_margin">16dp</dimen>
+    <dimen name="radius_full">999dp</dimen>
+    <dimen name="button_height">52dp</dimen>
+</resources>

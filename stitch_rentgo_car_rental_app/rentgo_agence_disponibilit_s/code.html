@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RentGo — Admin : Disponibilités</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0F294A',
+        'brand-blue': '#2563EB',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'info': '#1D4ED8',
+        'on-info': '#FFFFFF',
+        'info-container': '#DBEAFE',
+        'on-info-container': '#1E3A8A',
+        'light-primary': '#00142F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F294A',
+        'light-on-primary-container': '#D5E3FF',
+        'light-secondary': '#0051D5',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DBE1FF',
+        'light-on-secondary-container': '#00174B',
+        'light-tertiary': '#230F00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCC0',
+        'light-on-tertiary-container': '#492904',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF9FC',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FAF9FC',
+        'light-surface-dim': '#DBD9DD',
+        'light-surface-bright': '#FAF9FC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3F6',
+        'light-surface-container': '#EFEDF1',
+        'light-surface-container-high': '#E9E7EB',
+        'light-surface-container-highest': '#E3E2E5',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#E0E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2F3033',
+        'light-inverse-on-surface': '#F2F0F3',
+        'light-inverse-primary': '#B0C8F1',
+        'dark-primary': '#B0C8F1',
+        'dark-on-primary': '#183152',
+        'dark-primary-container': '#0F294A',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#B4C5FF',
+        'dark-on-secondary': '#002A78',
+        'dark-secondary-container': '#0053DB',
+        'dark-on-secondary-container': '#EEF0FF',
+        'dark-tertiary': '#F2BC8B',
+        'dark-on-tertiary': '#492904',
+        'dark-tertiary-container': '#402100',
+        'dark-on-tertiary-container': '#FFDCC0',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E5',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1B1B1E',
+        'dark-surface-container': '#1F2022',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343537',
+        'dark-on-surface': '#E3E2E5',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9199',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E3E2E5',
+        'dark-inverse-on-surface': '#2F3033',
+        'dark-inverse-primary': '#485F83',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Sticky Admin Header -->
+    <header class="sticky top-0 z-20 bg-light-primary text-light-on-primary px-gutter-md py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="w-8 h-8 rounded-md bg-light-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px] text-light-on-secondary" aria-hidden="true">admin_panel_settings</span>
+        </span>
+        <div>
+          <h1 class="font-headline text-title-lg text-light-on-primary" data-design-text-token="title-lg">Espace Agence</h1>
+          <p class="font-label text-label-md text-light-on-primary-container" data-design-text-token="label-md">Karim Mansouri · Admin</p>
+        </div>
+      </div>
+      <a href="../catalogue-voitures/CatalogueVoitures.html" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-light-primary-container text-light-on-primary font-label text-label-md">
+        <span class="material-symbols-outlined text-[16px]" aria-hidden="true">storefront</span>
+        <span data-design-text-token="label-md">Catalogue</span>
+      </a>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- KPIs Summary Grid -->
+      <section aria-label="Indicateurs agence" class="grid grid-cols-4 gap-gutter-sm">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2.5 text-center">
+          <p class="font-headline text-title-lg text-light-primary tabular-nums" data-design-text-token="title-lg">12</p>
+          <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Flotte</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2.5 text-center">
+          <p class="font-headline text-title-lg text-warning tabular-nums" data-design-text-token="title-lg">4</p>
+          <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Attente</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2.5 text-center">
+          <p class="font-headline text-title-lg text-light-secondary tabular-nums" data-design-text-token="title-lg">5</p>
+          <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Louées</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-2.5 text-center">
+          <p class="font-headline text-title-lg text-success tabular-nums" data-design-text-token="title-lg">7</p>
+          <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Libres</p>
+        </div>
+      </section>
+
+      <!-- Tabs: Calendrier | Clients | Disponibilités (Active) -->
+      <nav aria-label="Vues administrateur" class="grid grid-cols-3 gap-1 p-1 rounded-md bg-light-surface-container">
+        <a href="../dashboard-admin/DashboardAdmin.html" class="py-2 px-2 rounded text-center text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface">
+          <span data-design-text-token="label-md">Calendrier</span>
+        </a>
+        <a href="../admin-clients/AdminClients.html" class="py-2 px-2 rounded text-center text-light-on-surface-variant font-label text-label-md hover:text-light-on-surface">
+          <span data-design-text-token="label-md">Clients</span>
+        </a>
+        <a href="../admin-disponibilites/AdminDisponibilites.html" aria-current="page" class="py-2 px-2 rounded text-center bg-light-surface-container-lowest text-light-primary font-label text-label-md">
+          <span data-design-text-token="label-md">Disponibilités</span>
+        </a>
+      </nav>
+
+      <!-- Status Filter Chips -->
+      <section aria-label="Filtrer la flotte" class="flex items-center gap-gutter-sm overflow-x-auto pb-1">
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">Toutes (4)</span>
+        </button>
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">Disponibles</span>
+        </button>
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">Louées</span>
+        </button>
+        <button type="button" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant font-label text-label-md shrink-0">
+          <span data-design-text-token="label-md">Maintenance</span>
+        </button>
+      </section>
+
+      <!-- Fleet Availability Cards -->
+      <section aria-label="Disponibilité rapide de la flotte" class="flex flex-col gap-gutter-md">
+
+        <!-- Vehicle 1: Louée -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBRmch-HbK6lmHz6zvUB8k5h-RZyz9sY6aSA7LJdPeAQmfDzxoQ-JjjDCCEIlmbXyCFhXYORzyGPcHr58HjZ5HEN-zDbdQ_JHNOuX9JOE7krHebTAp4YJaxK1iTKgQ0HuIkU7E_GvM2sLr0QqWt3cUdVSxcWt4qY7U8O9po08-JNlBaR9US51gNoxr8Q3z1ZdiGmsTpMUkGL3Q-oL1Mw37HCTY8M922acDKnVUk0_4WEwt46pohWloQYA" alt="Peugeot 3008" class="w-20 h-14 rounded-md object-cover shrink-0">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Peugeot 3008</h2>
+                <span class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-md" data-design-text-token="label-md">Louée</span>
+              </div>
+              <p class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">240 TUN 7701 · 240 TND/j</p>
+            </div>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Avec Amine Trabelsi · Retour prévu le 05/12 à 10h00</p>
+          <footer class="flex items-center gap-gutter-sm pt-2 border-t border-light-outline-variant">
+            <button type="button" class="flex-1 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md">
+              <span data-design-text-token="label-md">Enregistrer le retour</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Vehicle 2: Disponible -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCHh48Ma0vpaHx1a8XCVc6tOO90DIcK3j8k-BitSn0vPcxe_iPYp_h-TlhcY6UXzbnCByDlgX0q1uKYxES66N7kL8YKAB206TYLx7QlQktEdAVCfdq_BWk-PPqscuv2SU20l5YjwQDTzRWwgtt1iqEqzNfLNzOpnxSuH1rg8Ybf74Jgo6gAlnT83-1cL230NBD7lmewlgiNvVCAFs_zi3HL-pLSYnW1oP0CHVjjx8lppLQZg" alt="Renault Clio 5" class="w-20 h-14 rounded-md object-cover shrink-0">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Renault Clio 5</h2>
+                <span class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Disponible</span>
+              </div>
+              <p class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">238 TUN 1042 · 110 TND/j</p>
+            </div>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant tabular-nums" data-design-text-token="body-md">Prochaine réservation : 11/12 (en attente)</p>
+          <footer class="flex items-center gap-gutter-sm pt-2 border-t border-light-outline-variant">
+            <button type="button" class="flex-1 py-2 rounded-md bg-light-secondary text-light-on-secondary font-label text-label-md">
+              <span data-design-text-token="label-md">Démarrer location</span>
+            </button>
+            <button type="button" class="px-3 py-2 rounded-md border border-light-outline-variant text-light-on-surface font-label text-label-md">
+              <span data-design-text-token="label-md">Désactiver</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Vehicle 3: Disponible -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBMP2YGuXkT1IuNbgQSoXdwprvPIS-E9tN0dPhVy5iAymOv4D7xFMCuN9-4R_2aP0GYmkiS_EAXNy_m_EHwOYMtB3O9kYnmO1rmoYTzWLtlHVA2e_YOmlGhAv_id-GO53gwpISqwLADCXZRzFh-ld3hpq-_q1JmuiRPV1z7GX92qei3n1uoKmTaaiEpTM-BxAjKmFSkpfpP58HRuebFkbd2F1bVU_xVgBUv_AQoi-V-8beAvfA" alt="Dacia Sandero Stepway" class="w-20 h-14 rounded-md object-cover shrink-0">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Dacia Sandero</h2>
+                <span class="shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Disponible</span>
+              </div>
+              <p class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">239 TUN 3310 · 120 TND/j</p>
+            </div>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Libre immédiatement · Aucune réservation</p>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Navigation -->
+    <nav aria-label="Navigation principale" class="sticky bottom-0 z-20 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-2 grid grid-cols-3 gap-gutter-xs">
+      <a href="../catalogue-voitures/CatalogueVoitures.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">directions_car</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Voitures</span>
+      </a>
+      <a href="../dashboard-client/DashboardClient.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">calendar_month</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Mon Espace</span>
+      </a>
+      <a href="../dashboard-admin/DashboardAdmin.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-light-secondary">
+        <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">admin_panel_settings</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Admin</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

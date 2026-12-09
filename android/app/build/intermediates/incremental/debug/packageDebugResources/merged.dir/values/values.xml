@@ -1,0 +1,822 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="category_filters">
+        <item>Tous</item>
+        <item>Économique</item>
+        <item>Compact</item>
+        <item>SUV</item>
+        <item>Luxe</item>
+        <item>Utilitaire</item>
+    </string-array>
+    <string-array name="city_entries">
+        <item>Tunis</item>
+        <item>Ariana</item>
+        <item>Ben Arous</item>
+        <item>Manouba</item>
+        <item>Bizerte</item>
+        <item>Nabeul</item>
+        <item>Sousse</item>
+        <item>Monastir</item>
+        <item>Mahdia</item>
+        <item>Sfax</item>
+        <item>Kairouan</item>
+        <item>Gabès</item>
+        <item>Gafsa</item>
+        <item>Tozeur</item>
+        <item>Medenine</item>
+    </string-array>
+    <string-array name="fuels">
+        <item>Essence</item>
+        <item>Diesel</item>
+        <item>Hybride</item>
+        <item>Électrique</item>
+    </string-array>
+    <string-array name="governorate_entries">
+        <item>Ariana</item>
+        <item>Béja</item>
+        <item>Ben Arous</item>
+        <item>Bizerte</item>
+        <item>Gabès</item>
+        <item>Gafsa</item>
+        <item>Jendouba</item>
+        <item>Kairouan</item>
+        <item>Kasserine</item>
+        <item>Kébili</item>
+        <item>Le Kef</item>
+        <item>Mahdia</item>
+        <item>Manouba</item>
+        <item>Medenine</item>
+        <item>Monastir</item>
+        <item>Nabeul</item>
+        <item>Sfax</item>
+        <item>Sidi Bouzid</item>
+        <item>Siliana</item>
+        <item>Sousse</item>
+        <item>Tataouine</item>
+        <item>Tozeur</item>
+        <item>Tunis</item>
+        <item>Zaghouan</item>
+    </string-array>
+    <string-array name="region_entries">
+        <item>Grand Tunis</item>
+        <item>Nord-Est</item>
+        <item>Nord-Ouest</item>
+        <item>Centre</item>
+        <item>Centre-Est</item>
+        <item>Sud-Est</item>
+        <item>Sud-Ouest</item>
+    </string-array>
+    <string-array name="reservation_status_filters">
+        <item>Tous</item>
+        <item>En attente</item>
+        <item>Confirmée</item>
+        <item>Refusée</item>
+        <item>Annulée</item>
+        <item>En cours</item>
+        <item>Terminée</item>
+    </string-array>
+    <string-array name="transmissions">
+        <item>Manuelle</item>
+        <item>Automatique</item>
+    </string-array>
+    <string-array name="vehicle_categories">
+        <item>Économique</item>
+        <item>Compact</item>
+        <item>SUV</item>
+        <item>Luxe</item>
+        <item>Utilitaire</item>
+    </string-array>
+    <color name="accent">@color/light_secondary</color>
+    <color name="accent_amber">@color/warning</color>
+    <color name="accent_amber_light">@color/warning_container</color>
+    <color name="accent_light">@color/light_secondary_container</color>
+    <color name="background">@color/light_background</color>
+    <color name="black">#000000</color>
+    <color name="blue_100">@color/light_secondary_container</color>
+    <color name="blue_50">@color/light_surface_container_low</color>
+    <color name="blue_500">@color/light_secondary</color>
+    <color name="brand_blue">#2563EB</color>
+    <color name="brand_navy">#0F294A</color>
+    <color name="divider">@color/light_outline_variant</color>
+    <color name="error">#BA1A1A</color>
+    <color name="error_container">#FFDAD6</color>
+    <color name="info">#1D4ED8</color>
+    <color name="info_container">#DBEAFE</color>
+    <color name="light_background">#FAF9FC</color>
+    <color name="light_error">#BA1A1A</color>
+    <color name="light_error_container">#FFDAD6</color>
+    <color name="light_inverse_on_surface">#F2F0F3</color>
+    <color name="light_inverse_primary">#B0C8F1</color>
+    <color name="light_inverse_surface">#2F3033</color>
+    <color name="light_on_background">#1B1B1E</color>
+    <color name="light_on_error">#FFFFFF</color>
+    <color name="light_on_error_container">#93000A</color>
+    <color name="light_on_primary">#FFFFFF</color>
+    <color name="light_on_primary_container">#D5E3FF</color>
+    <color name="light_on_secondary">#FFFFFF</color>
+    <color name="light_on_secondary_container">#00174B</color>
+    <color name="light_on_surface">#1B1B1E</color>
+    <color name="light_on_surface_variant">#44474E</color>
+    <color name="light_on_tertiary">#FFFFFF</color>
+    <color name="light_on_tertiary_container">#492904</color>
+    <color name="light_outline">#74777F</color>
+    <color name="light_outline_variant">#C4C6CF</color>
+    <color name="light_primary">#00142F</color>
+    <color name="light_primary_container">#0F294A</color>
+    <color name="light_secondary">#0051D5</color>
+    <color name="light_secondary_container">#DBE1FF</color>
+    <color name="light_surface">#FAF9FC</color>
+    <color name="light_surface_bright">#FAF9FC</color>
+    <color name="light_surface_container">#EFEDF1</color>
+    <color name="light_surface_container_high">#E9E7EB</color>
+    <color name="light_surface_container_highest">#E3E2E5</color>
+    <color name="light_surface_container_low">#F5F3F6</color>
+    <color name="light_surface_container_lowest">#FFFFFF</color>
+    <color name="light_surface_dim">#DBD9DD</color>
+    <color name="light_surface_variant">#E0E2EB</color>
+    <color name="light_tertiary">#230F00</color>
+    <color name="light_tertiary_container">#FFDCC0</color>
+    <color name="navy">@color/brand_navy</color>
+    <color name="navy_700">@color/info</color>
+    <color name="navy_800">@color/brand_navy</color>
+    <color name="navy_900">@color/brand_navy</color>
+    <color name="navy_dark">@color/light_primary</color>
+    <color name="on_error_container">#93000A</color>
+    <color name="on_info_container">#1E3A8A</color>
+    <color name="on_success_container">#14532D</color>
+    <color name="on_warning_container">#78350F</color>
+    <color name="ripple_light">#1A0051D5</color>
+    <color name="status_active">@color/info</color>
+    <color name="status_available">@color/success</color>
+    <color name="status_bg_active">@color/info_container</color>
+    <color name="status_bg_cancelled">@color/light_surface_container_high</color>
+    <color name="status_bg_completed">@color/success_container</color>
+    <color name="status_bg_confirmed">@color/info_container</color>
+    <color name="status_bg_pending">@color/warning_container</color>
+    <color name="status_bg_rejected">@color/error_container</color>
+    <color name="status_completed">@color/success</color>
+    <color name="status_confirmed">@color/info</color>
+    <color name="status_pending">@color/warning</color>
+    <color name="status_unavailable">@color/error</color>
+    <color name="success">#15803D</color>
+    <color name="success_container">#DCFCE7</color>
+    <color name="surface">@color/light_surface_container_lowest</color>
+    <color name="surface_alt">@color/light_surface_container_low</color>
+    <color name="text_hint">@color/light_outline</color>
+    <color name="text_primary">@color/light_on_surface</color>
+    <color name="text_secondary">@color/light_on_surface_variant</color>
+    <color name="warning">#B45309</color>
+    <color name="warning_container">#FEF3C7</color>
+    <color name="white">@color/light_surface_container_lowest</color>
+    <dimen name="avatar_size">64dp</dimen>
+    <dimen name="button_height">52dp</dimen>
+    <dimen name="button_min_height">52dp</dimen>
+    <dimen name="card_margin">10dp</dimen>
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="field_min_height">48dp</dimen>
+    <dimen name="gutter_lg">24dp</dimen>
+    <dimen name="gutter_md">16dp</dimen>
+    <dimen name="gutter_sm">8dp</dimen>
+    <dimen name="gutter_xl">32dp</dimen>
+    <dimen name="gutter_xs">4dp</dimen>
+    <dimen name="icon_size">24dp</dimen>
+    <dimen name="page_margin">16dp</dimen>
+    <dimen name="radius_full">999dp</dimen>
+    <dimen name="radius_lg">16dp</dimen>
+    <dimen name="radius_md">12dp</dimen>
+    <dimen name="radius_sm">8dp</dimen>
+    <dimen name="radius_xl">24dp</dimen>
+    <dimen name="screen_margin">16dp</dimen>
+    <dimen name="section">40dp</dimen>
+    <dimen name="section_spacing">24dp</dimen>
+    <dimen name="space_lg">24dp</dimen>
+    <dimen name="space_md">16dp</dimen>
+    <dimen name="space_sm">8dp</dimen>
+    <dimen name="space_xl">32dp</dimen>
+    <dimen name="space_xs">4dp</dimen>
+    <string name="accept_confirm">Accepter cette demande ? Le véhicule sera bloqué sur ces dates.</string>
+    <string name="accept_conflict_hint">Ce véhicule vient d\'être réservé sur cette période.</string>
+    <string name="account_active">Actif</string>
+    <string name="account_control_title">Contrôle des comptes</string>
+    <string name="account_no_results">Aucun compte trouvé.</string>
+    <string name="account_reactivate">Réactiver</string>
+    <string name="account_reactivated_success">Compte réactivé.</string>
+    <string name="account_reason_hint">Motif obligatoire</string>
+    <string name="account_reason_required">Le motif est obligatoire.</string>
+    <string name="account_role_admin">ADMIN</string>
+    <string name="account_role_client">CLIENT</string>
+    <string name="account_scope_admins">Admins</string>
+    <string name="account_scope_all">Tous</string>
+    <string name="account_scope_clients">Clients</string>
+    <string name="account_scope_suspended">Suspendus</string>
+    <string name="account_search_hint">Rechercher nom, e-mail, téléphone…</string>
+    <string name="account_suspend">Suspendre</string>
+    <string name="account_suspend_message">Saisissez le motif. Les sessions actives seront révoquées.</string>
+    <string name="account_suspend_title">Suspendre le compte</string>
+    <string name="account_suspended">Suspendu</string>
+    <string name="account_suspended_at">Suspendu le %1$s</string>
+    <string name="account_suspended_reason">Motif : %1$s</string>
+    <string name="account_suspended_success">Compte suspendu.</string>
+    <string name="active">Actif</string>
+    <string name="add_photo">Ajouter des photos</string>
+    <string name="add_vehicle">Ajouter une voiture</string>
+    <string name="admin_access_denied">Accès administrateur refusé.</string>
+    <string name="admin_access_hint">Accès refusé côté serveur si le compte n\'est pas administrateur.</string>
+    <string name="admin_active_count">En cours</string>
+    <string name="admin_calendar_title">Calendrier des réservations</string>
+    <string name="admin_cars_count">Véhicules</string>
+    <string name="admin_confirmed_count">Confirmées</string>
+    <string name="admin_credentials_required">Renseignez votre identifiant et votre mot de passe.</string>
+    <string name="admin_dashboard_title">Tableau de bord</string>
+    <string name="admin_login_headline">Accès réservé à l\'équipe RentGo.</string>
+    <string name="admin_login_subtitle">Identifiant et mot de passe de l\'agence.</string>
+    <string name="admin_login_title">Espace agence</string>
+    <string name="admin_note_label">Note de l\'agence</string>
+    <string name="admin_pending_count">En attente</string>
+    <string name="admin_photos_title">Photos du véhicule</string>
+    <string name="admin_rentals_title">Locations</string>
+    <string name="admin_reservations_title">Réservations</string>
+    <string name="admin_see_requests">Voir les demandes</string>
+    <string name="admin_tab_dashboard">Tableau</string>
+    <string name="admin_tab_requests">Demandes</string>
+    <string name="admin_today">Aujourd\'hui · %1$s</string>
+    <string name="admin_vehicle_form_title">Véhicule</string>
+    <string name="admin_vehicles_title">Voitures</string>
+    <string name="admin_welcome">Bienvenue dans l\'espace agence</string>
+    <string name="agency_address_hint">Adresse</string>
+    <string name="agency_contact_missing">Ce numéro n\'est pas renseigné par l\'agence.</string>
+    <string name="agency_email_hint">E-mail</string>
+    <string name="agency_info_section">Informations</string>
+    <string name="agency_location">%1$s · %2$s</string>
+    <string name="agency_name">RentGo</string>
+    <string name="agency_name_hint">Nom de l\'agence</string>
+    <string name="agency_partner">Votre agence</string>
+    <string name="agency_saved">Paramètres de l\'agence enregistrés.</string>
+    <string name="agency_settings_title">Paramètres agence</string>
+    <string name="agency_tagline">Louez la voiture idéale, simplement.</string>
+    <string name="agency_unknown_location">Tunisie</string>
+    <string name="all_requests">Toutes</string>
+    <string name="already_client">Déjà client ? Connectez-vous</string>
+    <string name="app_name">RentGo</string>
+    <string name="apply">Appliquer</string>
+    <string name="archive_vehicle_confirm">Archiver cette voiture ? Elle ne sera plus visible par les clients.</string>
+    <string name="audit_log_actor">Acteur : %1$s</string>
+    <string name="audit_log_all">Toutes les actions</string>
+    <string name="audit_log_date">Date : %1$s</string>
+    <string name="audit_log_end_date">Date fin</string>
+    <string name="audit_log_filter_accounts">Comptes</string>
+    <string name="audit_log_filter_agency">Agence</string>
+    <string name="audit_log_filter_photos">Photos</string>
+    <string name="audit_log_filter_rentals">Locations</string>
+    <string name="audit_log_filter_reservations">Réservations</string>
+    <string name="audit_log_filter_security">Sécurité</string>
+    <string name="audit_log_filter_vehicles">Véhicules</string>
+    <string name="audit_log_ip">IP : %1$s</string>
+    <string name="audit_log_no_results">Aucun événement dans l\'historique.</string>
+    <string name="audit_log_search">Rechercher action, acteur, cible, IP…</string>
+    <string name="audit_log_start_date">Date début</string>
+    <string name="audit_log_subtitle">Historique des actions réelles effectuées sur le projet.</string>
+    <string name="audit_log_target">Cible : %1$s</string>
+    <string name="audit_log_title">Journal d\'audit</string>
+    <string name="back">Retour</string>
+    <string name="brand">Marque</string>
+    <string name="btn_accept">Accepter</string>
+    <string name="btn_active_rentals">Locations actives</string>
+    <string name="btn_admin_area">Espace admin</string>
+    <string name="btn_admin_login">Espace administrateur</string>
+    <string name="btn_admin_sign_in">Accéder au tableau de bord</string>
+    <string name="btn_apply_filters">Appliquer les filtres</string>
+    <string name="btn_archive_vehicle">Archiver</string>
+    <string name="btn_back_client">Retour à l\'espace client</string>
+    <string name="btn_back_login">Déjà un compte ? Se connecter</string>
+    <string name="btn_cancel_reservation">Annuler</string>
+    <string name="btn_catalog">Voir le catalogue</string>
+    <string name="btn_close_info">Fermer</string>
+    <string name="btn_continue">Continuer</string>
+    <string name="btn_delete_photo">Supprimer</string>
+    <string name="btn_edit_vehicle">Modifier</string>
+    <string name="btn_expire_pending">Expirer les demandes anciennes</string>
+    <string name="btn_go_register">Créer un compte</string>
+    <string name="btn_login">Se connecter</string>
+    <string name="btn_manage_photos">Photos</string>
+    <string name="btn_manage_reservations">Gérer les réservations</string>
+    <string name="btn_manage_vehicles">Gérer les véhicules</string>
+    <string name="btn_my_reservations">Mes réservations</string>
+    <string name="btn_profile">Mon profil</string>
+    <string name="btn_register">S\'inscrire</string>
+    <string name="btn_reject">Refuser</string>
+    <string name="btn_reserve">Réserver ce véhicule</string>
+    <string name="btn_reset_filters">Réinitialiser</string>
+    <string name="btn_return_rental">Enregistrer le retour</string>
+    <string name="btn_save_vehicle">Enregistrer le véhicule</string>
+    <string name="btn_send_request">Envoyer ma demande</string>
+    <string name="btn_start_rental">Démarrer</string>
+    <string name="btn_submit_reservation">Confirmer la réservation</string>
+    <string name="btn_toggle_active">Activer/Désactiver</string>
+    <string name="btn_view_client">Client</string>
+    <string name="btn_view_reservation">Voir</string>
+    <string name="calendar_active_rentals">Locations en cours : %1$d</string>
+    <string name="calendar_admin_button">Calendrier des réservations</string>
+    <string name="calendar_all_statuses">Tous les statuts</string>
+    <string name="calendar_all_vehicles">Tous les véhicules</string>
+    <string name="calendar_book_period">Réserver cette période</string>
+    <string name="calendar_cancel_success">Réservation annulée.</string>
+    <string name="calendar_choose_vehicle">Choisissez un véhicule pour cette période.</string>
+    <string name="calendar_client_label">Client</string>
+    <string name="calendar_day">Jour</string>
+    <string name="calendar_day_reservations">%1$s — %2$d réservation(s)</string>
+    <string name="calendar_departure">Départ</string>
+    <string name="calendar_detail_load_error">Impossible d\'afficher le détail.</string>
+    <string name="calendar_detail_location">Lieu : %1$s</string>
+    <string name="calendar_detail_note">Note : %1$s</string>
+    <string name="calendar_detail_period">Du %1$s au %2$s</string>
+    <string name="calendar_detail_pickup_time">Départ : %1$s</string>
+    <string name="calendar_detail_return_time">Retour : %1$s</string>
+    <string name="calendar_detail_status">Statut</string>
+    <string name="calendar_detail_title">Détail de la réservation</string>
+    <string name="calendar_dots_more">+%1$d</string>
+    <string name="calendar_duration_label">Durée</string>
+    <string name="calendar_empty_month">Aucune réservation ce mois-ci.</string>
+    <string name="calendar_guest_credentials_message">Référence : %1$s\nCode secret : %2$s\n\nConservez ce code : il ne sera plus affiché.</string>
+    <string name="calendar_guest_credentials_title">Vos identifiants</string>
+    <string name="calendar_guest_forget">Oublier ces identifiants</string>
+    <string name="calendar_guest_intro">Saisissez la référence et le code secret reçus lors de votre demande.</string>
+    <string name="calendar_guest_invalid">Référence ou code secret incorrect.</string>
+    <string name="calendar_guest_open">Ouvrir mon calendrier</string>
+    <string name="calendar_guest_saved">Identifiants enregistrés sur cet appareil.</string>
+    <string name="calendar_guest_submit">Afficher mon calendrier</string>
+    <string name="calendar_guest_title">Retrouver ma réservation</string>
+    <string name="calendar_legend">Légende des statuts</string>
+    <string name="calendar_load_error">Impossible de charger le calendrier.</string>
+    <string name="calendar_month">Mois</string>
+    <string name="calendar_my_calendar_button">Mon calendrier</string>
+    <string name="calendar_next">›</string>
+    <string name="calendar_next_return">Prochain retour : %1$s</string>
+    <string name="calendar_no_events">Aucune réservation ce jour.</string>
+    <string name="calendar_no_events_period">Aucune réservation sur cette période.</string>
+    <string name="calendar_open_detail">Voir le détail</string>
+    <string name="calendar_period_hint">Touchez une date pour le départ, puis une autre pour le retour.</string>
+    <string name="calendar_period_selected">Du %1$s au %2$s</string>
+    <string name="calendar_period_start_only">Départ : %1$s — choisissez le retour.</string>
+    <string name="calendar_previous">‹</string>
+    <string name="calendar_reference_hint">Référence (RG-XXXXXX)</string>
+    <string name="calendar_reference_label">Référence</string>
+    <string name="calendar_return">Retour</string>
+    <string name="calendar_time_unknown">Heure non précisée</string>
+    <string name="calendar_today">Aujourd\'hui</string>
+    <string name="calendar_token_hint">Code secret</string>
+    <string name="calendar_week">Semaine</string>
+    <string name="call_agency">Appeler</string>
+    <string name="cancel">Annuler</string>
+    <string name="cancel_reservation_confirm">Voulez-vous vraiment annuler cette réservation ?</string>
+    <string name="catalogue_count">%1$d voitures</string>
+    <string name="catalogue_empty">Aucune voiture ne correspond.</string>
+    <string name="catalogue_subtitle_pro">Explorez notre sélection premium, puis réservez en toute sécurité.</string>
+    <string name="catalogue_title">Catalogue</string>
+    <string name="catalogue_title_pro">Voitures disponibles</string>
+    <string name="category">Catégorie</string>
+    <string name="category_all">Toutes</string>
+    <string name="category_compact">Compact</string>
+    <string name="category_economy">Économique</string>
+    <string name="category_label">Catégorie</string>
+    <string name="category_luxury">Luxe</string>
+    <string name="category_suv">SUV</string>
+    <string name="category_van">Utilitaire</string>
+    <string name="choose_photos">Choisir des photos</string>
+    <string name="choose_start_date_first">Choisissez d\'abord la date de départ.</string>
+    <string name="clear_filters">Effacer les filtres</string>
+    <string name="client_calendar_title">Mon calendrier</string>
+    <string name="client_info_title">Détail de la demande</string>
+    <string name="client_reservation_section">Réservation</string>
+    <string name="close">Fermer</string>
+    <string name="conditions_empty">Aucune condition renseignée par l\'agence.</string>
+    <string name="conditions_hint">Conditions saisies par l\'agence</string>
+    <string name="conditions_notice">Ce texte est affiché tel quel aux clients. L\'application n\'ajoute aucune condition légale ou commerciale.</string>
+    <string name="conditions_section">Conditions de location</string>
+    <string name="conditions_title">Conditions de location</string>
+    <string name="confirm">Confirmer</string>
+    <string name="contact_intro">Ces informations permettent à l\'agence de vous répondre.</string>
+    <string name="contact_section">Contact</string>
+    <string name="contact_title">Vos coordonnées</string>
+    <string name="currency_label">DT</string>
+    <string name="data_mode_changed">Mode données changé. Reconnexion.</string>
+    <string name="data_mode_offline">Offline SQLite téléphone</string>
+    <string name="data_mode_server">Django REST + SQLite serveur</string>
+    <string name="data_mode_subtitle">Choisissez SQLite hors ligne ou backend Django REST.</string>
+    <string name="date_hint">JJ/MM/AAAA</string>
+    <string name="date_order_hint">Le retour doit être après le départ.</string>
+    <string name="days_count">Nombre de jours : %1$d</string>
+    <string name="decision_section">Décision</string>
+    <string name="delete_photo_confirm">Supprimer cette photo ?</string>
+    <string name="departure_label">Départ</string>
+    <string name="description">Description</string>
+    <string name="discover_cars">Découvrir les voitures</string>
+    <string name="edit_vehicle_title">Modifier le véhicule</string>
+    <string name="email">Adresse e-mail</string>
+    <string name="empty_change_dates">Modifier les dates</string>
+    <string name="empty_list">Aucun élément à afficher.</string>
+    <string name="empty_no_cars">Aucune voiture disponible pour ces dates.</string>
+    <string name="empty_no_reservations">Vous n\'avez pas encore de réservation.</string>
+    <string name="end_date">Date de fin</string>
+    <string name="equipment_label">Équipement</string>
+    <string name="error_agency_name">Le nom de l\'agence est obligatoire.</string>
+    <string name="error_dates">Choisissez des dates valides : le retour doit être après le départ.</string>
+    <string name="error_email">Saisissez une adresse e-mail valide.</string>
+    <string name="error_end_date">La date de retour doit être après le départ.</string>
+    <string name="error_generic">Une erreur est survenue. Veuillez réessayer.</string>
+    <string name="error_guest_fields">Renseignez votre nom, votre téléphone et votre e-mail.</string>
+    <string name="error_network">Erreur réseau. Vérifiez votre connexion.</string>
+    <string name="error_phone_tunisia">Saisissez un numéro tunisien valide (8 chiffres).</string>
+    <string name="error_price_range">Le prix minimum ne peut pas dépasser le prix maximum.</string>
+    <string name="error_server_title">Serveur indisponible</string>
+    <string name="error_vehicle_identity">La marque et le modèle sont obligatoires.</string>
+    <string name="error_vehicle_price">Le prix journalier doit être supérieur à 0.</string>
+    <string name="error_vehicle_seats">Indiquez un nombre de places entre 2 et 9.</string>
+    <string name="estimate_hint">Sélectionnez vos dates à l\'étape suivante.</string>
+    <string name="estimate_line">%1$d jours × %2$s</string>
+    <string name="estimate_title">Estimation</string>
+    <string name="expire_confirm">Traiter les demandes en attente trop anciennes ?</string>
+    <string name="expired_count">%1$d demande(s) expirée(s) traitée(s).</string>
+    <string name="filter">Filtrer</string>
+    <string name="filter_current">En cours</string>
+    <string name="filter_past">Passées</string>
+    <string name="first_name">Prénom</string>
+    <string name="fuel">Carburant</string>
+    <string name="fuel_label">Carburant</string>
+    <string name="greeting_client">Bonjour, %1$s</string>
+    <string name="greeting_guest">Découvrez RentGo</string>
+    <string name="guest_email">E-mail</string>
+    <string name="guest_name">Nom complet</string>
+    <string name="guest_phone">Téléphone</string>
+    <string name="guest_reservation">Réservation sans compte</string>
+    <string name="hard_delete">Supprimer</string>
+    <string name="hard_delete_transaction_confirm">Supprimer définitivement cette transaction interne ?</string>
+    <string name="hard_delete_vehicle_confirm">Supprimer ce véhicule ? Sans historique il sera supprimé ; avec réservations il sera archivé.</string>
+    <string name="home_featured">Disponibles maintenant</string>
+    <string name="home_search_hint">Rechercher un véhicule…</string>
+    <string name="home_subtitle">Trouvez votre prochaine voiture</string>
+    <string name="home_tagline">Une voiture pour vos trajets en Tunisie ?</string>
+    <string name="home_welcome">Bienvenue chez RentGo</string>
+    <string name="image_counter">%1$d / %2$d</string>
+    <string name="language_current">Français</string>
+    <string name="language_label">Langue</string>
+    <string name="language_soon">Arabe — bientôt disponible</string>
+    <string name="last_name">Nom</string>
+    <string name="latest_requests">Dernières demandes</string>
+    <string name="loading">Chargement…</string>
+    <string name="location_section">Localisation</string>
+    <string name="logged_out">Déconnecté.</string>
+    <string name="login_subtitle">Connectez-vous à votre compte</string>
+    <string name="login_title">Connexion</string>
+    <string name="logout">Se déconnecter</string>
+    <string name="max_price">Prix max (DT)</string>
+    <string name="min_price">Prix min (DT)</string>
+    <string name="mode_donnees">Mode données</string>
+    <string name="mode_sombre">Mode sombre</string>
+    <string name="model">Modèle</string>
+    <string name="my_reservations_title">Mes réservations</string>
+    <string name="nav_cars">Voitures</string>
+    <string name="nav_home">Accueil</string>
+    <string name="nav_profile">Profil</string>
+    <string name="nav_reservations">Réservations</string>
+    <string name="new_vehicle_title">Nouvelle voiture</string>
+    <string name="no_active_rentals">Aucune location en cours.</string>
+    <string name="no_admin_reservations">Aucune réservation.</string>
+    <string name="no_completed_rentals">Aucune location terminée.</string>
+    <string name="no_description">Aucune description disponible.</string>
+    <string name="no_pending_requests">Aucune demande en attente.</string>
+    <string name="no_photos">Aucune photo.</string>
+    <string name="no_rentals">Aucune location.</string>
+    <string name="no_reservations">Aucune réservation pour le moment.</string>
+    <string name="no_vehicles">Aucun véhicule trouvé.</string>
+    <string name="note">Note (optionnel)</string>
+    <string name="password">Mot de passe</string>
+    <string name="password_reset_confirm">Confirmer le mot de passe</string>
+    <string name="password_reset_generic">Si un compte correspond à cette adresse, un lien de réinitialisation a été envoyé.</string>
+    <string name="password_reset_hint">Entrez votre nouveau mot de passe.</string>
+    <string name="password_reset_invalid">Lien invalide ou expiré.</string>
+    <string name="password_reset_mismatch">Les mots de passe ne correspondent pas.</string>
+    <string name="password_reset_new">Nouveau mot de passe</string>
+    <string name="password_reset_request">Envoyer le lien</string>
+    <string name="password_reset_submit">Réinitialiser</string>
+    <string name="password_reset_success">Mot de passe réinitialisé. Reconnectez-vous.</string>
+    <string name="password_reset_title">Nouveau mot de passe</string>
+    <string name="password_reset_token">Code du lien</string>
+    <string name="password_reset_too_short">Le mot de passe doit contenir au moins 8 caractères.</string>
+    <string name="password_reset_uid">Identifiant du lien</string>
+    <string name="pending_notice">Votre demande reste en attente jusqu\'à validation par l\'agence.</string>
+    <string name="phone">Téléphone (+216)</string>
+    <string name="phone_hint">XX XXX XXX</string>
+    <string name="phone_prefix">+216</string>
+    <string name="photo_deleted">Photo supprimée.</string>
+    <string name="photo_read_error">Impossible de lire l\'image sélectionnée.</string>
+    <string name="photo_tip">Belle photo recommandée : vue 3/4, lumière naturelle.</string>
+    <string name="photos_added">Photo(s) ajoutée(s).</string>
+    <string name="photos_for_vehicle">Photos · %1$s</string>
+    <string name="photos_intro">Ajoutez des photos pour présenter le véhicule aux clients.</string>
+    <string name="pick_date">Choisir</string>
+    <string name="pickup_location_title">Lieu de prise en charge (facultatif)</string>
+    <string name="pickup_none">Non précisé</string>
+    <string name="price_frozen_note">Le prix est figé lors de la réservation.</string>
+    <string name="price_per_day">%1$s /jour</string>
+    <string name="price_per_day_label">Prix par jour (DT)</string>
+    <string name="price_per_day_short">Prix par jour (DT)</string>
+    <string name="profile_email_label">E-mail</string>
+    <string name="profile_name_label">Nom</string>
+    <string name="profile_phone_label">Téléphone</string>
+    <string name="profile_title">Mon profil</string>
+    <string name="quick_actions">Actions rapides</string>
+    <string name="recap_title">Récapitulatif</string>
+    <string name="register_subtitle">Rejoignez RentGo dès aujourd\'hui</string>
+    <string name="register_title">Créer un compte</string>
+    <string name="reject_confirm_button">Confirmer le refus</string>
+    <string name="reject_note_hint">Note pour le client (facultative)</string>
+    <string name="rental_active_filter">En cours</string>
+    <string name="rental_client_label">Client</string>
+    <string name="rental_completed_filter">Terminées</string>
+    <string name="rental_ongoing">en cours</string>
+    <string name="rental_return_label">Retour prévu</string>
+    <string name="rental_returned">Retour enregistré.</string>
+    <string name="rental_started">Location démarrée.</string>
+    <string name="request_accepted">Demande acceptée.</string>
+    <string name="request_not_accepted">Demande non acceptée</string>
+    <string name="request_rejected">Demande refusée.</string>
+    <string name="reservation_cancelled">Réservation annulée.</string>
+    <string name="reservation_form_title">Réserver</string>
+    <string name="reservation_login_required">Connexion requise pour réserver</string>
+    <string name="reservation_number">Réservation #%1$d</string>
+    <string name="reservation_sent_client">Votre demande a été envoyée. Suivez son statut dans « Mes réservations ».</string>
+    <string name="reservation_sent_guest">Votre demande a été envoyée. L\'agence vous contactera par téléphone ou e-mail.</string>
+    <string name="reservation_sent_title">Demande envoyée</string>
+    <string name="reservation_success">Réservation envoyée avec succès.</string>
+    <string name="reservation_vehicle_label">Véhicule sélectionné</string>
+    <string name="reset">Réinitialiser</string>
+    <string name="retry">Réessayer</string>
+    <string name="return_confirm">Confirmer le retour du véhicule ?</string>
+    <string name="return_label">Retour</string>
+    <string name="role_admin">Administrateur de l\'agence</string>
+    <string name="role_agence">Agence</string>
+    <string name="role_client">Client RentGo</string>
+    <string name="save">Enregistrer</string>
+    <string name="search">Rechercher</string>
+    <string name="search_hint">Rechercher par marque ou modèle</string>
+    <string name="search_vehicle_hint">Rechercher une voiture</string>
+    <string name="seats">Nombre de places</string>
+    <string name="seats_label">Capacité</string>
+    <string name="seats_short">places</string>
+    <string name="see_all">Voir tout</string>
+    <string name="start_date">Date de début</string>
+    <string name="start_rental_confirm">Démarrer la location de ce véhicule ?</string>
+    <string name="state_active">Actif</string>
+    <string name="state_archived">Archivé</string>
+    <string name="state_inactive">Désactivé</string>
+    <string name="status_cancelled">Annulée</string>
+    <string name="status_completed">Terminée</string>
+    <string name="status_confirmed">Confirmée</string>
+    <string name="status_filter_label">Statut</string>
+    <string name="status_in_progress">En cours</string>
+    <string name="status_label">Statut</string>
+    <string name="status_pending">En attente</string>
+    <string name="status_rejected">Refusée</string>
+    <string name="status_unknown">Statut inconnu</string>
+    <string name="step_count">Étape %1$d / 3</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_subtitle">Choisissez l’apparence de l’application.</string>
+    <string name="theme_system">Système</string>
+    <string name="total_estimated">Total estimé</string>
+    <string name="total_price">Total : %1$s</string>
+    <string name="track_request">Suivre ma demande</string>
+    <string name="transaction_add">Ajouter une transaction</string>
+    <string name="transaction_admin_subtitle">Suivi interne des encaissements : espèces, TPE, à régler au départ. Aucun paiement online.</string>
+    <string name="transaction_admin_title">Transactions internes</string>
+    <string name="transaction_all_methods">Tous les moyens</string>
+    <string name="transaction_all_statuses">Tous les statuts</string>
+    <string name="transaction_amount_label">Montant (DT)</string>
+    <string name="transaction_created">Transaction enregistrée.</string>
+    <string name="transaction_deleted">Transaction supprimée.</string>
+    <string name="transaction_method_cash">Espèces</string>
+    <string name="transaction_method_pay_at_pickup">À régler au départ</string>
+    <string name="transaction_method_tpe">TPE</string>
+    <string name="transaction_no_results">Aucune transaction.</string>
+    <string name="transaction_note_label">Note (espèces, TPE, à régler au départ…)</string>
+    <string name="transaction_number">Transaction #%1$d</string>
+    <string name="transaction_reason_required">Réservation + montant obligatoires.</string>
+    <string name="transaction_reservation_label">Réservation confirmée / en cours / terminée</string>
+    <string name="transaction_reservation_line">%1$s · %2$s</string>
+    <string name="transaction_search">Rechercher référence, client, véhicule…</string>
+    <string name="transaction_status_cancelled">Annulée</string>
+    <string name="transaction_status_paid">Encaissée</string>
+    <string name="transaction_status_partial">Partielle</string>
+    <string name="transaction_status_pending">En attente</string>
+    <string name="transaction_total_cancelled">Annulées : %1$s</string>
+    <string name="transaction_total_paid">Total encaissé : %1$s</string>
+    <string name="transaction_total_partial">Partielles : %1$s</string>
+    <string name="transaction_total_pending">En attente : %1$s</string>
+    <string name="transaction_updated">Statut mis à jour.</string>
+    <string name="transmission">Transmission</string>
+    <string name="transmission_label">Transmission</string>
+    <string name="username">Nom d\'utilisateur</string>
+    <string name="vehicle_available">Disponible</string>
+    <string name="vehicle_deleted">Véhicule supprimé.</string>
+    <string name="vehicle_deleted_or_archived">Véhicule supprimé ou archivé si historique.</string>
+    <string name="vehicle_description">Description</string>
+    <string name="vehicle_detail_title">Détails du véhicule</string>
+    <string name="vehicle_info_section">Informations</string>
+    <string name="vehicle_price_section">Tarif &amp; caractéristiques</string>
+    <string name="vehicle_saved">Véhicule enregistré.</string>
+    <string name="vehicle_specs">Caractéristiques</string>
+    <string name="vehicle_unavailable">Indisponible</string>
+    <string name="vehicle_updated">Véhicule mis à jour.</string>
+    <string name="view_all">Voir tout</string>
+    <string name="view_details">Voir les détails</string>
+    <string name="view_your_cars">Voir les voitures</string>
+    <string name="visible_for_clients">Visible pour les clients</string>
+    <string name="whatsapp_agency">WhatsApp</string>
+    <string name="whatsapp_label">WhatsApp</string>
+    <string name="when_label">Quand ?</string>
+    <style name="TextAppearance.RentGo.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/instrument_sans</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+    <style name="TextAppearance.RentGo.BottomNav" parent="@style/TextAppearance.Material3.LabelMedium">
+        <item name="android:fontFamily">@font/instrument_sans</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+    <style name="TextAppearance.RentGo.Display" parent="TextAppearance.Material3.DisplaySmall">
+        <item name="android:fontFamily">@font/red_hat_text</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+    <style name="TextAppearance.RentGo.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:fontFamily">@font/red_hat_text</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+    <style name="TextAppearance.RentGo.Label" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/instrument_sans</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+    <style name="TextAppearance.RentGo.Mono" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/source_code_pro</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+    <style name="TextAppearance.RentGo.Price" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/red_hat_text</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/navy</item>
+    </style>
+    <style name="TextAppearance.RentGo.Section" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/red_hat_text</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+    <style name="TextAppearance.RentGo.Subtitle" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:fontFamily">@font/instrument_sans</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+    <style name="TextAppearance.RentGo.Title" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:fontFamily">@font/red_hat_text</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+    <style name="Theme.RentGo" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="android:fontFamily">@font/instrument_sans</item>
+        <item name="fontFamily">@font/instrument_sans</item>
+
+        <item name="colorPrimary">@color/brand_navy</item>
+        <item name="colorOnPrimary">@color/light_on_primary</item>
+        <item name="colorPrimaryContainer">@color/light_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/light_on_primary_container</item>
+        <item name="colorSecondary">@color/light_secondary</item>
+        <item name="colorOnSecondary">@color/light_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/light_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/light_on_secondary_container</item>
+        <item name="colorTertiary">@color/light_tertiary</item>
+        <item name="colorOnTertiary">@color/light_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/light_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/light_on_tertiary_container</item>
+        <item name="colorError">@color/light_error</item>
+        <item name="colorOnError">@color/light_on_error</item>
+        <item name="colorErrorContainer">@color/light_error_container</item>
+        <item name="colorOnErrorContainer">@color/light_on_error_container</item>
+        <item name="colorSurface">@color/light_surface_container_lowest</item>
+        <item name="colorOnSurface">@color/light_on_surface</item>
+        <item name="colorSurfaceVariant">@color/light_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/light_on_surface_variant</item>
+        <item name="colorOutline">@color/light_outline</item>
+        <item name="colorOutlineVariant">@color/light_outline_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/light_surface_container_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/light_surface_container_low</item>
+        <item name="colorSurfaceContainer">@color/light_surface_container</item>
+        <item name="colorSurfaceContainerHigh">@color/light_surface_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/light_surface_container_highest</item>
+        <item name="android:colorBackground">@color/light_background</item>
+        <item name="android:colorForeground">@color/light_on_background</item>
+        <item name="android:statusBarColor">@color/brand_navy</item>
+        <item name="android:navigationBarColor">@color/light_surface_container_lowest</item>
+        <item name="android:windowBackground">@color/light_background</item>
+        <item name="android:textColorPrimary">@color/light_on_background</item>
+        <item name="android:textColorSecondary">@color/light_on_surface_variant</item>
+        <item name="android:textColorHint">@color/light_outline</item>
+
+        <item name="materialButtonStyle">@style/Widget.RentGo.Button</item>
+        <item name="textInputStyle">@style/Widget.RentGo.TextInputLayout</item>
+        <item name="materialCardViewStyle">@style/Widget.RentGo.Card</item>
+        <item name="bottomNavigationStyle">@style/Widget.RentGo.BottomNav</item>
+        <item name="toolbarStyle">@style/Widget.RentGo.Toolbar</item>
+    </style>
+    <style name="Widget.RentGo.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/surface</item>
+        <item name="android:elevation">8dp</item>
+        <item name="elevation">8dp</item>
+        <item name="itemIconTint">@color/bottom_nav_item</item>
+        <item name="itemTextColor">@color/bottom_nav_item</item>
+        <item name="itemRippleColor">@color/ripple_light</item>
+        <item name="itemIconSize">24dp</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.RentGo.BottomNav</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.RentGo.BottomNav</item>
+        <item name="labelVisibilityMode">labeled</item>
+        <item name="itemHorizontalTranslationEnabled">false</item>
+    </style>
+    <style name="Widget.RentGo.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/instrument_sans</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">12dp</item>
+    </style>
+    <style name="Widget.RentGo.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:fontFamily">@font/instrument_sans</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">12dp</item>
+        <item name="strokeColor">@color/blue_500</item>
+        <item name="android:textColor">@color/navy</item>
+    </style>
+    <style name="Widget.RentGo.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:fontFamily">@font/instrument_sans</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/blue_500</item>
+    </style>
+    <style name="Widget.RentGo.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">2dp</item>
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="contentPadding">0dp</item>
+    </style>
+    <style name="Widget.RentGo.Card.Soft" parent="Widget.RentGo.Card">
+        <item name="cardElevation">0dp</item>
+        <item name="strokeColor">@color/divider</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardBackgroundColor">@color/blue_50</item>
+    </style>
+    <style name="Widget.RentGo.Chip.Filter" parent="Widget.Material3.Chip.Filter">
+        <item name="chipCornerRadius">999dp</item>
+        <item name="chipMinHeight">32dp</item>
+        <item name="chipBackgroundColor">@color/light_surface_container_lowest</item>
+        <item name="chipStrokeColor">@color/divider</item>
+        <item name="chipStrokeWidth">1dp</item>
+    </style>
+    <style name="Widget.RentGo.Status" parent="TextAppearance.RentGo.Label">
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">28dp</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+    <style name="Widget.RentGo.TextInputLayout" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxStrokeColor">@color/blue_500</item>
+        <item name="hintTextColor">@color/text_secondary</item>
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+    <style name="Widget.RentGo.TextInputLayout.Icon" parent="@style/Widget.RentGo.TextInputLayout"/>
+    <style name="Widget.RentGo.TextInputLayout.Password" parent="@style/Widget.RentGo.TextInputLayout"/>
+    <style name="Widget.RentGo.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/white</item>
+        <item name="titleTextColor">@color/text_primary</item>
+        <item name="titleTextAppearance">@style/TextAppearance.RentGo.Title</item>
+        <item name="navigationIconTint">@color/navy</item>
+    </style>
+</resources>

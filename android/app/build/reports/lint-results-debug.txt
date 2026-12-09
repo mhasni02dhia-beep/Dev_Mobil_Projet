@@ -1,0 +1,983 @@
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java:270: Warning: Implicitly using the default locale is a common source of bugs: Use toLowerCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+                String haystack = (vehicle.brand + " " + vehicle.model + " " + vehicle.full_name).toLowerCase();
+                                                                                                  ~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java:271: Warning: Implicitly using the default locale is a common source of bugs: Use toLowerCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+                if (!haystack.contains(search.trim().toLowerCase())) continue;
+                                                     ~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java:762: Warning: Implicitly using the default locale is a common source of bugs: Use toLowerCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+        String actor = filters == null ? "" : safe(filters.get("actor")).toLowerCase();
+                                                                         ~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java:763: Warning: Implicitly using the default locale is a common source of bugs: Use toLowerCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+        String target = filters == null ? "" : safe(filters.get("target")).toLowerCase();
+                                                                           ~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java:764: Warning: Implicitly using the default locale is a common source of bugs: Use toLowerCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+        String search = filters == null ? "" : safe(filters.get("search")).toLowerCase();
+                                                                           ~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java:772: Warning: Implicitly using the default locale is a common source of bugs: Use toLowerCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+            if (!actor.isEmpty() && !safe(log.actor_name).toLowerCase().contains(actor)
+                                                          ~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java:774: Warning: Implicitly using the default locale is a common source of bugs: Use toLowerCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+            if (!target.isEmpty() && !safe(log.target).toLowerCase().contains(target)) continue;
+                                                       ~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java:777: Warning: Implicitly using the default locale is a common source of bugs: Use toLowerCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+                        + " " + safe(log.ip_address)).toLowerCase();
+                                                      ~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java:796: Warning: Implicitly using the default locale is a common source of bugs: Use toLowerCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+                ? "" : filters.get("search").toLowerCase();
+                                             ~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java:803: Warning: Implicitly using the default locale is a common source of bugs: Use toLowerCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+                    + safeLocal(local.phone)).toLowerCase();
+                                              ~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java:942: Warning: Implicitly using the default locale is a common source of bugs: Use toLowerCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+        String search = filters == null ? "" : safe(filters.get("search")).toLowerCase();
+                                                                           ~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java:954: Warning: Implicitly using the default locale is a common source of bugs: Use toLowerCase(Locale) instead. For strings meant to be internal use Locale.ROOT, otherwise Locale.getDefault(). [DefaultLocale]
+                        + " " + safe(transaction.vehicle_name) + " " + safe(transaction.note)).toLowerCase();
+                                                                                               ~~~~~~~~~~~
+
+   Explanation for issues of type "DefaultLocale":
+   Calling String#toLowerCase() or #toUpperCase() without specifying an
+   explicit locale is a common source of bugs. The reason for that is that
+   those methods will use the current locale on the user's device, and even
+   though the code appears to work correctly when you are developing the app,
+   it will fail in some locales. For example, in the Turkish locale, the
+   uppercase replacement for i is not I.
+
+   If you want the methods to just perform ASCII replacement, for example to
+   convert an enum name, call String#toUpperCase(Locale.ROOT) instead. If you
+   really want to use the current locale, call
+   String#toUpperCase(Locale.getDefault()) instead.
+
+   https://developer.android.com/reference/java/util/Locale.html#default_locale
+
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\build.gradle:12: Warning: Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the android.os.Build.VERSION_CODES javadoc for details. [OldTargetApi]
+        targetSdk 35
+        ~~~~~~~~~~~~
+
+   Explanation for issues of type "OldTargetApi":
+   When your application runs on a version of Android that is more recent than
+   your targetSdkVersion specifies that it has been tested with, various
+   compatibility modes kick in. This ensures that your application continues
+   to work, but it may look out of place. For example, if the targetSdkVersion
+   is less than 14, your app may get an option button in the UI.
+
+   To fix this issue, set the targetSdkVersion to the highest available value.
+   Then test your app to make sure everything works correctly. You may want to
+   consult the compatibility notes to see what changes apply to each version
+   you are adding support for:
+   https://developer.android.com/reference/android/os/Build.VERSION_CODES.html
+   as well as follow this guide:
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.
+   html
+
+   https://developer.android.com/distribute/best-practices/develop/target-sdk.html
+
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:12: Warning: Attribute networkSecurityConfig is only used in API level 24 and higher (current min is 23) [UnusedAttribute]
+        android:networkSecurityConfig="@xml/network_security_config"
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\instrument_sans.xml:3: Warning: Attribute fontStyle is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="400" android:font="@font/instrument_sans_400" />
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\instrument_sans.xml:3: Warning: Attribute fontWeight is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="400" android:font="@font/instrument_sans_400" />
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\instrument_sans.xml:3: Warning: Attribute font is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="400" android:font="@font/instrument_sans_400" />
+                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\instrument_sans.xml:4: Warning: Attribute fontStyle is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="500" android:font="@font/instrument_sans_500" />
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\instrument_sans.xml:4: Warning: Attribute fontWeight is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="500" android:font="@font/instrument_sans_500" />
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\instrument_sans.xml:4: Warning: Attribute font is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="500" android:font="@font/instrument_sans_500" />
+                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\instrument_sans.xml:5: Warning: Attribute fontStyle is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="600" android:font="@font/instrument_sans_600" />
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\instrument_sans.xml:5: Warning: Attribute fontWeight is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="600" android:font="@font/instrument_sans_600" />
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\instrument_sans.xml:5: Warning: Attribute font is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="600" android:font="@font/instrument_sans_600" />
+                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\instrument_sans.xml:6: Warning: Attribute fontStyle is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="700" android:font="@font/instrument_sans_700" />
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\instrument_sans.xml:6: Warning: Attribute fontWeight is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="700" android:font="@font/instrument_sans_700" />
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\instrument_sans.xml:6: Warning: Attribute font is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="700" android:font="@font/instrument_sans_700" />
+                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\red_hat_text.xml:3: Warning: Attribute fontStyle is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="500" android:font="@font/red_hat_text_500" />
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\red_hat_text.xml:3: Warning: Attribute fontWeight is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="500" android:font="@font/red_hat_text_500" />
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\red_hat_text.xml:3: Warning: Attribute font is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="500" android:font="@font/red_hat_text_500" />
+                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\red_hat_text.xml:4: Warning: Attribute fontStyle is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="600" android:font="@font/red_hat_text_600" />
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\red_hat_text.xml:4: Warning: Attribute fontWeight is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="600" android:font="@font/red_hat_text_600" />
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\red_hat_text.xml:4: Warning: Attribute font is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="600" android:font="@font/red_hat_text_600" />
+                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\red_hat_text.xml:5: Warning: Attribute fontStyle is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="700" android:font="@font/red_hat_text_700" />
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\red_hat_text.xml:5: Warning: Attribute fontWeight is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="700" android:font="@font/red_hat_text_700" />
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\red_hat_text.xml:5: Warning: Attribute font is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="700" android:font="@font/red_hat_text_700" />
+                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\source_code_pro.xml:3: Warning: Attribute fontStyle is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="500" android:font="@font/source_code_pro_500" />
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\source_code_pro.xml:3: Warning: Attribute fontWeight is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="500" android:font="@font/source_code_pro_500" />
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\source_code_pro.xml:3: Warning: Attribute font is only used in API level 26 and higher (current min is 23) [UnusedAttribute]
+    <font android:fontStyle="normal" android:fontWeight="500" android:font="@font/source_code_pro_500" />
+                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UnusedAttribute":
+   This check finds attributes set in XML files that were introduced in a
+   version newer than the oldest version targeted by your application (with
+   the minSdkVersion attribute).
+
+   This is not an error; the application will simply ignore the attribute.
+   However, if the attribute is important to the appearance or functionality
+   of your application, you should consider finding an alternative way to
+   achieve the same result with only available attributes, and then you can
+   optionally create a copy of the layout in a layout-vNN folder which will be
+   used on API NN or higher where you can take advantage of the newer
+   attribute.
+
+   Note: This check does not only apply to attributes. For example, some tags
+   can be unused too, such as the new <tag> element in layouts introduced in
+   API 21.
+
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\activities\SplashActivity.java:15: Warning: The application should not provide its own launch screen [CustomSplashScreen]
+public class SplashActivity extends AppCompatActivity {
+             ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "CustomSplashScreen":
+   Starting in Android 12 (API 31+), the application's Launch Screen is
+   provided by the system and the application should not create its own,
+   otherwise the user will see two splashscreens. Please check the
+   SplashScreen class to check how the Splash Screen can be controlled and
+   customized.
+
+   https://developer.android.com/guide/topics/ui/splash-screen
+
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\activities\CatalogueActivity.java:122: Warning: Avoid passing null as the view root (needed to resolve layout parameters on the inflated layout's root element) [InflateParams]
+        View sheet = LayoutInflater.from(this).inflate(R.layout.sheet_catalogue_filters, null);
+                                                                                         ~~~~
+
+   Explanation for issues of type "InflateParams":
+   When inflating a layout, avoid passing in null as the parent view, since
+   otherwise any layout parameters on the root of the inflated layout will be
+   ignored.
+
+   https://www.bignerdranch.com/blog/understanding-androids-layoutinflater-inflate/
+
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\build.gradle:33: Warning: A newer version of androidx.appcompat:appcompat than 1.7.0 is available: 1.8.0 [GradleDependency]
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\build.gradle:34: Warning: A newer version of com.google.android.material:material than 1.12.0 is available: 1.14.0 [GradleDependency]
+    implementation 'com.google.android.material:material:1.12.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\build.gradle:35: Warning: A newer version of androidx.constraintlayout:constraintlayout than 2.2.0 is available: 2.2.2 [GradleDependency]
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\build.gradle:36: Warning: A newer version of androidx.recyclerview:recyclerview than 1.3.2 is available: 1.4.0 [GradleDependency]
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\build.gradle:38: Warning: A newer version of androidx.swiperefreshlayout:swiperefreshlayout than 1.1.0 is available: 1.2.0 [GradleDependency]
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "GradleDependency":
+   This detector looks for usages of libraries where the version you are using
+   is not the current stable release. Using older versions is fine, and there
+   are cases where you deliberately want to stick with an older version.
+   However, you may simply not be aware that a more recent version is
+   available, and that is what this lint check helps find.
+
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_calendar.xml:213: Warning: Use app:drawableStartCompat instead of android:drawableStart [UseCompatTextViewDrawableXml from androidx.appcompat]
+                    android:drawableStart="@drawable/bg_dot_pending"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_calendar.xml:222: Warning: Use app:drawableStartCompat instead of android:drawableStart [UseCompatTextViewDrawableXml from androidx.appcompat]
+                    android:drawableStart="@drawable/bg_dot_confirmed"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_calendar.xml:231: Warning: Use app:drawableStartCompat instead of android:drawableStart [UseCompatTextViewDrawableXml from androidx.appcompat]
+                    android:drawableStart="@drawable/bg_dot_active"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_calendar.xml:240: Warning: Use app:drawableStartCompat instead of android:drawableStart [UseCompatTextViewDrawableXml from androidx.appcompat]
+                    android:drawableStart="@drawable/bg_dot_done"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_client_calendar.xml:160: Warning: Use app:drawableStartCompat instead of android:drawableStart [UseCompatTextViewDrawableXml from androidx.appcompat]
+                    android:drawableStart="@drawable/bg_dot_pending"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_client_calendar.xml:169: Warning: Use app:drawableStartCompat instead of android:drawableStart [UseCompatTextViewDrawableXml from androidx.appcompat]
+                    android:drawableStart="@drawable/bg_dot_confirmed"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_client_calendar.xml:178: Warning: Use app:drawableStartCompat instead of android:drawableStart [UseCompatTextViewDrawableXml from androidx.appcompat]
+                    android:drawableStart="@drawable/bg_dot_active"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_client_calendar.xml:187: Warning: Use app:drawableStartCompat instead of android:drawableStart [UseCompatTextViewDrawableXml from androidx.appcompat]
+                    android:drawableStart="@drawable/bg_dot_done"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_home.xml:85: Warning: Use app:drawableStartCompat instead of android:drawableStart [UseCompatTextViewDrawableXml from androidx.appcompat]
+                        android:drawableStart="@drawable/ic_location"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_home.xml:149: Warning: Use app:drawableEndCompat instead of android:drawableEnd [UseCompatTextViewDrawableXml from androidx.appcompat]
+                        android:drawableEnd="@drawable/ic_calendar"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_home.xml:180: Warning: Use app:drawableEndCompat instead of android:drawableEnd [UseCompatTextViewDrawableXml from androidx.appcompat]
+                        android:drawableEnd="@drawable/ic_calendar"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_reservation_form.xml:134: Warning: Use app:drawableEndCompat instead of android:drawableEnd [UseCompatTextViewDrawableXml from androidx.appcompat]
+                    android:drawableEnd="@drawable/ic_calendar"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_reservation_form.xml:154: Warning: Use app:drawableEndCompat instead of android:drawableEnd [UseCompatTextViewDrawableXml from androidx.appcompat]
+                    android:drawableEnd="@drawable/ic_calendar"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\item_admin_account.xml:85: Warning: Use app:drawableStartCompat instead of android:drawableStart [UseCompatTextViewDrawableXml from androidx.appcompat]
+            android:drawableStart="@drawable/ic_phone"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\item_admin_account.xml:94: Warning: Use app:drawableStartCompat instead of android:drawableStart [UseCompatTextViewDrawableXml from androidx.appcompat]
+            android:drawableStart="@drawable/ic_mail"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\item_vehicle.xml:71: Warning: Use app:drawableStartCompat instead of android:drawableStart [UseCompatTextViewDrawableXml from androidx.appcompat]
+                android:drawableStart="@drawable/ic_cars"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\view_status_badge.xml:7: Warning: Use app:drawableStartCompat instead of android:drawableStart [UseCompatTextViewDrawableXml from androidx.appcompat]
+    android:drawableStart="@drawable/bg_dot_done"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "UseCompatTextViewDrawableXml":
+   TextView uses android: compound drawable attributes instead of app: ones
+
+   Vendor: Android Open Source Project
+   Identifier: androidx.appcompat
+   Feedback: https://issuetracker.google.com/issues/new?component=460343
+
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:95: Warning: Formatting %d followed by words ("voitures"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="catalogue_count">%1$d voitures</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:118: Warning: Formatting %d followed by words ("jours"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="estimate_line">%1$d jours × %2$s</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:214: Warning: Formatting %d followed by words ("demande"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="expired_count">%1$d demande(s) expirée(s) traitée(s).</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:453: Warning: Formatting %d followed by words ("réservation"): This should probably be a plural rather than a string [PluralsCandidate]
+    <string name="calendar_day_reservations">%1$s — %2$d réservation(s)</string>
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "PluralsCandidate":
+   This lint check looks for potential errors in internationalization where
+   you have translated a message which involves a quantity and it looks like
+   other parts of the string may need grammatical changes.
+
+   For example, rather than something like this:
+     <string name="try_again">Try again in %d seconds.</string>
+   you should be using a plural:
+      <plurals name="try_again">
+           <item quantity="one">Try again in %d second</item>
+           <item quantity="other">Try again in %d seconds</item>
+       </plurals>
+   This will ensure that in other languages the right set of translations are
+   provided for the different quantity classes.
+
+   (This check depends on some heuristics, so it may not accurately determine
+   whether a string really should be a quantity. You can use tools:ignore to
+   filter out false positives.
+
+   https://developer.android.com/guide/topics/resources/string-resource.html#Plurals
+
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\item_admin_log.xml:17: Warning: This tag and its children can be replaced by one <TextView/> and a compound drawable [UseCompoundDrawables]
+        <LinearLayout
+         ~~~~~~~~~~~~
+
+   Explanation for issues of type "UseCompoundDrawables":
+   A LinearLayout which contains an ImageView and a TextView can be more
+   efficiently handled as a compound drawable (a single TextView, using the
+   drawableTop, drawableLeft, drawableRight and/or drawableBottom attributes
+   to draw one or more images adjacent to the text).
+
+   If the two widgets are offset from each other with margins, this can be
+   replaced with a drawablePadding attribute.
+
+   There's a lint quickfix to perform this conversion in the Eclipse plugin.
+
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\drawable\ic_settings.xml:4: Warning: Very long vector path (915 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector. [VectorPath]
+    <path android:fillColor="#FF000000" android:pathData="M19.14,12.94c0.04,-0.3 0.06,-0.61 0.06,-0.94 0,-0.32 -0.02,-0.64 -0.07,-0.94l2.03,-1.58c0.18,-0.14 0.23,-0.41 0.12,-0.61l-1.92,-3.32c-0.12,-0.22 -0.37,-0.29 -0.59,-0.22l-2.39,0.96c-0.5,-0.38 -1.03,-0.7 -1.62,-0.94L14.4,2.81c-0.04,-0.24 -0.24,-0.41 -0.48,-0.41h-3.84c-0.24,0 -0.43,0.17 -0.47,0.41L9.25,5.35c-0.59,0.24 -1.13,0.56 -1.62,0.94l-2.39,-0.96c-0.22,-0.08 -0.47,0 -0.59,0.22L2.74,8.87c-0.12,0.21 -0.08,0.47 0.12,0.61l2.03,1.58c-0.05,0.3 -0.09,0.63 -0.09,0.94s0.02,0.64 0.07,0.94l-2.03,1.58c-0.18,0.14 -0.23,0.41 -0.12,0.61l1.92,3.32c0.12,0.22 0.37,0.29 0.59,0.22l2.39,-0.96c0.5,0.38 1.03,0.7 1.62,0.94l0.36,2.54c0.05,0.24 0.24,0.41 0.48,0.41h3.84c0.24,0 0.44,-0.17 0.47,-0.41l0.36,-2.54c0.59,-0.24 1.13,-0.56 1.62,-0.94l2.39,0.96c0.22,0.08 0.47,0 0.59,-0.22l1.92,-3.32c0.12,-0.22 0.07,-0.47 -0.12,-0.61l-2.01,-1.58zM12,15.6c-1.98,0 -3.6,-1.62 -3.6,-3.6s1.62,-3.6 3.6,-3.6 3.6,1.62 3.6,3.6 -1.62,3.6 -3.6,3.6z" />
+                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\drawable\ic_whatsapp.xml:9: Warning: Very long vector path (1093 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector. [VectorPath]
+        android:pathData="M20.52,3.49A11.86,11.86 0,0 0,12.05 0C5.48,0 0.1,5.37 0.1,11.94c0,2.1 0.55,4.15 1.6,5.96L0,24l6.28,-1.65a11.9,11.9 0,0 0,5.77 1.47c6.57,0 11.94,-5.37 11.94,-11.94 0,-3.2 -1.25,-6.21 -3.47,-8.39zM12.06,21.8a9.87,9.87 0,0 1,-5.04 -1.38l-0.36,-0.21 -3.73,0.98 0.99,-3.64 -0.24,-0.37a9.87,9.87 0,0 1,-1.52 -5.24c0,-5.45 4.44,-9.89 9.9,-9.89 2.64,0 5.13,1.03 7,2.9a9.84,9.84 0,0 1,2.9 7c0,5.45 -4.43,9.85 -9.9,9.85zM17.49,14.4c-0.3,-0.15 -1.76,-0.87 -2.03,-0.97 -0.27,-0.1 -0.47,-0.15 -0.67,0.15 -0.2,0.3 -0.77,0.97 -0.94,1.17 -0.17,0.2 -0.35,0.22 -0.65,0.07 -0.3,-0.15 -1.26,-0.46 -2.4,-1.48 -0.89,-0.79 -1.49,-1.77 -1.66,-2.07 -0.17,-0.3 -0.02,-0.46 0.13,-0.61 0.13,-0.13 0.3,-0.35 0.45,-0.52 0.15,-0.17 0.2,-0.3 0.3,-0.5 0.1,-0.2 0.05,-0.37 -0.02,-0.52 -0.07,-0.15 -0.67,-1.62 -0.92,-2.22 -0.24,-0.58 -0.49,-0.5 -0.67,-0.51h-0.57c-0.2,0 -0.52,0.07 -0.79,0.37 -0.27,0.3 -1.04,1.02 -1.04,2.48s1.07,2.88 1.22,3.08c0.15,0.2 2.1,3.2 5.08,4.49 0.71,0.31 1.26,0.49 1.69,0.63 0.71,0.23 1.35,0.19 1.86,0.12 0.57,-0.09 1.76,-0.72 2,-1.41 0.25,-0.7 0.25,-1.29 0.18,-1.42 -0.07,-0.12 -0.28,-0.2 -0.59,-0.35z" />
+                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "VectorPath":
+   Using long vector paths is bad for performance. There are several ways to
+   make the pathData shorter:
+   * Using less precision
+   * Removing some minor details
+   * Using the Android Studio vector conversion tool
+   * Rasterizing the image (converting to PNG)
+
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_register.xml:51: Warning: Set android:baselineAligned="false" on this element for better performance [DisableBaselineAlignment]
+        <LinearLayout
+         ~~~~~~~~~~~~
+
+   Explanation for issues of type "DisableBaselineAlignment":
+   When a LinearLayout is used to distribute the space proportionally between
+   nested layouts, the baseline alignment property should be turned off to
+   make the layout computation faster.
+
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_calendar.xml:8: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_clients.xml:7: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_dashboard.xml:7: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_login.xml:7: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_logs.xml:7: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_photos.xml:8: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_rentals.xml:8: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_reservations.xml:8: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_settings.xml:7: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_transactions.xml:7: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_vehicle_form.xml:7: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_vehicles.xml:8: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_calendar_reservation_detail.xml:7: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_catalogue.xml:8: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_client_calendar.xml:8: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_client_info.xml:7: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_forgot_password.xml:6: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_home.xml:8: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_login.xml:6: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_my_reservations.xml:8: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_password_reset_confirm.xml:6: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_profile.xml:7: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_profile_edit.xml:6: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_register.xml:6: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_reservation_form.xml:7: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_vehicle_detail.xml:7: Warning: Possible overdraw: Root element paints background @color/background with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/background"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\include_admin_bottom_nav.xml:9: Warning: Possible overdraw: Root element paints background @color/surface with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/surface"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\include_bottom_nav.xml:9: Warning: Possible overdraw: Root element paints background @color/surface with a theme that also paints a background (inferred theme is @style/Theme.RentGo) [Overdraw]
+    android:background="@color/surface"
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "Overdraw":
+   If you set a background drawable on a root view, then you should use a
+   custom theme where the theme background is null. Otherwise, the theme
+   background will be painted first, only to have your custom background
+   completely cover it; this is called "overdraw".
+
+   NOTE: This detector relies on figuring out which layouts are associated
+   with which activities based on scanning the Java code, and it's currently
+   doing that using an inexact pattern matching algorithm. Therefore, it can
+   incorrectly conclude which activity the layout is associated with and then
+   wrongly complain that a background-theme is hidden.
+
+   If you want your custom background on multiple pages, then you should
+   consider making a custom theme with your custom background and just using
+   that theme instead of a root element background.
+
+   Of course it's possible that your custom drawable is translucent and you
+   want it to be mixed with the background. However, you will get better
+   performance if you pre-mix the background with your drawable and use that
+   resulting image or color as a custom theme background instead.
+
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\colors.xml:10: Warning: The resource R.color.brand_blue appears to be unused [UnusedResources]
+    <color name="brand_blue">#2563EB</color>
+           ~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\colors.xml:31: Warning: The resource R.color.light_surface appears to be unused [UnusedResources]
+    <color name="light_surface">#FAF9FC</color>
+           ~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\colors.xml:32: Warning: The resource R.color.light_surface_dim appears to be unused [UnusedResources]
+    <color name="light_surface_dim">#DBD9DD</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\colors.xml:33: Warning: The resource R.color.light_surface_bright appears to be unused [UnusedResources]
+    <color name="light_surface_bright">#FAF9FC</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\colors.xml:44: Warning: The resource R.color.light_inverse_surface appears to be unused [UnusedResources]
+    <color name="light_inverse_surface">#2F3033</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\colors.xml:45: Warning: The resource R.color.light_inverse_on_surface appears to be unused [UnusedResources]
+    <color name="light_inverse_on_surface">#F2F0F3</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\colors.xml:46: Warning: The resource R.color.light_inverse_primary appears to be unused [UnusedResources]
+    <color name="light_inverse_primary">#B0C8F1</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\colors.xml:64: Warning: The resource R.color.navy_dark appears to be unused [UnusedResources]
+    <color name="navy_dark">@color/light_primary</color>
+           ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\colors.xml:65: Warning: The resource R.color.navy_900 appears to be unused [UnusedResources]
+    <color name="navy_900">@color/brand_navy</color>
+           ~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\colors.xml:67: Warning: The resource R.color.navy_700 appears to be unused [UnusedResources]
+    <color name="navy_700">@color/info</color>
+           ~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\colors.xml:71: Warning: The resource R.color.blue_100 appears to be unused [UnusedResources]
+    <color name="blue_100">@color/light_secondary_container</color>
+           ~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\colors.xml:74: Warning: The resource R.color.accent_amber_light appears to be unused [UnusedResources]
+    <color name="accent_amber_light">@color/warning_container</color>
+           ~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\colors.xml:76: Warning: The resource R.color.black appears to be unused [UnusedResources]
+    <color name="black">#000000</color>
+           ~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:3: Warning: The resource R.dimen.screen_margin appears to be unused [UnusedResources]
+    <dimen name="screen_margin">16dp</dimen>
+           ~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:4: Warning: The resource R.dimen.card_margin appears to be unused [UnusedResources]
+    <dimen name="card_margin">10dp</dimen>
+           ~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:5: Warning: The resource R.dimen.card_padding appears to be unused [UnusedResources]
+    <dimen name="card_padding">16dp</dimen>
+           ~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:6: Warning: The resource R.dimen.section_spacing appears to be unused [UnusedResources]
+    <dimen name="section_spacing">24dp</dimen>
+           ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:7: Warning: The resource R.dimen.space_xs appears to be unused [UnusedResources]
+    <dimen name="space_xs">4dp</dimen>
+           ~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:8: Warning: The resource R.dimen.space_sm appears to be unused [UnusedResources]
+    <dimen name="space_sm">8dp</dimen>
+           ~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:9: Warning: The resource R.dimen.space_md appears to be unused [UnusedResources]
+    <dimen name="space_md">16dp</dimen>
+           ~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:10: Warning: The resource R.dimen.space_lg appears to be unused [UnusedResources]
+    <dimen name="space_lg">24dp</dimen>
+           ~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:11: Warning: The resource R.dimen.space_xl appears to be unused [UnusedResources]
+    <dimen name="space_xl">32dp</dimen>
+           ~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:12: Warning: The resource R.dimen.radius_sm appears to be unused [UnusedResources]
+    <dimen name="radius_sm">8dp</dimen>
+           ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:13: Warning: The resource R.dimen.radius_md appears to be unused [UnusedResources]
+    <dimen name="radius_md">12dp</dimen>
+           ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:14: Warning: The resource R.dimen.radius_lg appears to be unused [UnusedResources]
+    <dimen name="radius_lg">16dp</dimen>
+           ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:15: Warning: The resource R.dimen.radius_xl appears to be unused [UnusedResources]
+    <dimen name="radius_xl">24dp</dimen>
+           ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:16: Warning: The resource R.dimen.button_min_height appears to be unused [UnusedResources]
+    <dimen name="button_min_height">52dp</dimen>
+           ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:17: Warning: The resource R.dimen.field_min_height appears to be unused [UnusedResources]
+    <dimen name="field_min_height">48dp</dimen>
+           ~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:18: Warning: The resource R.dimen.icon_size appears to be unused [UnusedResources]
+    <dimen name="icon_size">24dp</dimen>
+           ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:19: Warning: The resource R.dimen.avatar_size appears to be unused [UnusedResources]
+    <dimen name="avatar_size">64dp</dimen>
+           ~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:20: Warning: The resource R.dimen.gutter_xs appears to be unused [UnusedResources]
+    <dimen name="gutter_xs">4dp</dimen>
+           ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:21: Warning: The resource R.dimen.gutter_sm appears to be unused [UnusedResources]
+    <dimen name="gutter_sm">8dp</dimen>
+           ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:22: Warning: The resource R.dimen.gutter_md appears to be unused [UnusedResources]
+    <dimen name="gutter_md">16dp</dimen>
+           ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:23: Warning: The resource R.dimen.gutter_lg appears to be unused [UnusedResources]
+    <dimen name="gutter_lg">24dp</dimen>
+           ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:24: Warning: The resource R.dimen.gutter_xl appears to be unused [UnusedResources]
+    <dimen name="gutter_xl">32dp</dimen>
+           ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:25: Warning: The resource R.dimen.section appears to be unused [UnusedResources]
+    <dimen name="section">40dp</dimen>
+           ~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:26: Warning: The resource R.dimen.page_margin appears to be unused [UnusedResources]
+    <dimen name="page_margin">16dp</dimen>
+           ~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:27: Warning: The resource R.dimen.radius_full appears to be unused [UnusedResources]
+    <dimen name="radius_full">999dp</dimen>
+           ~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\dimens.xml:28: Warning: The resource R.dimen.button_height appears to be unused [UnusedResources]
+    <dimen name="button_height">52dp</dimen>
+           ~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\drawable\ic_ac_unit.xml:1: Warning: The resource R.drawable.ic_ac_unit appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\drawable\ic_admin_panel_settings.xml:1: Warning: The resource R.drawable.ic_admin_panel_settings appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\drawable\ic_group.xml:1: Warning: The resource R.drawable.ic_group appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\drawable\ic_local_gas_station.xml:1: Warning: The resource R.drawable.ic_local_gas_station appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\drawable\ic_refresh.xml:2: Warning: The resource R.drawable.ic_refresh appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\drawable\ic_settings.xml:1: Warning: The resource R.drawable.ic_settings appears to be unused [UnusedResources]
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\menu\menu_admin.xml:2: Warning: The resource R.menu.menu_admin appears to be unused [UnusedResources]
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\font\source_code_pro.xml:2: Warning: The resource R.font.source_code_pro appears to be unused [UnusedResources]
+<font-family xmlns:android="http://schemas.android.com/apk/res/android">
+^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:4: Warning: The resource R.string.agency_name appears to be unused [UnusedResources]
+    <string name="agency_name">RentGo</string>
+            ~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:8: Warning: The resource R.string.loading appears to be unused [UnusedResources]
+    <string name="loading">Chargement…</string>
+            ~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:10: Warning: The resource R.string.error_network appears to be unused [UnusedResources]
+    <string name="error_network">Erreur réseau. Vérifiez votre connexion.</string>
+            ~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:16: Warning: The resource R.string.search appears to be unused [UnusedResources]
+    <string name="search">Rechercher</string>
+            ~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:18: Warning: The resource R.string.reset appears to be unused [UnusedResources]
+    <string name="reset">Réinitialiser</string>
+            ~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:19: Warning: The resource R.string.apply appears to be unused [UnusedResources]
+    <string name="apply">Appliquer</string>
+            ~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:21: Warning: The resource R.string.back appears to be unused [UnusedResources]
+    <string name="back">Retour</string>
+            ~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:25: Warning: The resource R.string.login_subtitle appears to be unused [UnusedResources]
+    <string name="login_subtitle">Connectez-vous à votre compte</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:29: Warning: The resource R.string.btn_go_register appears to be unused [UnusedResources]
+    <string name="btn_go_register">Créer un compte</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:41: Warning: The resource R.string.home_welcome appears to be unused [UnusedResources]
+    <string name="home_welcome">Bienvenue chez RentGo</string>
+            ~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:42: Warning: The resource R.string.home_subtitle appears to be unused [UnusedResources]
+    <string name="home_subtitle">Trouvez votre prochaine voiture</string>
+            ~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:43: Warning: The resource R.string.home_search_hint appears to be unused [UnusedResources]
+    <string name="home_search_hint">Rechercher un véhicule…</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:45: Warning: The resource R.string.btn_catalog appears to be unused [UnusedResources]
+    <string name="btn_catalog">Voir le catalogue</string>
+            ~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:46: Warning: The resource R.string.btn_my_reservations appears to be unused [UnusedResources]
+    <string name="btn_my_reservations">Mes réservations</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:47: Warning: The resource R.string.btn_profile appears to be unused [UnusedResources]
+    <string name="btn_profile">Mon profil</string>
+            ~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:58: Warning: The resource R.string.agency_location appears to be unused [UnusedResources]
+    <string name="agency_location">%1$s · %2$s</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:71: Warning: The resource R.string.empty_change_dates appears to be unused [UnusedResources]
+    <string name="empty_change_dates">Modifier les dates</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:75: Warning: The resource R.string.currency_label appears to be unused [UnusedResources]
+    <string name="currency_label">DT</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:89: Warning: The resource R.string.catalogue_title appears to be unused [UnusedResources]
+    <string name="catalogue_title">Catalogue</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:126: Warning: The resource R.string.start_date appears to be unused [UnusedResources]
+    <string name="start_date">Date de début</string>
+            ~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:127: Warning: The resource R.string.end_date appears to be unused [UnusedResources]
+    <string name="end_date">Date de fin</string>
+            ~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:128: Warning: The resource R.string.pick_date appears to be unused [UnusedResources]
+    <string name="pick_date">Choisir</string>
+            ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:135: Warning: The resource R.string.btn_submit_reservation appears to be unused [UnusedResources]
+    <string name="btn_submit_reservation">Confirmer la réservation</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:155: Warning: The resource R.string.discover_cars appears to be unused [UnusedResources]
+    <string name="discover_cars">Découvrir les voitures</string>
+            ~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:161: Warning: The resource R.string.reservation_success appears to be unused [UnusedResources]
+    <string name="reservation_success">Réservation envoyée avec succès.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:170: Warning: The resource R.string.no_reservations appears to be unused [UnusedResources]
+    <string name="no_reservations">Aucune réservation pour le moment.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:177: Warning: The resource R.string.profile_name_label appears to be unused [UnusedResources]
+    <string name="profile_name_label">Nom</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:204: Warning: The resource R.string.btn_manage_vehicles appears to be unused [UnusedResources]
+    <string name="btn_manage_vehicles">Gérer les véhicules</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:205: Warning: The resource R.string.btn_manage_reservations appears to be unused [UnusedResources]
+    <string name="btn_manage_reservations">Gérer les réservations</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:250: Warning: The resource R.string.active appears to be unused [UnusedResources]
+    <string name="active">Actif</string>
+            ~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:267: Warning: The resource R.string.status_filter_label appears to be unused [UnusedResources]
+    <string name="status_filter_label">Statut</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:288: Warning: The resource R.string.btn_close_info appears to be unused [UnusedResources]
+    <string name="btn_close_info">Fermer</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:295: Warning: The resource R.string.no_rentals appears to be unused [UnusedResources]
+    <string name="no_rentals">Aucune location.</string>
+            ~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:419: Warning: The resource R.string.calendar_today appears to be unused [UnusedResources]
+    <string name="calendar_today">Aujourd\'hui</string>
+            ~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:420: Warning: The resource R.string.calendar_legend appears to be unused [UnusedResources]
+    <string name="calendar_legend">Légende des statuts</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:433: Warning: The resource R.string.calendar_guest_saved appears to be unused [UnusedResources]
+    <string name="calendar_guest_saved">Identifiants enregistrés sur cet appareil.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:436: Warning: The resource R.string.calendar_departure appears to be unused [UnusedResources]
+    <string name="calendar_departure">Départ</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:437: Warning: The resource R.string.calendar_return appears to be unused [UnusedResources]
+    <string name="calendar_return">Retour</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:438: Warning: The resource R.string.calendar_client_label appears to be unused [UnusedResources]
+    <string name="calendar_client_label">Client</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:440: Warning: The resource R.string.calendar_all_statuses appears to be unused [UnusedResources]
+    <string name="calendar_all_statuses">Tous les statuts</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:443: Warning: The resource R.string.calendar_open_detail appears to be unused [UnusedResources]
+    <string name="calendar_open_detail">Voir le détail</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:448: Warning: The resource R.string.calendar_duration_label appears to be unused [UnusedResources]
+    <string name="calendar_duration_label">Durée</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:455: Warning: The resource R.string.calendar_choose_vehicle appears to be unused [UnusedResources]
+    <string name="calendar_choose_vehicle">Choisissez un véhicule pour cette période.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:457: Warning: The resource R.string.calendar_guest_credentials_title appears to be unused [UnusedResources]
+    <string name="calendar_guest_credentials_title">Vos identifiants</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:460: Warning: The resource R.string.calendar_detail_status appears to be unused [UnusedResources]
+    <string name="calendar_detail_status">Statut</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:469: Warning: The resource R.string.reservation_login_required appears to be unused [UnusedResources]
+    <string name="reservation_login_required">Connexion requise pour réserver</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:498: Warning: The resource R.string.account_suspended_at appears to be unused [UnusedResources]
+    <string name="account_suspended_at">Suspendu le %1$s</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:518: Warning: The resource R.string.audit_log_filter_security appears to be unused [UnusedResources]
+    <string name="audit_log_filter_security">Sécurité</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:546: Warning: The resource R.string.transaction_reservation_label appears to be unused [UnusedResources]
+    <string name="transaction_reservation_label">Réservation confirmée / en cours / terminée</string>
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:561: Warning: The resource R.string.vehicle_deleted appears to be unused [UnusedResources]
+    <string name="vehicle_deleted">Véhicule supprimé.</string>
+            ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\styles.xml:41: Warning: The resource R.style.Widget_RentGo_TextInputLayout_Icon appears to be unused [UnusedResources]
+    <style name="Widget.RentGo.TextInputLayout.Icon" parent="@style/Widget.RentGo.TextInputLayout" />
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\styles.xml:42: Warning: The resource R.style.Widget_RentGo_TextInputLayout_Password appears to be unused [UnusedResources]
+    <style name="Widget.RentGo.TextInputLayout.Password" parent="@style/Widget.RentGo.TextInputLayout" />
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\styles.xml:54: Warning: The resource R.style.Widget_RentGo_Status appears to be unused [UnusedResources]
+    <style name="Widget.RentGo.Status" parent="TextAppearance.RentGo.Label">
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\styles.xml:163: Warning: The resource R.style.TextAppearance_RentGo_Mono appears to be unused [UnusedResources]
+    <style name="TextAppearance.RentGo.Mono" parent="TextAppearance.Material3.BodyMedium">
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\view_status_badge.xml:2: Warning: The resource R.layout.view_status_badge appears to be unused [UnusedResources]
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+^
+
+   Explanation for issues of type "UnusedResources":
+   Unused resources make applications larger and slow down builds.
+
+
+   The unused resource check can ignore tests. If you want to include
+   resources that are only referenced from tests, consider packaging them in a
+   test source set instead.
+
+   You can include test sources in the unused resource check by setting the
+   system property lint.unused-resources.include-tests =true, and to exclude
+   them (usually for performance reasons), use
+   lint.unused-resources.exclude-tests =true.
+   ,
+
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\values\strings.xml:256: Warning: Use fraction character ¾ (&#190;) instead of 3/4? [TypographyFractions]
+    <string name="photo_tip">Belle photo recommandée : vue 3/4, lumière naturelle.</string>
+                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "TypographyFractions":
+   You can replace certain strings, such as 1/2, and 1/4, with dedicated
+   characters for these, such as ½ (&#189;) and ¼ (&#188;). This can help make
+   the text more readable.
+
+   https://en.wikipedia.org/wiki/Number_Forms
+
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\item_calendar_day.xml:32: Warning: Avoid using sizes smaller than 11sp: 10sp [SmallSp]
+        android:textSize="10sp" />
+        ~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SmallSp":
+   Avoid using sizes smaller than 11sp.
+
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminCalendarActivity.java:255: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            textTitle.setText(getString(R.string.calendar_week) + " · "
+                              ^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\adapters\AdminClientAdapter.java:43: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.contact.setText(phone + " · " + (user.username == null ? "" : user.username));
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminDashboardActivity.java:170: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                    DateUtils.toFrench(reservation.start_date) + " → "
+                    ^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\adapters\AdminReservationAdapter.java:56: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.dates.setText(DateUtils.toFrench(reservation.start_date) + " → "
+                             ^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\adapters\AdminTransactionAdapter.java:55: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.dates.setText(DateUtils.toFrench(transaction.reservation_start) + " → "
+                             ^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\adapters\CalendarReservationAdapter.java:48: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.dates.setText(DateUtils.toFrench(reservation.start_date) + " → "
+                             ^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\adapters\CalendarReservationAdapter.java:55: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.times.setText(holder.itemView.getContext().getString(
+                             ^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\ClientInfoActivity.java:103: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                DateUtils.toFrench(reservation.start_date) + " → "
+                ^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\ClientInfoActivity.java:112: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            note.setText(getString(R.string.note) + " : " + reservation.customer_note);
+                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\adapters\RentalAdapter.java:44: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.client.setText(holder.itemView.getContext().getString(
+                              ^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\adapters\RentalAdapter.java:46: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.period.setText(holder.itemView.getContext().getString(
+                              ^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\adapters\ReservationAdapter.java:46: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.dates.setText(DateUtils.toFrench(reservation.start_date) + " → "
+                             ^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\activities\ReservationDetailActivity.java:102: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                getString(R.string.calendar_detail_pickup_time, pickup.isEmpty() ? unknown : pickup)
+                ^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\activities\ReservationDetailActivity.java:133: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+            reference.setText(getString(R.string.calendar_reference_label)
+                              ^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\activities\ReservationFormActivity.java:247: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        textRecapDates.setText(DateUtils.toFrench(startDate) + " → " + DateUtils.toFrench(endDate));
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\adapters\VehicleAdapter.java:49: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+        holder.specs.setText(vehicle.seats + " places · "
+                             ^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\adapters\VehicleAdapter.java:49: Warning: String literal in setText can not be translated. Use Android resources instead. [SetTextI18n]
+        holder.specs.setText(vehicle.seats + " places · "
+                                             ~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\activities\VehicleDetailActivity.java:132: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                            (data.category_display == null ? "—" : data.category_display)
+                            ^
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\activities\VehicleDetailActivity.java:143: Warning: Do not concatenate text displayed with setText. Use resource string with placeholders. [SetTextI18n]
+                            .setText(data.seats + " " + getString(R.string.seats_short));
+                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "SetTextI18n":
+   When calling TextView#setText
+   * Never call Number#toString() to format numbers; it will not handle
+   fraction separators and locale-specific digits properly. Consider using
+   String#format with proper format specifications (%d or %f) instead.
+   * Do not pass a string literal (e.g. "Hello") to display text. Hardcoded
+   text can not be properly translated to other languages. Consider using
+   Android resource strings instead.
+   * Do not build messages by concatenating text chunks. Such messages can not
+   be properly translated.
+
+   https://developer.android.com/guide/topics/resources/localization.html
+
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_calendar.xml:143: Warning: Hardcoded string "L", should use @string resource [HardcodedText]
+                    android:text="L"
+                    ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_calendar.xml:151: Warning: Hardcoded string "M", should use @string resource [HardcodedText]
+                    android:text="M"
+                    ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_calendar.xml:159: Warning: Hardcoded string "M", should use @string resource [HardcodedText]
+                    android:text="M"
+                    ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_calendar.xml:167: Warning: Hardcoded string "J", should use @string resource [HardcodedText]
+                    android:text="J"
+                    ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_calendar.xml:175: Warning: Hardcoded string "V", should use @string resource [HardcodedText]
+                    android:text="V"
+                    ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_calendar.xml:183: Warning: Hardcoded string "S", should use @string resource [HardcodedText]
+                    android:text="S"
+                    ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_calendar.xml:191: Warning: Hardcoded string "D", should use @string resource [HardcodedText]
+                    android:text="D"
+                    ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_dashboard.xml:210: Warning: Hardcoded string "Gestion des clients", should use @string resource [HardcodedText]
+                android:text="Gestion des clients" />
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_client_calendar.xml:90: Warning: Hardcoded string "L", should use @string resource [HardcodedText]
+                    android:text="L"
+                    ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_client_calendar.xml:98: Warning: Hardcoded string "M", should use @string resource [HardcodedText]
+                    android:text="M"
+                    ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_client_calendar.xml:106: Warning: Hardcoded string "M", should use @string resource [HardcodedText]
+                    android:text="M"
+                    ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_client_calendar.xml:114: Warning: Hardcoded string "J", should use @string resource [HardcodedText]
+                    android:text="J"
+                    ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_client_calendar.xml:122: Warning: Hardcoded string "V", should use @string resource [HardcodedText]
+                    android:text="V"
+                    ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_client_calendar.xml:130: Warning: Hardcoded string "S", should use @string resource [HardcodedText]
+                    android:text="S"
+                    ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_client_calendar.xml:138: Warning: Hardcoded string "D", should use @string resource [HardcodedText]
+                    android:text="D"
+                    ~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_forgot_password.xml:22: Warning: Hardcoded string "Catalogue", should use @string resource [HardcodedText]
+            android:text="Catalogue" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_forgot_password.xml:39: Warning: Hardcoded string "Mot de passe oublié", should use @string resource [HardcodedText]
+            android:text="Mot de passe oublié"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_forgot_password.xml:47: Warning: Hardcoded string "Saisissez votre e-mail. Nous enverrons un lien temporaire pour choisir un nouveau mot de passe.", should use @string resource [HardcodedText]
+            android:text="Saisissez votre e-mail. Nous enverrons un lien temporaire pour choisir un nouveau mot de passe."
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_forgot_password.xml:87: Warning: Hardcoded string "Contacter l'agence", should use @string resource [HardcodedText]
+            android:text="Contacter l'agence" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_login.xml:27: Warning: Hardcoded string "Catalogue", should use @string resource [HardcodedText]
+                android:text="Catalogue" />
+                ~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_login.xml:50: Warning: Hardcoded string "Connexion RentGo", should use @string resource [HardcodedText]
+                android:text="Connexion RentGo"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_login.xml:58: Warning: Hardcoded string "Accédez à vos réservations ou à l'espace administrateur de l'agence.", should use @string resource [HardcodedText]
+                android:text="Accédez à vos réservations ou à l'espace administrateur de l'agence."
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_login.xml:77: Warning: Hardcoded string "Email ou nom d'utilisateur", should use @string resource [HardcodedText]
+                    android:text="Email ou nom d'utilisateur"
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_login.xml:91: Warning: Hardcoded string "test@rentgo.tn", should use @string resource [HardcodedText]
+                        android:hint="test@rentgo.tn"
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_login.xml:116: Warning: Hardcoded string "••••••••", should use @string resource [HardcodedText]
+                        android:hint="••••••••"
+                        ~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_login.xml:128: Warning: Hardcoded string "Mot de passe oublié ?", should use @string resource [HardcodedText]
+                    android:text="Mot de passe oublié ?" />
+                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_login.xml:160: Warning: Hardcoded string "Pas encore de compte ?", should use @string resource [HardcodedText]
+            android:text="Pas encore de compte ?"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_login.xml:169: Warning: Hardcoded string "Créer un compte", should use @string resource [HardcodedText]
+            android:text="Créer un compte" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_login.xml:184: Warning: Hardcoded string "RentGo Tunisie · Agence Tunis Centre", should use @string resource [HardcodedText]
+            android:text="RentGo Tunisie · Agence Tunis Centre"
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_profile.xml:123: Warning: Hardcoded string "Modifier mon profil", should use @string resource [HardcodedText]
+                android:text="Modifier mon profil"
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_profile_edit.xml:26: Warning: Hardcoded string "Mettez à jour vos informations de contact.", should use @string resource [HardcodedText]
+            android:text="Mettez à jour vos informations de contact."
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_profile_edit.xml:98: Warning: Hardcoded string "Enregistrer", should use @string resource [HardcodedText]
+            android:text="Enregistrer" />
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_profile_edit.xml:105: Warning: Hardcoded string "Annuler", should use @string resource [HardcodedText]
+            android:text="Annuler" />
+            ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\item_admin_client.xml:46: Warning: Hardcoded string "Appeler", should use @string resource [HardcodedText]
+                android:text="Appeler" />
+                ~~~~~~~~~~~~~~~~~~~~~~
+C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\item_admin_client.xml:54: Warning: Hardcoded string "WhatsApp", should use @string resource [HardcodedText]
+                android:text="WhatsApp" />
+                ~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "HardcodedText":
+   Hardcoding text attributes directly in layout files is bad for several
+   reasons:
+
+   * When creating configuration variations (for example for landscape or
+   portrait) you have to repeat the actual text (and keep it up to date when
+   making changes)
+
+   * The application cannot be translated to other languages by just adding
+   new translations for existing string resources.
+
+   There are quickfixes to automatically extract this hardcoded string into a
+   resource lookup.
+
+0 errors, 256 warnings

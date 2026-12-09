@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/action_admin_vehicles"
+        android:title="@string/btn_manage_vehicles"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_admin_reservations"
+        android:title="@string/btn_manage_reservations"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_admin_rentals"
+        android:title="@string/btn_active_rentals"
+        app:showAsAction="never" />
+    <item
+        android:id="@+id/action_admin_logout"
+        android:title="@string/logout"
+        app:showAsAction="never" />
+</menu>

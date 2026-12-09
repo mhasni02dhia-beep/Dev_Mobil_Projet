@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ============================================================
+         RentGo V3 / Stitch tokens. Legacy aliases are intentionally
+         retained so existing XML and Java references keep working.
+         ============================================================ -->
+
+    <!-- Brand -->
+    <color name="brand_navy">#0F294A</color>
+    <color name="brand_blue">#2563EB</color>
+
+    <!-- Light Material 3 / Stitch palette -->
+    <color name="light_primary">#00142F</color>
+    <color name="light_on_primary">#FFFFFF</color>
+    <color name="light_primary_container">#0F294A</color>
+    <color name="light_on_primary_container">#D5E3FF</color>
+    <color name="light_secondary">#0051D5</color>
+    <color name="light_on_secondary">#FFFFFF</color>
+    <color name="light_secondary_container">#DBE1FF</color>
+    <color name="light_on_secondary_container">#00174B</color>
+    <color name="light_tertiary">#230F00</color>
+    <color name="light_on_tertiary">#FFFFFF</color>
+    <color name="light_tertiary_container">#FFDCC0</color>
+    <color name="light_on_tertiary_container">#492904</color>
+    <color name="light_error">#BA1A1A</color>
+    <color name="light_on_error">#FFFFFF</color>
+    <color name="light_error_container">#FFDAD6</color>
+    <color name="light_on_error_container">#93000A</color>
+    <color name="light_background">#FAF9FC</color>
+    <color name="light_on_background">#1B1B1E</color>
+    <color name="light_surface">#FAF9FC</color>
+    <color name="light_surface_dim">#DBD9DD</color>
+    <color name="light_surface_bright">#FAF9FC</color>
+    <color name="light_surface_container_lowest">#FFFFFF</color>
+    <color name="light_surface_container_low">#F5F3F6</color>
+    <color name="light_surface_container">#EFEDF1</color>
+    <color name="light_surface_container_high">#E9E7EB</color>
+    <color name="light_surface_container_highest">#E3E2E5</color>
+    <color name="light_on_surface">#1B1B1E</color>
+    <color name="light_surface_variant">#E0E2EB</color>
+    <color name="light_on_surface_variant">#44474E</color>
+    <color name="light_outline">#74777F</color>
+    <color name="light_outline_variant">#C4C6CF</color>
+    <color name="light_inverse_surface">#2F3033</color>
+    <color name="light_inverse_on_surface">#F2F0F3</color>
+    <color name="light_inverse_primary">#B0C8F1</color>
+
+    <!-- Semantic feedback -->
+    <color name="success">#15803D</color>
+    <color name="success_container">#DCFCE7</color>
+    <color name="on_success_container">#14532D</color>
+    <color name="warning">#B45309</color>
+    <color name="warning_container">#FEF3C7</color>
+    <color name="on_warning_container">#78350F</color>
+    <color name="info">#1D4ED8</color>
+    <color name="info_container">#DBEAFE</color>
+    <color name="on_info_container">#1E3A8A</color>
+    <color name="error">#BA1A1A</color>
+    <color name="error_container">#FFDAD6</color>
+    <color name="on_error_container">#93000A</color>
+
+    <!-- Legacy RentGo aliases — DO NOT REMOVE -->
+    <color name="navy">@color/brand_navy</color>
+    <color name="navy_dark">@color/light_primary</color>
+    <color name="navy_900">@color/brand_navy</color>
+    <color name="navy_800">@color/brand_navy</color>
+    <color name="navy_700">@color/info</color>
+    <color name="accent">@color/light_secondary</color>
+    <color name="accent_light">@color/light_secondary_container</color>
+    <color name="blue_500">@color/light_secondary</color>
+    <color name="blue_100">@color/light_secondary_container</color>
+    <color name="blue_50">@color/light_surface_container_low</color>
+    <color name="accent_amber">@color/warning</color>
+    <color name="accent_amber_light">@color/warning_container</color>
+    <color name="white">@color/light_surface_container_lowest</color>
+    <color name="black">#000000</color>
+    <color name="background">@color/light_background</color>
+    <color name="surface">@color/light_surface_container_lowest</color>
+    <color name="surface_alt">@color/light_surface_container_low</color>
+    <color name="text_primary">@color/light_on_surface</color>
+    <color name="text_secondary">@color/light_on_surface_variant</color>
+    <color name="text_hint">@color/light_outline</color>
+    <color name="divider">@color/light_outline_variant</color>
+    <color name="ripple_light">#1A0051D5</color>
+
+    <!-- Reservation statuses: same `StatusViews` logic, Stitch color pairs. -->
+    <color name="status_available">@color/success</color>
+    <color name="status_pending">@color/warning</color>
+    <color name="status_unavailable">@color/error</color>
+    <color name="status_confirmed">@color/info</color>
+    <color name="status_active">@color/info</color>
+    <color name="status_completed">@color/success</color>
+    <color name="status_bg_pending">@color/warning_container</color>
+    <color name="status_bg_confirmed">@color/info_container</color>
+    <color name="status_bg_active">@color/info_container</color>
+    <color name="status_bg_completed">@color/success_container</color>
+    <color name="status_bg_rejected">@color/error_container</color>
+    <color name="status_bg_cancelled">@color/light_surface_container_high</color>
+</resources>

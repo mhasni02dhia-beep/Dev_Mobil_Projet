@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_admin_dashboard"
+        android:icon="@drawable/ic_home"
+        android:title="@string/admin_tab_dashboard" />
+    <item
+        android:id="@+id/nav_admin_vehicles"
+        android:icon="@drawable/ic_cars"
+        android:title="@string/nav_cars" />
+    <item
+        android:id="@+id/nav_admin_reservations"
+        android:icon="@drawable/ic_reservations"
+        android:title="@string/admin_tab_requests" />
+</menu>

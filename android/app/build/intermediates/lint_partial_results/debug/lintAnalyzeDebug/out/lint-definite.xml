@@ -1,0 +1,2047 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.7.3" type="incidents">
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="270"
+            column="99"
+            startOffset="12670"
+            endLine="270"
+            endColumn="110"
+            endOffset="12681"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="271"
+            column="54"
+            startOffset="12738"
+            endLine="271"
+            endColumn="65"
+            endOffset="12749"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="762"
+            column="74"
+            startOffset="38370"
+            endLine="762"
+            endColumn="85"
+            endOffset="38381"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="763"
+            column="76"
+            startOffset="38460"
+            endLine="763"
+            endColumn="87"
+            endOffset="38471"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="764"
+            column="76"
+            startOffset="38550"
+            endLine="764"
+            endColumn="87"
+            endOffset="38561"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="772"
+            column="59"
+            startOffset="39177"
+            endLine="772"
+            endColumn="70"
+            endOffset="39188"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="774"
+            column="56"
+            startOffset="39339"
+            endLine="774"
+            endColumn="67"
+            endOffset="39350"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="777"
+            column="55"
+            startOffset="39578"
+            endLine="777"
+            endColumn="66"
+            endOffset="39589"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="796"
+            column="46"
+            startOffset="40496"
+            endLine="796"
+            endColumn="57"
+            endOffset="40507"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="803"
+            column="47"
+            startOffset="41110"
+            endLine="803"
+            endColumn="58"
+            endOffset="41121"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="942"
+            column="76"
+            startOffset="48245"
+            endLine="942"
+            endColumn="87"
+            endOffset="48256"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="954"
+            column="96"
+            startOffset="49253"
+            endLine="954"
+            endColumn="107"
+            endOffset="49264"/>
+    </incident>
+
+    <incident
+        id="OldTargetApi"
+        severity="warning"
+        message="Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details.">
+        <fix-replace
+            description="Update targetSdkVersion to 36"
+            oldString="35"
+            replacement="36"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle"
+            line="12"
+            column="9"
+            startOffset="191"
+            endLine="12"
+            endColumn="21"
+            endOffset="203"/>
+    </incident>
+
+    <incident
+        id="InflateParams"
+        severity="warning"
+        message="Avoid passing `null` as the view root (needed to resolve layout parameters on the inflated layout&apos;s root element)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/activities/CatalogueActivity.java"
+            line="122"
+            column="90"
+            startOffset="4641"
+            endLine="122"
+            endColumn="94"
+            endOffset="4645"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.appcompat:appcompat than 1.7.0 is available: 1.8.0">
+        <fix-replace
+            description="Change to 1.8.0"
+            family="Update versions"
+            oldString="1.7.0"
+            replacement="1.8.0"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle"
+            line="33"
+            column="20"
+            startOffset="764"
+            endLine="33"
+            endColumn="56"
+            endOffset="800"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of com.google.android.material:material than 1.12.0 is available: 1.14.0">
+        <fix-replace
+            description="Change to 1.14.0"
+            family="Update versions"
+            oldString="1.12.0"
+            replacement="1.14.0"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle"
+            line="34"
+            column="20"
+            startOffset="820"
+            endLine="34"
+            endColumn="65"
+            endOffset="865"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.constraintlayout:constraintlayout than 2.2.0 is available: 2.2.2">
+        <fix-replace
+            description="Change to 2.2.2"
+            family="Update versions"
+            oldString="2.2.0"
+            replacement="2.2.2"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle"
+            line="35"
+            column="20"
+            startOffset="885"
+            endLine="35"
+            endColumn="70"
+            endOffset="935"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.recyclerview:recyclerview than 1.3.2 is available: 1.4.0">
+        <fix-replace
+            description="Change to 1.4.0"
+            family="Update versions"
+            oldString="1.3.2"
+            replacement="1.4.0"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle"
+            line="36"
+            column="20"
+            startOffset="955"
+            endLine="36"
+            endColumn="62"
+            endOffset="997"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.swiperefreshlayout:swiperefreshlayout than 1.1.0 is available: 1.2.0">
+        <fix-replace
+            description="Change to 1.2.0"
+            family="Update versions"
+            oldString="1.1.0"
+            replacement="1.2.0"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle"
+            line="38"
+            column="20"
+            startOffset="1075"
+            endLine="38"
+            endColumn="74"
+            endOffset="1129"/>
+    </incident>
+
+    <incident
+        id="UseCompatTextViewDrawableXml"
+        severity="warning"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`">
+        <fix-composite
+            description="Use app namespace instead of android">
+            <fix-attribute
+                description="Set drawableStartCompat=&quot;@drawable/bg_dot_pending&quot;"
+                namespace="http://schemas.android.com/apk/res-auto"
+                attribute="drawableStartCompat"
+                value="@drawable/bg_dot_pending"/>
+            <fix-attribute
+                description="Delete drawableStart"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="drawableStart"/>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_calendar.xml"
+            line="213"
+            column="21"
+            startOffset="9295"
+            endLine="213"
+            endColumn="69"
+            endOffset="9343"/>
+    </incident>
+
+    <incident
+        id="UseCompatTextViewDrawableXml"
+        severity="warning"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`">
+        <fix-composite
+            description="Use app namespace instead of android">
+            <fix-attribute
+                description="Set drawableStartCompat=&quot;@drawable/bg_dot_confirmed&quot;"
+                namespace="http://schemas.android.com/apk/res-auto"
+                attribute="drawableStartCompat"
+                value="@drawable/bg_dot_confirmed"/>
+            <fix-attribute
+                description="Delete drawableStart"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="drawableStart"/>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_calendar.xml"
+            line="222"
+            column="21"
+            startOffset="9696"
+            endLine="222"
+            endColumn="71"
+            endOffset="9746"/>
+    </incident>
+
+    <incident
+        id="UseCompatTextViewDrawableXml"
+        severity="warning"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`">
+        <fix-composite
+            description="Use app namespace instead of android">
+            <fix-attribute
+                description="Set drawableStartCompat=&quot;@drawable/bg_dot_active&quot;"
+                namespace="http://schemas.android.com/apk/res-auto"
+                attribute="drawableStartCompat"
+                value="@drawable/bg_dot_active"/>
+            <fix-attribute
+                description="Delete drawableStart"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="drawableStart"/>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_calendar.xml"
+            line="231"
+            column="21"
+            startOffset="10101"
+            endLine="231"
+            endColumn="68"
+            endOffset="10148"/>
+    </incident>
+
+    <incident
+        id="UseCompatTextViewDrawableXml"
+        severity="warning"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`">
+        <fix-composite
+            description="Use app namespace instead of android">
+            <fix-attribute
+                description="Set drawableStartCompat=&quot;@drawable/bg_dot_done&quot;"
+                namespace="http://schemas.android.com/apk/res-auto"
+                attribute="drawableStartCompat"
+                value="@drawable/bg_dot_done"/>
+            <fix-attribute
+                description="Delete drawableStart"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="drawableStart"/>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_calendar.xml"
+            line="240"
+            column="21"
+            startOffset="10505"
+            endLine="240"
+            endColumn="66"
+            endOffset="10550"/>
+    </incident>
+
+    <incident
+        id="UseCompatTextViewDrawableXml"
+        severity="warning"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`">
+        <fix-composite
+            description="Use app namespace instead of android">
+            <fix-attribute
+                description="Set drawableStartCompat=&quot;@drawable/bg_dot_pending&quot;"
+                namespace="http://schemas.android.com/apk/res-auto"
+                attribute="drawableStartCompat"
+                value="@drawable/bg_dot_pending"/>
+            <fix-attribute
+                description="Delete drawableStart"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="drawableStart"/>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_client_calendar.xml"
+            line="160"
+            column="21"
+            startOffset="6934"
+            endLine="160"
+            endColumn="69"
+            endOffset="6982"/>
+    </incident>
+
+    <incident
+        id="UseCompatTextViewDrawableXml"
+        severity="warning"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`">
+        <fix-composite
+            description="Use app namespace instead of android">
+            <fix-attribute
+                description="Set drawableStartCompat=&quot;@drawable/bg_dot_confirmed&quot;"
+                namespace="http://schemas.android.com/apk/res-auto"
+                attribute="drawableStartCompat"
+                value="@drawable/bg_dot_confirmed"/>
+            <fix-attribute
+                description="Delete drawableStart"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="drawableStart"/>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_client_calendar.xml"
+            line="169"
+            column="21"
+            startOffset="7335"
+            endLine="169"
+            endColumn="71"
+            endOffset="7385"/>
+    </incident>
+
+    <incident
+        id="UseCompatTextViewDrawableXml"
+        severity="warning"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`">
+        <fix-composite
+            description="Use app namespace instead of android">
+            <fix-attribute
+                description="Set drawableStartCompat=&quot;@drawable/bg_dot_active&quot;"
+                namespace="http://schemas.android.com/apk/res-auto"
+                attribute="drawableStartCompat"
+                value="@drawable/bg_dot_active"/>
+            <fix-attribute
+                description="Delete drawableStart"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="drawableStart"/>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_client_calendar.xml"
+            line="178"
+            column="21"
+            startOffset="7740"
+            endLine="178"
+            endColumn="68"
+            endOffset="7787"/>
+    </incident>
+
+    <incident
+        id="UseCompatTextViewDrawableXml"
+        severity="warning"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`">
+        <fix-composite
+            description="Use app namespace instead of android">
+            <fix-attribute
+                description="Set drawableStartCompat=&quot;@drawable/bg_dot_done&quot;"
+                namespace="http://schemas.android.com/apk/res-auto"
+                attribute="drawableStartCompat"
+                value="@drawable/bg_dot_done"/>
+            <fix-attribute
+                description="Delete drawableStart"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="drawableStart"/>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_client_calendar.xml"
+            line="187"
+            column="21"
+            startOffset="8144"
+            endLine="187"
+            endColumn="66"
+            endOffset="8189"/>
+    </incident>
+
+    <incident
+        id="UseCompatTextViewDrawableXml"
+        severity="warning"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`">
+        <fix-composite
+            description="Use app namespace instead of android">
+            <fix-attribute
+                description="Set drawableStartCompat=&quot;@drawable/ic_location&quot;"
+                namespace="http://schemas.android.com/apk/res-auto"
+                attribute="drawableStartCompat"
+                value="@drawable/ic_location"/>
+            <fix-attribute
+                description="Delete drawableStart"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="drawableStart"/>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_home.xml"
+            line="85"
+            column="25"
+            startOffset="3690"
+            endLine="85"
+            endColumn="70"
+            endOffset="3735"/>
+    </incident>
+
+    <incident
+        id="UseCompatTextViewDrawableXml"
+        severity="warning"
+        message="Use `app:drawableEndCompat` instead of `android:drawableEnd`">
+        <fix-composite
+            description="Use app namespace instead of android">
+            <fix-attribute
+                description="Set drawableEndCompat=&quot;@drawable/ic_calendar&quot;"
+                namespace="http://schemas.android.com/apk/res-auto"
+                attribute="drawableEndCompat"
+                value="@drawable/ic_calendar"/>
+            <fix-attribute
+                description="Delete drawableEnd"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="drawableEnd"/>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_home.xml"
+            line="149"
+            column="25"
+            startOffset="6854"
+            endLine="149"
+            endColumn="68"
+            endOffset="6897"/>
+    </incident>
+
+    <incident
+        id="UseCompatTextViewDrawableXml"
+        severity="warning"
+        message="Use `app:drawableEndCompat` instead of `android:drawableEnd`">
+        <fix-composite
+            description="Use app namespace instead of android">
+            <fix-attribute
+                description="Set drawableEndCompat=&quot;@drawable/ic_calendar&quot;"
+                namespace="http://schemas.android.com/apk/res-auto"
+                attribute="drawableEndCompat"
+                value="@drawable/ic_calendar"/>
+            <fix-attribute
+                description="Delete drawableEnd"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="drawableEnd"/>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_home.xml"
+            line="180"
+            column="25"
+            startOffset="8286"
+            endLine="180"
+            endColumn="68"
+            endOffset="8329"/>
+    </incident>
+
+    <incident
+        id="UseCompatTextViewDrawableXml"
+        severity="warning"
+        message="Use `app:drawableEndCompat` instead of `android:drawableEnd`">
+        <fix-composite
+            description="Use app namespace instead of android">
+            <fix-attribute
+                description="Set drawableEndCompat=&quot;@drawable/ic_calendar&quot;"
+                namespace="http://schemas.android.com/apk/res-auto"
+                attribute="drawableEndCompat"
+                value="@drawable/ic_calendar"/>
+            <fix-attribute
+                description="Delete drawableEnd"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="drawableEnd"/>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_reservation_form.xml"
+            line="134"
+            column="21"
+            startOffset="5942"
+            endLine="134"
+            endColumn="64"
+            endOffset="5985"/>
+    </incident>
+
+    <incident
+        id="UseCompatTextViewDrawableXml"
+        severity="warning"
+        message="Use `app:drawableEndCompat` instead of `android:drawableEnd`">
+        <fix-composite
+            description="Use app namespace instead of android">
+            <fix-attribute
+                description="Set drawableEndCompat=&quot;@drawable/ic_calendar&quot;"
+                namespace="http://schemas.android.com/apk/res-auto"
+                attribute="drawableEndCompat"
+                value="@drawable/ic_calendar"/>
+            <fix-attribute
+                description="Delete drawableEnd"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="drawableEnd"/>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_reservation_form.xml"
+            line="154"
+            column="21"
+            startOffset="6914"
+            endLine="154"
+            endColumn="64"
+            endOffset="6957"/>
+    </incident>
+
+    <incident
+        id="UseCompatTextViewDrawableXml"
+        severity="warning"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`">
+        <fix-composite
+            description="Use app namespace instead of android">
+            <fix-attribute
+                description="Set drawableStartCompat=&quot;@drawable/ic_phone&quot;"
+                namespace="http://schemas.android.com/apk/res-auto"
+                attribute="drawableStartCompat"
+                value="@drawable/ic_phone"/>
+            <fix-attribute
+                description="Delete drawableStart"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="drawableStart"/>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/item_admin_account.xml"
+            line="85"
+            column="13"
+            startOffset="3392"
+            endLine="85"
+            endColumn="55"
+            endOffset="3434"/>
+    </incident>
+
+    <incident
+        id="UseCompatTextViewDrawableXml"
+        severity="warning"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`">
+        <fix-composite
+            description="Use app namespace instead of android">
+            <fix-attribute
+                description="Set drawableStartCompat=&quot;@drawable/ic_mail&quot;"
+                namespace="http://schemas.android.com/apk/res-auto"
+                attribute="drawableStartCompat"
+                value="@drawable/ic_mail"/>
+            <fix-attribute
+                description="Delete drawableStart"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="drawableStart"/>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/item_admin_account.xml"
+            line="94"
+            column="13"
+            startOffset="3773"
+            endLine="94"
+            endColumn="54"
+            endOffset="3814"/>
+    </incident>
+
+    <incident
+        id="UseCompatTextViewDrawableXml"
+        severity="warning"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`">
+        <fix-composite
+            description="Use app namespace instead of android">
+            <fix-attribute
+                description="Set drawableStartCompat=&quot;@drawable/ic_cars&quot;"
+                namespace="http://schemas.android.com/apk/res-auto"
+                attribute="drawableStartCompat"
+                value="@drawable/ic_cars"/>
+            <fix-attribute
+                description="Delete drawableStart"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="drawableStart"/>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/item_vehicle.xml"
+            line="71"
+            column="17"
+            startOffset="2867"
+            endLine="71"
+            endColumn="58"
+            endOffset="2908"/>
+    </incident>
+
+    <incident
+        id="UseCompatTextViewDrawableXml"
+        severity="warning"
+        message="Use `app:drawableStartCompat` instead of `android:drawableStart`">
+        <fix-composite
+            description="Use app namespace instead of android">
+            <fix-attribute
+                description="Set drawableStartCompat=&quot;@drawable/bg_dot_done&quot;"
+                namespace="http://schemas.android.com/apk/res-auto"
+                attribute="drawableStartCompat"
+                value="@drawable/bg_dot_done"/>
+            <fix-attribute
+                description="Delete drawableStart"
+                namespace="http://schemas.android.com/apk/res/android"
+                attribute="drawableStart"/>
+        </fix-composite>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/view_status_badge.xml"
+            line="7"
+            column="5"
+            startOffset="286"
+            endLine="7"
+            endColumn="50"
+            endOffset="331"/>
+    </incident>
+
+    <incident
+        id="PluralsCandidate"
+        severity="warning"
+        message="Formatting %d followed by words (&quot;voitures&quot;): This should probably be a plural rather than a string">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="95"
+            column="5"
+            startOffset="4950"
+            endLine="95"
+            endColumn="58"
+            endOffset="5003"/>
+    </incident>
+
+    <incident
+        id="PluralsCandidate"
+        severity="warning"
+        message="Formatting %d followed by words (&quot;jours&quot;): This should probably be a plural rather than a string">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="118"
+            column="5"
+            startOffset="6247"
+            endLine="118"
+            endColumn="60"
+            endOffset="6302"/>
+    </incident>
+
+    <incident
+        id="PluralsCandidate"
+        severity="warning"
+        message="Formatting %d followed by words (&quot;demande&quot;): This should probably be a plural rather than a string">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="214"
+            column="5"
+            startOffset="12258"
+            endLine="214"
+            endColumn="81"
+            endOffset="12334"/>
+    </incident>
+
+    <incident
+        id="PluralsCandidate"
+        severity="warning"
+        message="Formatting %d followed by words (&quot;réservation&quot;): This should probably be a plural rather than a string">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="453"
+            column="5"
+            startOffset="23958"
+            endLine="453"
+            endColumn="81"
+            endOffset="24034"/>
+    </incident>
+
+    <incident
+        id="UseCompoundDrawables"
+        severity="warning"
+        message="This tag and its children can be replaced by one `&lt;TextView/>` and a compound drawable">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/item_admin_log.xml"
+            line="17"
+            column="10"
+            startOffset="609"
+            endLine="17"
+            endColumn="22"
+            endOffset="621"/>
+    </incident>
+
+    <incident
+        id="VectorPath"
+        severity="warning"
+        message="Very long vector path (915 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_settings.xml"
+            line="4"
+            column="59"
+            startOffset="272"
+            endLine="4"
+            endColumn="974"
+            endOffset="1187"/>
+    </incident>
+
+    <incident
+        id="VectorPath"
+        severity="warning"
+        message="Very long vector path (1093 characters), which is bad for performance. Considering reducing precision, removing minor details or rasterizing vector.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/drawable/ic_whatsapp.xml"
+            line="9"
+            column="27"
+            startOffset="295"
+            endLine="9"
+            endColumn="1120"
+            endOffset="1388"/>
+    </incident>
+
+    <incident
+        id="DisableBaselineAlignment"
+        severity="warning"
+        message="Set `android:baselineAligned=&quot;false&quot;` on this element for better performance">
+        <fix-attribute
+            description="Set baselineAligned=&quot;false&quot;"
+            robot="true"
+            independent="true"
+            namespace="http://schemas.android.com/apk/res/android"
+            attribute="baselineAligned"
+            value="false"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_register.xml"
+            line="51"
+            column="10"
+            startOffset="2040"
+            endLine="51"
+            endColumn="22"
+            endOffset="2052"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_calendar.xml"
+            line="8"
+            column="5"
+            startOffset="347"
+            endLine="8"
+            endColumn="43"
+            endOffset="385"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_clients.xml"
+            line="7"
+            column="5"
+            startOffset="296"
+            endLine="7"
+            endColumn="43"
+            endOffset="334"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_dashboard.xml"
+            line="7"
+            column="5"
+            startOffset="296"
+            endLine="7"
+            endColumn="43"
+            endOffset="334"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_login.xml"
+            line="7"
+            column="5"
+            startOffset="296"
+            endLine="7"
+            endColumn="43"
+            endOffset="334"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_logs.xml"
+            line="7"
+            column="5"
+            startOffset="296"
+            endLine="7"
+            endColumn="43"
+            endOffset="334"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_photos.xml"
+            line="8"
+            column="5"
+            startOffset="347"
+            endLine="8"
+            endColumn="43"
+            endOffset="385"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_rentals.xml"
+            line="8"
+            column="5"
+            startOffset="347"
+            endLine="8"
+            endColumn="43"
+            endOffset="385"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_reservations.xml"
+            line="8"
+            column="5"
+            startOffset="347"
+            endLine="8"
+            endColumn="43"
+            endOffset="385"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_settings.xml"
+            line="7"
+            column="5"
+            startOffset="296"
+            endLine="7"
+            endColumn="43"
+            endOffset="334"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_transactions.xml"
+            line="7"
+            column="5"
+            startOffset="296"
+            endLine="7"
+            endColumn="43"
+            endOffset="334"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_vehicle_form.xml"
+            line="7"
+            column="5"
+            startOffset="296"
+            endLine="7"
+            endColumn="43"
+            endOffset="334"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_vehicles.xml"
+            line="8"
+            column="5"
+            startOffset="347"
+            endLine="8"
+            endColumn="43"
+            endOffset="385"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_calendar_reservation_detail.xml"
+            line="7"
+            column="5"
+            startOffset="296"
+            endLine="7"
+            endColumn="43"
+            endOffset="334"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_catalogue.xml"
+            line="8"
+            column="5"
+            startOffset="347"
+            endLine="8"
+            endColumn="43"
+            endOffset="385"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_client_calendar.xml"
+            line="8"
+            column="5"
+            startOffset="347"
+            endLine="8"
+            endColumn="43"
+            endOffset="385"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_client_info.xml"
+            line="7"
+            column="5"
+            startOffset="296"
+            endLine="7"
+            endColumn="43"
+            endOffset="334"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_forgot_password.xml"
+            line="6"
+            column="5"
+            startOffset="278"
+            endLine="6"
+            endColumn="43"
+            endOffset="316"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_home.xml"
+            line="8"
+            column="5"
+            startOffset="347"
+            endLine="8"
+            endColumn="43"
+            endOffset="385"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_login.xml"
+            line="6"
+            column="5"
+            startOffset="278"
+            endLine="6"
+            endColumn="43"
+            endOffset="316"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_my_reservations.xml"
+            line="8"
+            column="5"
+            startOffset="347"
+            endLine="8"
+            endColumn="43"
+            endOffset="385"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_password_reset_confirm.xml"
+            line="6"
+            column="5"
+            startOffset="278"
+            endLine="6"
+            endColumn="43"
+            endOffset="316"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_profile.xml"
+            line="7"
+            column="5"
+            startOffset="296"
+            endLine="7"
+            endColumn="43"
+            endOffset="334"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_profile_edit.xml"
+            line="6"
+            column="5"
+            startOffset="278"
+            endLine="6"
+            endColumn="43"
+            endOffset="316"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_register.xml"
+            line="6"
+            column="5"
+            startOffset="278"
+            endLine="6"
+            endColumn="43"
+            endOffset="316"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_reservation_form.xml"
+            line="7"
+            column="5"
+            startOffset="296"
+            endLine="7"
+            endColumn="43"
+            endOffset="334"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_vehicle_detail.xml"
+            line="7"
+            column="5"
+            startOffset="296"
+            endLine="7"
+            endColumn="43"
+            endOffset="334"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/surface` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/include_admin_bottom_nav.xml"
+            line="9"
+            column="5"
+            startOffset="383"
+            endLine="9"
+            endColumn="40"
+            endOffset="418"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/surface` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/include_bottom_nav.xml"
+            line="9"
+            column="5"
+            startOffset="378"
+            endLine="9"
+            endColumn="40"
+            endOffset="413"/>
+    </incident>
+
+    <incident
+        id="TypographyFractions"
+        severity="warning"
+        message="Use fraction character ¾ (&amp;#190;) instead of 3/4?">
+        <fix-replace
+            description="Replace with ¾"
+            oldPattern="(3\s*/\s*4)"
+            replacement="¾"
+            priority="0"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/values/strings.xml"
+            line="256"
+            column="30"
+            startOffset="14849"
+            endLine="256"
+            endColumn="83"
+            endOffset="14902"/>
+    </incident>
+
+    <incident
+        id="SmallSp"
+        severity="warning"
+        message="Avoid using sizes smaller than `11sp`: `10sp`">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/item_calendar_day.xml"
+            line="32"
+            column="9"
+            startOffset="1061"
+            endLine="32"
+            endColumn="32"
+            endOffset="1084"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminCalendarActivity.java"
+            line="255"
+            column="31"
+            startOffset="11507"
+            endLine="256"
+            endColumn="84"
+            endOffset="11632"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/adapters/AdminClientAdapter.java"
+            line="43"
+            column="32"
+            startOffset="1370"
+            endLine="43"
+            endColumn="92"
+            endOffset="1430"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminDashboardActivity.java"
+            line="170"
+            column="21"
+            startOffset="7718"
+            endLine="171"
+            endColumn="71"
+            endOffset="7839"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/adapters/AdminReservationAdapter.java"
+            line="56"
+            column="30"
+            startOffset="2089"
+            endLine="59"
+            endColumn="72"
+            endOffset="2336"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/adapters/AdminTransactionAdapter.java"
+            line="55"
+            column="30"
+            startOffset="2245"
+            endLine="56"
+            endColumn="66"
+            endOffset="2368"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/adapters/CalendarReservationAdapter.java"
+            line="48"
+            column="30"
+            startOffset="1693"
+            endLine="51"
+            endColumn="72"
+            endOffset="1940"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/adapters/CalendarReservationAdapter.java"
+            line="55"
+            column="30"
+            startOffset="2219"
+            endLine="58"
+            endColumn="95"
+            endOffset="2510"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/ClientInfoActivity.java"
+            line="103"
+            column="17"
+            startOffset="4638"
+            endLine="104"
+            endColumn="67"
+            endOffset="4755"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/ClientInfoActivity.java"
+            line="112"
+            column="26"
+            startOffset="5239"
+            endLine="112"
+            endColumn="86"
+            endOffset="5299"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/adapters/RentalAdapter.java"
+            line="44"
+            column="31"
+            startOffset="1369"
+            endLine="45"
+            endColumn="77"
+            endOffset="1485"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/adapters/RentalAdapter.java"
+            line="46"
+            column="31"
+            startOffset="1518"
+            endLine="50"
+            endColumn="66"
+            endOffset="1813"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/adapters/ReservationAdapter.java"
+            line="46"
+            column="30"
+            startOffset="1567"
+            endLine="47"
+            endColumn="59"
+            endOffset="1676"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/activities/ReservationDetailActivity.java"
+            line="102"
+            column="17"
+            startOffset="4356"
+            endLine="104"
+            endColumn="65"
+            endOffset="4587"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/activities/ReservationDetailActivity.java"
+            line="133"
+            column="31"
+            startOffset="5956"
+            endLine="134"
+            endColumn="45"
+            endOffset="6045"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/activities/ReservationFormActivity.java"
+            line="247"
+            column="32"
+            startOffset="9826"
+            endLine="247"
+            endColumn="99"
+            endOffset="9893"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/adapters/VehicleAdapter.java"
+            line="49"
+            column="30"
+            startOffset="1712"
+            endLine="51"
+            endColumn="51"
+            endOffset="1858"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/adapters/VehicleAdapter.java"
+            line="49"
+            column="46"
+            startOffset="1728"
+            endLine="49"
+            endColumn="58"
+            endOffset="1740"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/activities/VehicleDetailActivity.java"
+            line="132"
+            column="29"
+            startOffset="5400"
+            endLine="135"
+            endColumn="76"
+            endOffset="5717"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/activities/VehicleDetailActivity.java"
+            line="143"
+            column="38"
+            startOffset="6216"
+            endLine="143"
+            endColumn="88"
+            endOffset="6266"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;L&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_calendar.xml"
+            line="143"
+            column="21"
+            startOffset="6292"
+            endLine="143"
+            endColumn="37"
+            endOffset="6308"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;M&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_calendar.xml"
+            line="151"
+            column="21"
+            startOffset="6637"
+            endLine="151"
+            endColumn="37"
+            endOffset="6653"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;M&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_calendar.xml"
+            line="159"
+            column="21"
+            startOffset="6982"
+            endLine="159"
+            endColumn="37"
+            endOffset="6998"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;J&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_calendar.xml"
+            line="167"
+            column="21"
+            startOffset="7327"
+            endLine="167"
+            endColumn="37"
+            endOffset="7343"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;V&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_calendar.xml"
+            line="175"
+            column="21"
+            startOffset="7672"
+            endLine="175"
+            endColumn="37"
+            endOffset="7688"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;S&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_calendar.xml"
+            line="183"
+            column="21"
+            startOffset="8017"
+            endLine="183"
+            endColumn="37"
+            endOffset="8033"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;D&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_calendar.xml"
+            line="191"
+            column="21"
+            startOffset="8362"
+            endLine="191"
+            endColumn="37"
+            endOffset="8378"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Gestion des clients&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_dashboard.xml"
+            line="210"
+            column="17"
+            startOffset="9858"
+            endLine="210"
+            endColumn="51"
+            endOffset="9892"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;L&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_client_calendar.xml"
+            line="90"
+            column="21"
+            startOffset="3936"
+            endLine="90"
+            endColumn="37"
+            endOffset="3952"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;M&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_client_calendar.xml"
+            line="98"
+            column="21"
+            startOffset="4281"
+            endLine="98"
+            endColumn="37"
+            endOffset="4297"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;M&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_client_calendar.xml"
+            line="106"
+            column="21"
+            startOffset="4626"
+            endLine="106"
+            endColumn="37"
+            endOffset="4642"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;J&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_client_calendar.xml"
+            line="114"
+            column="21"
+            startOffset="4971"
+            endLine="114"
+            endColumn="37"
+            endOffset="4987"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;V&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_client_calendar.xml"
+            line="122"
+            column="21"
+            startOffset="5316"
+            endLine="122"
+            endColumn="37"
+            endOffset="5332"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;S&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_client_calendar.xml"
+            line="130"
+            column="21"
+            startOffset="5661"
+            endLine="130"
+            endColumn="37"
+            endOffset="5677"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;D&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_client_calendar.xml"
+            line="138"
+            column="21"
+            startOffset="6006"
+            endLine="138"
+            endColumn="37"
+            endOffset="6022"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Catalogue&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_forgot_password.xml"
+            line="22"
+            column="13"
+            startOffset="890"
+            endLine="22"
+            endColumn="37"
+            endOffset="914"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Mot de passe oublié&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_forgot_password.xml"
+            line="39"
+            column="13"
+            startOffset="1518"
+            endLine="39"
+            endColumn="47"
+            endOffset="1552"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Saisissez votre e-mail. Nous enverrons un lien temporaire pour choisir un nouveau mot de passe.&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_forgot_password.xml"
+            line="47"
+            column="13"
+            startOffset="1839"
+            endLine="47"
+            endColumn="123"
+            endOffset="1949"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Contacter l&apos;agence&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_forgot_password.xml"
+            line="87"
+            column="13"
+            startOffset="3688"
+            endLine="87"
+            endColumn="46"
+            endOffset="3721"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Catalogue&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_login.xml"
+            line="27"
+            column="17"
+            startOffset="1072"
+            endLine="27"
+            endColumn="41"
+            endOffset="1096"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Connexion RentGo&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_login.xml"
+            line="50"
+            column="17"
+            startOffset="1943"
+            endLine="50"
+            endColumn="48"
+            endOffset="1974"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Accédez à vos réservations ou à l&apos;espace administrateur de l&apos;agence.&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_login.xml"
+            line="58"
+            column="17"
+            startOffset="2288"
+            endLine="58"
+            endColumn="100"
+            endOffset="2371"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Email ou nom d&apos;utilisateur&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_login.xml"
+            line="77"
+            column="21"
+            startOffset="3105"
+            endLine="77"
+            endColumn="62"
+            endOffset="3146"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;test@rentgo.tn&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_login.xml"
+            line="91"
+            column="25"
+            startOffset="3872"
+            endLine="91"
+            endColumn="54"
+            endOffset="3901"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;••••••••&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_login.xml"
+            line="116"
+            column="25"
+            startOffset="5161"
+            endLine="116"
+            endColumn="48"
+            endOffset="5184"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Mot de passe oublié ?&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_login.xml"
+            line="128"
+            column="21"
+            startOffset="5772"
+            endLine="128"
+            endColumn="57"
+            endOffset="5808"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Pas encore de compte ?&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_login.xml"
+            line="160"
+            column="13"
+            startOffset="7144"
+            endLine="160"
+            endColumn="50"
+            endOffset="7181"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Créer un compte&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_login.xml"
+            line="169"
+            column="13"
+            startOffset="7569"
+            endLine="169"
+            endColumn="43"
+            endOffset="7599"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;RentGo Tunisie · Agence Tunis Centre&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_login.xml"
+            line="184"
+            column="13"
+            startOffset="8163"
+            endLine="184"
+            endColumn="64"
+            endOffset="8214"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Modifier mon profil&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_profile.xml"
+            line="123"
+            column="17"
+            startOffset="5507"
+            endLine="123"
+            endColumn="51"
+            endOffset="5541"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Mettez à jour vos informations de contact.&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_profile_edit.xml"
+            line="26"
+            column="13"
+            startOffset="1011"
+            endLine="26"
+            endColumn="70"
+            endOffset="1068"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Enregistrer&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_profile_edit.xml"
+            line="98"
+            column="13"
+            startOffset="4306"
+            endLine="98"
+            endColumn="39"
+            endOffset="4332"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Annuler&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_profile_edit.xml"
+            line="105"
+            column="13"
+            startOffset="4607"
+            endLine="105"
+            endColumn="35"
+            endOffset="4629"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Appeler&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/item_admin_client.xml"
+            line="46"
+            column="17"
+            startOffset="1944"
+            endLine="46"
+            endColumn="39"
+            endOffset="1966"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;WhatsApp&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/item_admin_client.xml"
+            line="54"
+            column="17"
+            startOffset="2302"
+            endLine="54"
+            endColumn="40"
+            endOffset="2325"/>
+    </incident>
+
+</incidents>

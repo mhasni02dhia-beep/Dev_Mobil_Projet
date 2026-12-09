@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/status_bg_pending" />
+    <corners android:radius="999dp" />
+    <padding android:start="10dp" android:top="5dp" android:end="10dp" android:bottom="5dp" />
+</shape>
+

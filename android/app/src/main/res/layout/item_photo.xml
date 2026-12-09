@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    style="@style/Widget.RentGo.Card">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/imagePhoto"
+            android:layout_width="match_parent"
+            android:layout_height="170dp"
+            android:background="@drawable/bg_placeholder"
+            android:contentDescription="@string/admin_photos_title"
+            android:scaleType="centerCrop"
+            android:src="@drawable/ic_car_placeholder" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDeletePhoto"
+            style="@style/Widget.RentGo.Button.Text"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_delete_photo" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
