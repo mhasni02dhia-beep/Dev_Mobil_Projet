@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # RentGo V3 — Location de voitures (une seule agence, Tunisie)
 
 Application Android **Java + XML** connectée à un backend **Django REST Framework**.  
@@ -200,3 +201,6 @@ Résultats vérifiés lors du développement V3 : **37/37 tests backend OK**, **
 - Les photos de démonstration sont générées automatiquement et doivent être remplacées par de vraies photos de l'agence.
 - Les notifications sont exposées par API mais pas affichées dans un écran dédié côté Android (les actions métier affichent des messages).
 - `ALLOWED_HOSTS` et `DEBUG=True` sont configurés pour le développement local uniquement.
+=======
+# Dev_Mobil_Projet
+>>>>>>> b02316c400ea64e12467ab5a76100bc598eca2ea
