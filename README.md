@@ -159,12 +159,3 @@ Les évolutions envisagées comprennent notamment :
 - étudier une synchronisation contrôlée entre le mode hors ligne et le serveur ;
 - intégrer ultérieurement un moyen de paiement en ligne.
 
-Ces éléments sont des pistes d'évolution et ne sont pas présentés comme des fonctionnalités déjà livrées.
-
-## 📚 Pour en savoir plus
-
-Les comptes de démonstration, l'installation et les maquettes sont décrits dans le dossier `docs/`.
-
----
-
-*Projet de développement mobile : application de location de voitures pour une agence en Tunisie.*
