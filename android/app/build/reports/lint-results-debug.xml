@@ -15,7 +15,7 @@
         errorLine2="                                                                                                  ~~~~~~~~~~~">
         <location
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
-            line="270"
+            line="275"
             column="99"/>
     </issue>
 
@@ -33,7 +33,7 @@
         errorLine2="                                                     ~~~~~~~~~~~">
         <location
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
-            line="271"
+            line="276"
             column="54"/>
     </issue>
 
@@ -51,7 +51,7 @@
         errorLine2="                                                                         ~~~~~~~~~~~">
         <location
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
-            line="762"
+            line="767"
             column="74"/>
     </issue>
 
@@ -69,7 +69,7 @@
         errorLine2="                                                                           ~~~~~~~~~~~">
         <location
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
-            line="763"
+            line="768"
             column="76"/>
     </issue>
 
@@ -87,7 +87,7 @@
         errorLine2="                                                                           ~~~~~~~~~~~">
         <location
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
-            line="764"
+            line="769"
             column="76"/>
     </issue>
 
@@ -105,7 +105,7 @@
         errorLine2="                                                          ~~~~~~~~~~~">
         <location
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
-            line="772"
+            line="777"
             column="59"/>
     </issue>
 
@@ -123,7 +123,7 @@
         errorLine2="                                                       ~~~~~~~~~~~">
         <location
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
-            line="774"
+            line="779"
             column="56"/>
     </issue>
 
@@ -141,7 +141,7 @@
         errorLine2="                                                      ~~~~~~~~~~~">
         <location
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
-            line="777"
+            line="782"
             column="55"/>
     </issue>
 
@@ -159,7 +159,7 @@
         errorLine2="                                             ~~~~~~~~~~~">
         <location
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
-            line="796"
+            line="801"
             column="46"/>
     </issue>
 
@@ -177,7 +177,7 @@
         errorLine2="                                              ~~~~~~~~~~~">
         <location
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
-            line="803"
+            line="808"
             column="47"/>
     </issue>
 
@@ -195,7 +195,7 @@
         errorLine2="                                                                           ~~~~~~~~~~~">
         <location
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
-            line="942"
+            line="947"
             column="76"/>
     </issue>
 
@@ -213,8 +213,188 @@
         errorLine2="                                                                                               ~~~~~~~~~~~">
         <location
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
-            line="954"
+            line="959"
             column="96"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        severity="Warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
+        category="Correctness"
+        priority="6"
+        summary="Implied default locale in case conversion"
+        explanation="Calling `String#toLowerCase()` or `#toUpperCase()` **without specifying an explicit locale** is a common source of bugs. The reason for that is that those methods will use the current locale on the user&apos;s device, and even though the code appears to work correctly when you are developing the app, it will fail in some locales. For example, in the Turkish locale, the uppercase replacement for `i` is **not** `I`.&#xA;&#xA;If you want the methods to just perform ASCII replacement, for example to convert an enum name, call `String#toUpperCase(Locale.ROOT)` instead. If you really want to use the current locale, call `String#toUpperCase(Locale.getDefault())` instead."
+        url="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        urls="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        errorLine1="        String search = filters == null ? &quot;&quot; : safe(filters.get(&quot;search&quot;)).toLowerCase();"
+        errorLine2="                                                                           ~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
+            line="1219"
+            column="76"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        severity="Warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
+        category="Correctness"
+        priority="6"
+        summary="Implied default locale in case conversion"
+        explanation="Calling `String#toLowerCase()` or `#toUpperCase()` **without specifying an explicit locale** is a common source of bugs. The reason for that is that those methods will use the current locale on the user&apos;s device, and even though the code appears to work correctly when you are developing the app, it will fail in some locales. For example, in the Turkish locale, the uppercase replacement for `i` is **not** `I`.&#xA;&#xA;If you want the methods to just perform ASCII replacement, for example to convert an enum name, call `String#toUpperCase(Locale.ROOT)` instead. If you really want to use the current locale, call `String#toUpperCase(Locale.getDefault())` instead."
+        url="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        urls="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        errorLine1="            if (!search.isEmpty() &amp;&amp; !((record.station == null ? &quot;&quot; : record.station) + &quot; &quot; + (record.note == null ? &quot;&quot; : record.note)).toLowerCase().contains(search)) continue;"
+        errorLine2="                                                                                                                                        ~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
+            line="1233"
+            column="137"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        severity="Warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
+        category="Correctness"
+        priority="6"
+        summary="Implied default locale in case conversion"
+        explanation="Calling `String#toLowerCase()` or `#toUpperCase()` **without specifying an explicit locale** is a common source of bugs. The reason for that is that those methods will use the current locale on the user&apos;s device, and even though the code appears to work correctly when you are developing the app, it will fail in some locales. For example, in the Turkish locale, the uppercase replacement for `i` is **not** `I`.&#xA;&#xA;If you want the methods to just perform ASCII replacement, for example to convert an enum name, call `String#toUpperCase(Locale.ROOT)` instead. If you really want to use the current locale, call `String#toUpperCase(Locale.getDefault())` instead."
+        url="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        urls="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        errorLine1="        String search = filters == null ? &quot;&quot; : safe(filters.get(&quot;search&quot;)).toLowerCase();"
+        errorLine2="                                                                           ~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
+            line="1363"
+            column="76"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        severity="Warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
+        category="Correctness"
+        priority="6"
+        summary="Implied default locale in case conversion"
+        explanation="Calling `String#toLowerCase()` or `#toUpperCase()` **without specifying an explicit locale** is a common source of bugs. The reason for that is that those methods will use the current locale on the user&apos;s device, and even though the code appears to work correctly when you are developing the app, it will fail in some locales. For example, in the Turkish locale, the uppercase replacement for `i` is **not** `I`.&#xA;&#xA;If you want the methods to just perform ASCII replacement, for example to convert an enum name, call `String#toUpperCase(Locale.ROOT)` instead. If you really want to use the current locale, call `String#toUpperCase(Locale.getDefault())` instead."
+        url="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        urls="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        errorLine1="            if (!search.isEmpty() &amp;&amp; !((inspection.control_center == null ? &quot;&quot; : inspection.control_center) + &quot; &quot; + (inspection.comment == null ? &quot;&quot; : inspection.comment) + &quot; &quot; + vehicle.full_name).toLowerCase().contains(search)) continue;"
+        errorLine2="                                                                                                                                                                                                      ~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
+            line="1368"
+            column="199"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        severity="Warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
+        category="Correctness"
+        priority="6"
+        summary="Implied default locale in case conversion"
+        explanation="Calling `String#toLowerCase()` or `#toUpperCase()` **without specifying an explicit locale** is a common source of bugs. The reason for that is that those methods will use the current locale on the user&apos;s device, and even though the code appears to work correctly when you are developing the app, it will fail in some locales. For example, in the Turkish locale, the uppercase replacement for `i` is **not** `I`.&#xA;&#xA;If you want the methods to just perform ASCII replacement, for example to convert an enum name, call `String#toUpperCase(Locale.ROOT)` instead. If you really want to use the current locale, call `String#toUpperCase(Locale.getDefault())` instead."
+        url="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        urls="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        errorLine1="        if (!managerOnly()) return LocalCall.failure(&quot;Accès administrateur requis.&quot;); List&lt;TechnicalModels.SparePart> result = new ArrayList&lt;>(); String search = filters == null ? &quot;&quot; : safe(filters.get(&quot;search&quot;)).toLowerCase(); String category = filters == null ? &quot;&quot; : safe(filters.get(&quot;category&quot;));"
+        errorLine2="                                                                                                                                                                                                                     ~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
+            line="1449"
+            column="214"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        severity="Warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
+        category="Correctness"
+        priority="6"
+        summary="Implied default locale in case conversion"
+        explanation="Calling `String#toLowerCase()` or `#toUpperCase()` **without specifying an explicit locale** is a common source of bugs. The reason for that is that those methods will use the current locale on the user&apos;s device, and even though the code appears to work correctly when you are developing the app, it will fail in some locales. For example, in the Turkish locale, the uppercase replacement for `i` is **not** `I`.&#xA;&#xA;If you want the methods to just perform ASCII replacement, for example to convert an enum name, call `String#toUpperCase(Locale.ROOT)` instead. If you really want to use the current locale, call `String#toUpperCase(Locale.getDefault())` instead."
+        url="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        urls="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        errorLine1="        for (TechnicalModels.SparePart part : store.db().technicalParts) { if (!canManageTechnicalPart(part)) continue; if (!search.isEmpty() &amp;&amp; !((part.name == null ? &quot;&quot; : part.name) + &quot; &quot; + (part.reference == null ? &quot;&quot; : part.reference) + &quot; &quot; + (part.supplier == null ? &quot;&quot; : part.supplier)).toLowerCase().contains(search)) continue; if (!category.isEmpty() &amp;&amp; !category.equalsIgnoreCase(part.category == null ? &quot;&quot; : part.category)) continue; refreshPart(part); if (low &amp;&amp; !part.is_low_stock) continue; result.add(part); } return LocalCall.success(result);"
+        errorLine2="                                                                                                                                                                                                                                                                                                     ~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
+            line="1451"
+            column="294"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        severity="Warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
+        category="Correctness"
+        priority="6"
+        summary="Implied default locale in case conversion"
+        explanation="Calling `String#toLowerCase()` or `#toUpperCase()` **without specifying an explicit locale** is a common source of bugs. The reason for that is that those methods will use the current locale on the user&apos;s device, and even though the code appears to work correctly when you are developing the app, it will fail in some locales. For example, in the Turkish locale, the uppercase replacement for `i` is **not** `I`.&#xA;&#xA;If you want the methods to just perform ASCII replacement, for example to convert an enum name, call `String#toUpperCase(Locale.ROOT)` instead. If you really want to use the current locale, call `String#toUpperCase(Locale.getDefault())` instead."
+        url="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        urls="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        errorLine1="        if (!managerOnly()) return LocalCall.failure(&quot;Accès administrateur requis.&quot;); List&lt;TechnicalModels.Repair> result=new ArrayList&lt;>();String vehicleId=filters==null?&quot;&quot;:safe(filters.get(&quot;vehicle_id&quot;));String repairStatus=filters==null?&quot;&quot;:safe(filters.get(&quot;status&quot;));String severity=filters==null?&quot;&quot;:safe(filters.get(&quot;severity&quot;));String search=filters==null?&quot;&quot;:safe(filters.get(&quot;search&quot;)).toLowerCase();for(TechnicalModels.Repair repair:store.db().technicalRepairs){Vehicle vehicle=store.vehicle(repair.vehicle==null?0:repair.vehicle);if(!canManageTechnicalVehicle(vehicle))continue;if(!vehicleId.isEmpty()&amp;&amp;repair.vehicle!=null&amp;&amp;!vehicleId.equals(String.valueOf(repair.vehicle)))continue;if(!repairStatus.isEmpty()&amp;&amp;!repairStatus.equals(repair.status))continue;if(!severity.isEmpty()&amp;&amp;!severity.equals(repair.severity))continue;if(!search.isEmpty()&amp;&amp;!((repair.description==null?&quot;&quot;:repair.description)+&quot; &quot;+(repair.repair_type==null?&quot;&quot;:repair.repair_type)+&quot; &quot;+vehicle.full_name).toLowerCase().contains(search))continue;attachRepair(repair);result.add(repair);}return LocalCall.success(result);"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                         ~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
+            line="1495"
+            column="394"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        severity="Warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
+        category="Correctness"
+        priority="6"
+        summary="Implied default locale in case conversion"
+        explanation="Calling `String#toLowerCase()` or `#toUpperCase()` **without specifying an explicit locale** is a common source of bugs. The reason for that is that those methods will use the current locale on the user&apos;s device, and even though the code appears to work correctly when you are developing the app, it will fail in some locales. For example, in the Turkish locale, the uppercase replacement for `i` is **not** `I`.&#xA;&#xA;If you want the methods to just perform ASCII replacement, for example to convert an enum name, call `String#toUpperCase(Locale.ROOT)` instead. If you really want to use the current locale, call `String#toUpperCase(Locale.getDefault())` instead."
+        url="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        urls="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        errorLine1="        if (!managerOnly()) return LocalCall.failure(&quot;Accès administrateur requis.&quot;); List&lt;TechnicalModels.Repair> result=new ArrayList&lt;>();String vehicleId=filters==null?&quot;&quot;:safe(filters.get(&quot;vehicle_id&quot;));String repairStatus=filters==null?&quot;&quot;:safe(filters.get(&quot;status&quot;));String severity=filters==null?&quot;&quot;:safe(filters.get(&quot;severity&quot;));String search=filters==null?&quot;&quot;:safe(filters.get(&quot;search&quot;)).toLowerCase();for(TechnicalModels.Repair repair:store.db().technicalRepairs){Vehicle vehicle=store.vehicle(repair.vehicle==null?0:repair.vehicle);if(!canManageTechnicalVehicle(vehicle))continue;if(!vehicleId.isEmpty()&amp;&amp;repair.vehicle!=null&amp;&amp;!vehicleId.equals(String.valueOf(repair.vehicle)))continue;if(!repairStatus.isEmpty()&amp;&amp;!repairStatus.equals(repair.status))continue;if(!severity.isEmpty()&amp;&amp;!severity.equals(repair.severity))continue;if(!search.isEmpty()&amp;&amp;!((repair.description==null?&quot;&quot;:repair.description)+&quot; &quot;+(repair.repair_type==null?&quot;&quot;:repair.repair_type)+&quot; &quot;+vehicle.full_name).toLowerCase().contains(search))continue;attachRepair(repair);result.add(repair);}return LocalCall.success(result);"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      ~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
+            line="1495"
+            column="983"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        severity="Warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
+        category="Correctness"
+        priority="6"
+        summary="Implied default locale in case conversion"
+        explanation="Calling `String#toLowerCase()` or `#toUpperCase()` **without specifying an explicit locale** is a common source of bugs. The reason for that is that those methods will use the current locale on the user&apos;s device, and even though the code appears to work correctly when you are developing the app, it will fail in some locales. For example, in the Turkish locale, the uppercase replacement for `i` is **not** `I`.&#xA;&#xA;If you want the methods to just perform ASCII replacement, for example to convert an enum name, call `String#toUpperCase(Locale.ROOT)` instead. If you really want to use the current locale, call `String#toUpperCase(Locale.getDefault())` instead."
+        url="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        urls="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        errorLine1="    public Call&lt;List&lt;TechnicalModels.Accident>> technicalAccidents(Map&lt;String, String> filters) { if(!managerOnly())return LocalCall.failure(&quot;Accès administrateur requis.&quot;);List&lt;TechnicalModels.Accident>result=new ArrayList&lt;>();String vehicleId=filters==null?&quot;&quot;:safe(filters.get(&quot;vehicle_id&quot;));String accidentStatus=filters==null?&quot;&quot;:safe(filters.get(&quot;status&quot;));String severity=filters==null?&quot;&quot;:safe(filters.get(&quot;severity&quot;));if(severity.isEmpty()&amp;&amp;filters!=null)severity=safe(filters.get(&quot;damage_level&quot;));String search=filters==null?&quot;&quot;:safe(filters.get(&quot;search&quot;)).toLowerCase();for(TechnicalModels.Accident accident:store.db().technicalAccidents){Vehicle vehicle=store.vehicle(accident.vehicle==null?0:accident.vehicle);if(!canManageTechnicalVehicle(vehicle))continue;if(!vehicleId.isEmpty()&amp;&amp;accident.vehicle!=null&amp;&amp;!vehicleId.equals(String.valueOf(accident.vehicle)))continue;if(!accidentStatus.isEmpty()&amp;&amp;!accidentStatus.equals(accident.status))continue;if(!severity.isEmpty()&amp;&amp;!severity.equals(accident.damage_level))continue;if(!search.isEmpty()&amp;&amp;!((accident.location==null?&quot;&quot;:accident.location)+&quot; &quot;+(accident.circumstances==null?&quot;&quot;:accident.circumstances)+&quot; &quot;+(accident.driver==null?&quot;&quot;:accident.driver)).toLowerCase().contains(search))continue;attachAccident(accident);result.add(accident);}return LocalCall.success(result); }"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
+            line="1536"
+            column="564"/>
+    </issue>
+
+    <issue
+        id="DefaultLocale"
+        severity="Warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`."
+        category="Correctness"
+        priority="6"
+        summary="Implied default locale in case conversion"
+        explanation="Calling `String#toLowerCase()` or `#toUpperCase()` **without specifying an explicit locale** is a common source of bugs. The reason for that is that those methods will use the current locale on the user&apos;s device, and even though the code appears to work correctly when you are developing the app, it will fail in some locales. For example, in the Turkish locale, the uppercase replacement for `i` is **not** `I`.&#xA;&#xA;If you want the methods to just perform ASCII replacement, for example to convert an enum name, call `String#toUpperCase(Locale.ROOT)` instead. If you really want to use the current locale, call `String#toUpperCase(Locale.getDefault())` instead."
+        url="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        urls="https://developer.android.com/reference/java/util/Locale.html#default_locale"
+        errorLine1="    public Call&lt;List&lt;TechnicalModels.Accident>> technicalAccidents(Map&lt;String, String> filters) { if(!managerOnly())return LocalCall.failure(&quot;Accès administrateur requis.&quot;);List&lt;TechnicalModels.Accident>result=new ArrayList&lt;>();String vehicleId=filters==null?&quot;&quot;:safe(filters.get(&quot;vehicle_id&quot;));String accidentStatus=filters==null?&quot;&quot;:safe(filters.get(&quot;status&quot;));String severity=filters==null?&quot;&quot;:safe(filters.get(&quot;severity&quot;));if(severity.isEmpty()&amp;&amp;filters!=null)severity=safe(filters.get(&quot;damage_level&quot;));String search=filters==null?&quot;&quot;:safe(filters.get(&quot;search&quot;)).toLowerCase();for(TechnicalModels.Accident accident:store.db().technicalAccidents){Vehicle vehicle=store.vehicle(accident.vehicle==null?0:accident.vehicle);if(!canManageTechnicalVehicle(vehicle))continue;if(!vehicleId.isEmpty()&amp;&amp;accident.vehicle!=null&amp;&amp;!vehicleId.equals(String.valueOf(accident.vehicle)))continue;if(!accidentStatus.isEmpty()&amp;&amp;!accidentStatus.equals(accident.status))continue;if(!severity.isEmpty()&amp;&amp;!severity.equals(accident.damage_level))continue;if(!search.isEmpty()&amp;&amp;!((accident.location==null?&quot;&quot;:accident.location)+&quot; &quot;+(accident.circumstances==null?&quot;&quot;:accident.circumstances)+&quot; &quot;+(accident.driver==null?&quot;&quot;:accident.driver)).toLowerCase().contains(search))continue;attachAccident(accident);result.add(accident);}return LocalCall.success(result); }"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\local\LocalRentGoApi.java"
+            line="1536"
+            column="1210"/>
     </issue>
 
     <issue
@@ -669,6 +849,38 @@
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\activities\CatalogueActivity.java"
             line="122"
             column="90"/>
+    </issue>
+
+    <issue
+        id="UseSwitchCompatOrMaterialCode"
+        severity="Warning"
+        message="Use `SwitchCompat` from AppCompat or `MaterialSwitch` from Material library"
+        category="Correctness"
+        priority="5"
+        summary="Replace usage of `Switch` widget"
+        explanation="Use `SwitchCompat` from AppCompat or `MaterialSwitch` from Material library"
+        errorLine1="    private void showForm(TechnicalModels.FuelRecord existing){android.widget.LinearLayout form=TechnicalUi.vertical(this);Spinner vehicle=TechnicalUi.spinner(this,form,new String[]{&quot;Sélectionner un véhicule&quot;});vehicle.setTag(new ArrayList&lt;Integer>());TechnicalUi.loadVehicles(this,vehicle,existing==null?null:existing.vehicle);EditText date=TechnicalUi.field(this,form,&quot;Date JJ/MM/AAAA&quot;,existing==null?DateUtils.today():existing.recorded_date);date.setOnClickListener(v->DateUtils.pickDate(this,existing==null?DateUtils.today():existing.recorded_date,picked->date.setText(DateUtils.format(picked))));EditText odometer=TechnicalUi.field(this,form,&quot;Kilométrage&quot;,existing==null?&quot;&quot;:String.valueOf(existing.odometer_km));EditText volume=TechnicalUi.field(this,form,&quot;Litres ou kWh&quot;,existing==null?&quot;&quot;:(existing.unit!=null&amp;&amp;existing.unit.equals(&quot;KWH&quot;)?existing.kwh:existing.liters));Spinner unit=TechnicalUi.spinner(this,form,new String[]{&quot;Litres&quot;,&quot;kWh&quot;});unit.setSelection(existing!=null&amp;&amp;&quot;KWH&quot;.equals(existing.unit)?1:0);EditText unitPrice=TechnicalUi.field(this,form,&quot;Prix unitaire&quot;,existing==null?&quot;&quot;:existing.unit_price);EditText amount=TechnicalUi.field(this,form,&quot;Montant (DT, optionnel)&quot;,existing==null?&quot;&quot;:existing.amount);EditText station=TechnicalUi.field(this,form,&quot;Station-service&quot;,existing==null?&quot;&quot;:existing.station);Switch full=new Switch(this);full.setText(&quot;Plein complet&quot;);full.setChecked(existing==null||existing.is_full);form.addView(full);EditText note=TechnicalUi.field(this,form,&quot;Note&quot;,existing==null?&quot;&quot;:existing.note);AlertDialog.Builder builder=new AlertDialog.Builder(this).setTitle(existing==null?&quot;Ajouter un ravitaillement&quot;:&quot;Modifier&quot;).setView(form).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.save,(d,w)->{});AlertDialog dialog=builder.create();dialog.setOnShowListener(ignored->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{int vehicleId=TechnicalUi.vehicleId(vehicle);if(vehicleId&lt;=0){toast(&quot;Véhicule requis.&quot;);return;}Map&lt;String,Object>body=new HashMap&lt;>();body.put(&quot;vehicle&quot;,vehicleId);body.put(&quot;recorded_date&quot;,TechnicalUi.text(date));body.put(&quot;odometer_km&quot;,TechnicalUi.integer(odometer,0));body.put(&quot;volume&quot;,TechnicalUi.number(volume,&quot;0&quot;));body.put(&quot;unit&quot;,unit.getSelectedItemPosition()==1?&quot;KWH&quot;:&quot;LITERS&quot;);body.put(&quot;unit_price&quot;,TechnicalUi.number(unitPrice,&quot;0&quot;));if(!TechnicalUi.text(amount).isEmpty())body.put(&quot;amount&quot;,TechnicalUi.number(amount,&quot;0&quot;));body.put(&quot;station&quot;,TechnicalUi.text(station));body.put(&quot;is_full&quot;,full.isChecked());body.put(&quot;note&quot;,TechnicalUi.text(note));retrofit2.Call&lt;TechnicalModels.FuelRecord>call=existing==null?ApiClient.api().technicalFuelCreate(body):ApiClient.api().technicalFuelUpdate(existing.id,body);call.enqueue(new SimpleCallback&lt;TechnicalModels.FuelRecord>(saved->{dialog.dismiss();load();},message->toast(message)));}));dialog.show();}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminFuelActivity.java"
+            line="36"
+            column="1323"/>
+    </issue>
+
+    <issue
+        id="UseSwitchCompatOrMaterialCode"
+        severity="Warning"
+        message="Use `SwitchCompat` from AppCompat or `MaterialSwitch` from Material library"
+        category="Correctness"
+        priority="5"
+        summary="Replace usage of `Switch` widget"
+        explanation="Use `SwitchCompat` from AppCompat or `MaterialSwitch` from Material library"
+        errorLine1="    private void showForm(TechnicalModels.Repair existing){android.widget.LinearLayout form=TechnicalUi.vertical(this);Spinner vehicle=TechnicalUi.spinner(this,form,new String[]{&quot;Sélectionner un véhicule&quot;});TechnicalUi.loadVehicles(this,vehicle,existing==null?null:existing.vehicle);EditText type=TechnicalUi.field(this,form,&quot;Type de panne&quot;,existing==null?&quot;&quot;:existing.repair_type);EditText description=TechnicalUi.field(this,form,&quot;Description&quot;,existing==null?&quot;&quot;:existing.description);Spinner severity=TechnicalUi.spinner(this,form,new String[]{&quot;LOW&quot;,&quot;MEDIUM&quot;,&quot;HIGH&quot;,&quot;CRITICAL&quot;});if(existing!=null&amp;&amp;existing.severity!=null)TechnicalUi.setSelection(severity,existing.severity);Spinner status=TechnicalUi.spinner(this,form,new String[]{&quot;DECLARED&quot;,&quot;DIAGNOSIS&quot;,&quot;IN_REPAIR&quot;,&quot;WAITING_PARTS&quot;,&quot;REPAIRED&quot;,&quot;CLOSED&quot;});if(existing!=null&amp;&amp;existing.status!=null)TechnicalUi.setSelection(status,existing.status);EditText odometer=TechnicalUi.field(this,form,&quot;Kilométrage&quot;,existing==null?&quot;0&quot;:String.valueOf(existing.odometer_km));EditText garage=TechnicalUi.field(this,form,&quot;Garage ou mécanicien / garage&quot;,existing==null?&quot;&quot;:existing.garage);EditText mechanic=TechnicalUi.field(this,form,&quot;Mécanicien&quot;,existing==null?&quot;&quot;:existing.mechanic);EditText estimated=TechnicalUi.field(this,form,&quot;Devis estimé (DT)&quot;,existing==null?&quot;0&quot;:existing.estimated_cost);EditText actual=TechnicalUi.field(this,form,&quot;Coût réel (DT)&quot;,existing==null?&quot;0&quot;:existing.actual_cost);EditText started=TechnicalUi.field(this,form,&quot;Début JJ/MM/AAAA&quot;,existing==null?&quot;&quot;:existing.repair_started_at);EditText finished=TechnicalUi.field(this,form,&quot;Fin JJ/MM/AAAA&quot;,existing==null?&quot;&quot;:existing.repair_finished_at);started.setOnClickListener(v->DateUtils.pickDate(this,TechnicalUi.text(started).isEmpty()?DateUtils.today():TechnicalUi.text(started),d->started.setText(DateUtils.format(d))));finished.setOnClickListener(v->DateUtils.pickDate(this,TechnicalUi.text(finished).isEmpty()?DateUtils.today():TechnicalUi.text(finished),d->finished.setText(DateUtils.format(d))));EditText comment=TechnicalUi.field(this,form,&quot;Commentaire&quot;,existing==null?&quot;&quot;:existing.comment);Switch immobilized=new Switch(this);immobilized.setText(&quot;Véhicule immobilisé / indisponible&quot;);immobilized.setChecked(existing!=null&amp;&amp;existing.is_vehicle_immobilized);form.addView(immobilized);AlertDialog.Builder b=new AlertDialog.Builder(this).setTitle(existing==null?&quot;Déclarer une panne&quot;:&quot;Modifier&quot;).setView(form).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.save,(d,w)->{});AlertDialog dialog=b.create();dialog.setOnShowListener(x->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{int vehicleId=TechnicalUi.vehicleId(vehicle);if(vehicleId&lt;=0){toast(&quot;Véhicule requis.&quot;);return;}Map&lt;String,Object>body=new HashMap&lt;>();body.put(&quot;vehicle&quot;,vehicleId);body.put(&quot;repair_type&quot;,TechnicalUi.text(type));body.put(&quot;description&quot;,TechnicalUi.text(description));body.put(&quot;severity&quot;,String.valueOf(severity.getSelectedItem()));body.put(&quot;status&quot;,String.valueOf(status.getSelectedItem()));body.put(&quot;odometer_km&quot;,TechnicalUi.integer(odometer,0));body.put(&quot;garage&quot;,TechnicalUi.text(garage));body.put(&quot;mechanic&quot;,TechnicalUi.text(mechanic));body.put(&quot;estimated_cost&quot;,TechnicalUi.number(estimated,&quot;0&quot;));body.put(&quot;actual_cost&quot;,TechnicalUi.number(actual,&quot;0&quot;));if(!TechnicalUi.text(started).isEmpty())body.put(&quot;repair_started_at&quot;,TechnicalUi.text(started));if(!TechnicalUi.text(finished).isEmpty())body.put(&quot;repair_finished_at&quot;,TechnicalUi.text(finished));body.put(&quot;comment&quot;,TechnicalUi.text(comment));body.put(&quot;is_vehicle_immobilized&quot;,immobilized.isChecked());retrofit2.Call&lt;TechnicalModels.Repair>call=existing==null?ApiClient.api().technicalRepairCreate(body):ApiClient.api().technicalRepairUpdate(existing.id,body);call.enqueue(new SimpleCallback&lt;TechnicalModels.Repair>(saved->{dialog.dismiss();if(immobilized.isChecked()&amp;&amp;saved!=null)markUnavailable(saved,false);else load();},this::toast));}));dialog.show();}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminRepairsActivity.java"
+            line="46"
+            column="2105"/>
     </issue>
 
     <issue
@@ -1301,6 +1513,54 @@
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_settings.xml"
             line="7"
             column="5"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        severity="Warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)"
+        category="Performance"
+        priority="3"
+        summary="Overdraw: Painting regions more than once"
+        explanation="If you set a background drawable on a root view, then you should use a custom theme where the theme background is null. Otherwise, the theme background will be painted first, only to have your custom background completely cover it; this is called &quot;overdraw&quot;.&#xA;&#xA;NOTE: This detector relies on figuring out which layouts are associated with which activities based on scanning the Java code, and it&apos;s currently doing that using an inexact pattern matching algorithm. Therefore, it can incorrectly conclude which activity the layout is associated with and then wrongly complain that a background-theme is hidden.&#xA;&#xA;If you want your custom background on multiple pages, then you should consider making a custom theme with your custom background and just using that theme instead of a root element background.&#xA;&#xA;Of course it&apos;s possible that your custom drawable is translucent and you want it to be mixed with the background. However, you will get better performance if you pre-mix the background with your drawable and use that resulting image or color as a custom theme background instead."
+        errorLine1="&lt;androidx.core.widget.NestedScrollView xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;match_parent&quot; android:background=&quot;@color/background&quot; android:padding=&quot;14dp&quot;>"
+        errorLine2="                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_dashboard.xml"
+            line="2"
+            column="172"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        severity="Warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)"
+        category="Performance"
+        priority="3"
+        summary="Overdraw: Painting regions more than once"
+        explanation="If you set a background drawable on a root view, then you should use a custom theme where the theme background is null. Otherwise, the theme background will be painted first, only to have your custom background completely cover it; this is called &quot;overdraw&quot;.&#xA;&#xA;NOTE: This detector relies on figuring out which layouts are associated with which activities based on scanning the Java code, and it&apos;s currently doing that using an inexact pattern matching algorithm. Therefore, it can incorrectly conclude which activity the layout is associated with and then wrongly complain that a background-theme is hidden.&#xA;&#xA;If you want your custom background on multiple pages, then you should consider making a custom theme with your custom background and just using that theme instead of a root element background.&#xA;&#xA;Of course it&apos;s possible that your custom drawable is translucent and you want it to be mixed with the background. However, you will get better performance if you pre-mix the background with your drawable and use that resulting image or color as a custom theme background instead."
+        errorLine1="&lt;androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; xmlns:app=&quot;http://schemas.android.com/apk/res-auto&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;match_parent&quot; android:background=&quot;@color/background&quot; android:fitsSystemWindows=&quot;true&quot;>"
+        errorLine2="                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_list.xml"
+            line="2"
+            column="238"/>
+    </issue>
+
+    <issue
+        id="Overdraw"
+        severity="Warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)"
+        category="Performance"
+        priority="3"
+        summary="Overdraw: Painting regions more than once"
+        explanation="If you set a background drawable on a root view, then you should use a custom theme where the theme background is null. Otherwise, the theme background will be painted first, only to have your custom background completely cover it; this is called &quot;overdraw&quot;.&#xA;&#xA;NOTE: This detector relies on figuring out which layouts are associated with which activities based on scanning the Java code, and it&apos;s currently doing that using an inexact pattern matching algorithm. Therefore, it can incorrectly conclude which activity the layout is associated with and then wrongly complain that a background-theme is hidden.&#xA;&#xA;If you want your custom background on multiple pages, then you should consider making a custom theme with your custom background and just using that theme instead of a root element background.&#xA;&#xA;Of course it&apos;s possible that your custom drawable is translucent and you want it to be mixed with the background. However, you will get better performance if you pre-mix the background with your drawable and use that resulting image or color as a custom theme background instead."
+        errorLine1="&lt;androidx.core.widget.NestedScrollView xmlns:android=&quot;http://schemas.android.com/apk/res/android&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;match_parent&quot; android:background=&quot;@color/background&quot; android:padding=&quot;16dp&quot;>"
+        errorLine2="                                                                                                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_maintenance.xml"
+            line="2"
+            column="172"/>
     </issue>
 
     <issue
@@ -3283,6 +3543,60 @@
         explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
         url="https://developer.android.com/guide/topics/resources/localization.html"
         urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void load(){StateViews.loading(loading,empty,error);Map&lt;String,String>f=new HashMap&lt;>();ApiClient.api().technicalAccidents(f).enqueue(new SimpleCallback&lt;List&lt;TechnicalModels.Accident>>(rows->{current.clear();if(rows!=null)current.addAll(rows);render();summary.setText(current.size()+&quot; accident(s). Photos avant/après + documents + assurance + réparations.&quot;);},message->StateViews.error(loading,empty,error,message,v->load())));}"
+        errorLine2="                                                                                                                                                                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminAccidentsActivity.java"
+            line="41"
+            column="281"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void load(){StateViews.loading(loading,empty,error);Map&lt;String,String>f=new HashMap&lt;>();ApiClient.api().technicalAccidents(f).enqueue(new SimpleCallback&lt;List&lt;TechnicalModels.Accident>>(rows->{current.clear();if(rows!=null)current.addAll(rows);render();summary.setText(current.size()+&quot; accident(s). Photos avant/après + documents + assurance + réparations.&quot;);},message->StateViews.error(loading,empty,error,message,v->load())));}"
+        errorLine2="                                                                                                                                                                                                                                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminAccidentsActivity.java"
+            line="41"
+            column="296"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void showForm(TechnicalModels.Accident existing){android.widget.LinearLayout form=TechnicalUi.vertical(this);Spinner vehicle=TechnicalUi.spinner(this,form,new String[]{&quot;Sélectionner un véhicule&quot;});TechnicalUi.loadVehicles(this,vehicle,existing==null?null:existing.vehicle);EditText occurred=TechnicalUi.field(this,form,&quot;Date + heure JJ/MM/AAAA (ou ISO)&quot;,existing==null?DateUtils.today():existing.occurred_at);occurred.setOnClickListener(v->DateUtils.pickDate(this,DateUtils.today(),d->{String raw=TechnicalUi.text(occurred);String time=raw.contains(&quot;T&quot;)?raw.substring(raw.indexOf(&apos;T&apos;)+1):&quot;00:00:00&quot;;occurred.setText(DateUtils.format(d)+&quot;T&quot;+time);}));EditText location=TechnicalUi.field(this,form,&quot;Lieu&quot;,existing==null?&quot;&quot;:existing.location);EditText odometer=TechnicalUi.field(this,form,&quot;Kilométrage&quot;,existing==null?&quot;0&quot;:String.valueOf(existing.odometer_km));EditText circumstances=TechnicalUi.field(this,form,&quot;Circonstances&quot;,existing==null?&quot;&quot;:existing.circumstances);EditText damage=TechnicalUi.field(this,form,&quot;Dégâts matériels&quot;,existing==null?&quot;&quot;:existing.material_damage);Spinner severity=TechnicalUi.spinner(this,form,new String[]{&quot;MINOR&quot;,&quot;MODERATE&quot;,&quot;MAJOR&quot;,&quot;CRITICAL&quot;});if(existing!=null&amp;&amp;existing.damage_level!=null)TechnicalUi.setSelection(severity,existing.damage_level);EditText estimated=TechnicalUi.field(this,form,&quot;Coût estimé (DT)&quot;,existing==null?&quot;0&quot;:existing.estimated_cost);EditText actual=TechnicalUi.field(this,form,&quot;Coût final (DT)&quot;,existing==null?&quot;0&quot;:existing.actual_cost);EditText insurance=TechnicalUi.field(this,form,&quot;Assurance&quot;,existing==null?&quot;&quot;:existing.insurance);EditText claim=TechnicalUi.field(this,form,&quot;Numéro de déclaration&quot;,existing==null?&quot;&quot;:existing.claim_number);EditText garage=TechnicalUi.field(this,form,&quot;Garage chargé de la réparation&quot;,existing==null?&quot;&quot;:existing.garage);Spinner status=TechnicalUi.spinner(this,form,new String[]{&quot;DECLARED&quot;,&quot;INSURANCE_PENDING&quot;,&quot;UNDER_REVIEW&quot;,&quot;IN_REPAIR&quot;,&quot;REPAIRED&quot;,&quot;CLOSED&quot;});if(existing!=null&amp;&amp;existing.status!=null)TechnicalUi.setSelection(status,existing.status);EditText comment=TechnicalUi.field(this,form,&quot;Commentaire&quot;,existing==null?&quot;&quot;:existing.comment);AlertDialog.Builder b=new AlertDialog.Builder(this).setTitle(existing==null?&quot;Déclarer un accident&quot;:&quot;Modifier&quot;).setView(form).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.save,(d,w)->{});AlertDialog dialog=b.create();dialog.setOnShowListener(x->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{int vehicleId=TechnicalUi.vehicleId(vehicle);if(vehicleId&lt;=0){toast(&quot;Véhicule requis.&quot;);return;}Map&lt;String,Object>body=new HashMap&lt;>();body.put(&quot;vehicle&quot;,vehicleId);body.put(&quot;occurred_at&quot;,occurredValue(TechnicalUi.text(occurred)));body.put(&quot;location&quot;,TechnicalUi.text(location));body.put(&quot;odometer_km&quot;,TechnicalUi.integer(odometer,0));body.put(&quot;circumstances&quot;,TechnicalUi.text(circumstances));body.put(&quot;material_damage&quot;,TechnicalUi.text(damage));body.put(&quot;damage_level&quot;,String.valueOf(severity.getSelectedItem()));body.put(&quot;estimated_cost&quot;,TechnicalUi.number(estimated,&quot;0&quot;));body.put(&quot;actual_cost&quot;,TechnicalUi.number(actual,&quot;0&quot;));body.put(&quot;insurance&quot;,TechnicalUi.text(insurance));body.put(&quot;claim_number&quot;,TechnicalUi.text(claim));body.put(&quot;garage&quot;,TechnicalUi.text(garage));body.put(&quot;status&quot;,String.valueOf(status.getSelectedItem()));body.put(&quot;comment&quot;,TechnicalUi.text(comment));retrofit2.Call&lt;TechnicalModels.Accident>call=existing==null?ApiClient.api().technicalAccidentCreate(body):ApiClient.api().technicalAccidentUpdate(existing.id,body);call.enqueue(new SimpleCallback&lt;TechnicalModels.Accident>(saved->{dialog.dismiss();load();},this::toast));}));dialog.show();}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminAccidentsActivity.java"
+            line="44"
+            column="629"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
         errorLine1="            textTitle.setText(getString(R.string.calendar_week) + &quot; · &quot;"
         errorLine2="                              ^">
         <location
@@ -3323,8 +3637,260 @@
         errorLine2="                    ^">
         <location
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminDashboardActivity.java"
-            line="170"
+            line="172"
             column="21"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void load(){StateViews.loading(loading,empty,error);Map&lt;String,String>filters=new HashMap&lt;>();ApiClient.api().technicalFuel(filters).enqueue(new SimpleCallback&lt;List&lt;TechnicalModels.FuelRecord>>(rows->{current.clear();if(rows!=null)current.addAll(rows);render();},message->StateViews.error(loading,empty,error,message,v->load())));ApiClient.api().technicalFuelStatistics(new HashMap&lt;>()).enqueue(new SimpleCallback&lt;Map&lt;String,Object>>(stats->{if(stats!=null)summary.setText(&quot;Dépenses : &quot;+UiUtils.money(String.valueOf(stats.get(&quot;total_amount&quot;)))+&quot; · Litres/kWh totaux réels. Consommation moyenne dans rapports.&quot;);},message->summary.setText(&quot;Historique réel chargé.&quot;)));}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminFuelActivity.java"
+            line="33"
+            column="486"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void load(){StateViews.loading(loading,empty,error);Map&lt;String,String>filters=new HashMap&lt;>();ApiClient.api().technicalFuel(filters).enqueue(new SimpleCallback&lt;List&lt;TechnicalModels.FuelRecord>>(rows->{current.clear();if(rows!=null)current.addAll(rows);render();},message->StateViews.error(loading,empty,error,message,v->load())));ApiClient.api().technicalFuelStatistics(new HashMap&lt;>()).enqueue(new SimpleCallback&lt;Map&lt;String,Object>>(stats->{if(stats!=null)summary.setText(&quot;Dépenses : &quot;+UiUtils.money(String.valueOf(stats.get(&quot;total_amount&quot;)))+&quot; · Litres/kWh totaux réels. Consommation moyenne dans rapports.&quot;);},message->summary.setText(&quot;Historique réel chargé.&quot;)));}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     ~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminFuelActivity.java"
+            line="33"
+            column="486"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void load(){StateViews.loading(loading,empty,error);Map&lt;String,String>filters=new HashMap&lt;>();ApiClient.api().technicalFuel(filters).enqueue(new SimpleCallback&lt;List&lt;TechnicalModels.FuelRecord>>(rows->{current.clear();if(rows!=null)current.addAll(rows);render();},message->StateViews.error(loading,empty,error,message,v->load())));ApiClient.api().technicalFuelStatistics(new HashMap&lt;>()).enqueue(new SimpleCallback&lt;Map&lt;String,Object>>(stats->{if(stats!=null)summary.setText(&quot;Dépenses : &quot;+UiUtils.money(String.valueOf(stats.get(&quot;total_amount&quot;)))+&quot; · Litres/kWh totaux réels. Consommation moyenne dans rapports.&quot;);},message->summary.setText(&quot;Historique réel chargé.&quot;)));}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminFuelActivity.java"
+            line="33"
+            column="557"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void load(){StateViews.loading(loading,empty,error);Map&lt;String,String>filters=new HashMap&lt;>();ApiClient.api().technicalFuel(filters).enqueue(new SimpleCallback&lt;List&lt;TechnicalModels.FuelRecord>>(rows->{current.clear();if(rows!=null)current.addAll(rows);render();},message->StateViews.error(loading,empty,error,message,v->load())));ApiClient.api().technicalFuelStatistics(new HashMap&lt;>()).enqueue(new SimpleCallback&lt;Map&lt;String,Object>>(stats->{if(stats!=null)summary.setText(&quot;Dépenses : &quot;+UiUtils.money(String.valueOf(stats.get(&quot;total_amount&quot;)))+&quot; · Litres/kWh totaux réels. Consommation moyenne dans rapports.&quot;);},message->summary.setText(&quot;Historique réel chargé.&quot;)));}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminFuelActivity.java"
+            line="33"
+            column="651"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void showForm(TechnicalModels.FuelRecord existing){android.widget.LinearLayout form=TechnicalUi.vertical(this);Spinner vehicle=TechnicalUi.spinner(this,form,new String[]{&quot;Sélectionner un véhicule&quot;});vehicle.setTag(new ArrayList&lt;Integer>());TechnicalUi.loadVehicles(this,vehicle,existing==null?null:existing.vehicle);EditText date=TechnicalUi.field(this,form,&quot;Date JJ/MM/AAAA&quot;,existing==null?DateUtils.today():existing.recorded_date);date.setOnClickListener(v->DateUtils.pickDate(this,existing==null?DateUtils.today():existing.recorded_date,picked->date.setText(DateUtils.format(picked))));EditText odometer=TechnicalUi.field(this,form,&quot;Kilométrage&quot;,existing==null?&quot;&quot;:String.valueOf(existing.odometer_km));EditText volume=TechnicalUi.field(this,form,&quot;Litres ou kWh&quot;,existing==null?&quot;&quot;:(existing.unit!=null&amp;&amp;existing.unit.equals(&quot;KWH&quot;)?existing.kwh:existing.liters));Spinner unit=TechnicalUi.spinner(this,form,new String[]{&quot;Litres&quot;,&quot;kWh&quot;});unit.setSelection(existing!=null&amp;&amp;&quot;KWH&quot;.equals(existing.unit)?1:0);EditText unitPrice=TechnicalUi.field(this,form,&quot;Prix unitaire&quot;,existing==null?&quot;&quot;:existing.unit_price);EditText amount=TechnicalUi.field(this,form,&quot;Montant (DT, optionnel)&quot;,existing==null?&quot;&quot;:existing.amount);EditText station=TechnicalUi.field(this,form,&quot;Station-service&quot;,existing==null?&quot;&quot;:existing.station);Switch full=new Switch(this);full.setText(&quot;Plein complet&quot;);full.setChecked(existing==null||existing.is_full);form.addView(full);EditText note=TechnicalUi.field(this,form,&quot;Note&quot;,existing==null?&quot;&quot;:existing.note);AlertDialog.Builder builder=new AlertDialog.Builder(this).setTitle(existing==null?&quot;Ajouter un ravitaillement&quot;:&quot;Modifier&quot;).setView(form).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.save,(d,w)->{});AlertDialog dialog=builder.create();dialog.setOnShowListener(ignored->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{int vehicleId=TechnicalUi.vehicleId(vehicle);if(vehicleId&lt;=0){toast(&quot;Véhicule requis.&quot;);return;}Map&lt;String,Object>body=new HashMap&lt;>();body.put(&quot;vehicle&quot;,vehicleId);body.put(&quot;recorded_date&quot;,TechnicalUi.text(date));body.put(&quot;odometer_km&quot;,TechnicalUi.integer(odometer,0));body.put(&quot;volume&quot;,TechnicalUi.number(volume,&quot;0&quot;));body.put(&quot;unit&quot;,unit.getSelectedItemPosition()==1?&quot;KWH&quot;:&quot;LITERS&quot;);body.put(&quot;unit_price&quot;,TechnicalUi.number(unitPrice,&quot;0&quot;));if(!TechnicalUi.text(amount).isEmpty())body.put(&quot;amount&quot;,TechnicalUi.number(amount,&quot;0&quot;));body.put(&quot;station&quot;,TechnicalUi.text(station));body.put(&quot;is_full&quot;,full.isChecked());body.put(&quot;note&quot;,TechnicalUi.text(note));retrofit2.Call&lt;TechnicalModels.FuelRecord>call=existing==null?ApiClient.api().technicalFuelCreate(body):ApiClient.api().technicalFuelUpdate(existing.id,body);call.enqueue(new SimpleCallback&lt;TechnicalModels.FuelRecord>(saved->{dialog.dismiss();load();},message->toast(message)));}));dialog.show();}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    ~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminFuelActivity.java"
+            line="36"
+            column="1365"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void load(){StateViews.loading(loading,empty,error);Map&lt;String,String>f=new HashMap&lt;>();ApiClient.api().technicalInspections(f).enqueue(new SimpleCallback&lt;List&lt;TechnicalModels.TechnicalInspection>>(rows->{current.clear();if(rows!=null)current.addAll(rows);render();summary.setText(current.size()+&quot; visite(s). Statuts : VALIDE, EXPIRE, REFUSE, A_REVOIR. Alertes 30/15/7 jours.&quot;);},message->StateViews.error(loading,empty,error,message,v->load())));}"
+        errorLine2="                                                                                                                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminInspectionsActivity.java"
+            line="41"
+            column="294"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void load(){StateViews.loading(loading,empty,error);Map&lt;String,String>f=new HashMap&lt;>();ApiClient.api().technicalInspections(f).enqueue(new SimpleCallback&lt;List&lt;TechnicalModels.TechnicalInspection>>(rows->{current.clear();if(rows!=null)current.addAll(rows);render();summary.setText(current.size()+&quot; visite(s). Statuts : VALIDE, EXPIRE, REFUSE, A_REVOIR. Alertes 30/15/7 jours.&quot;);},message->StateViews.error(loading,empty,error,message,v->load())));}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminInspectionsActivity.java"
+            line="41"
+            column="309"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void load(){StateViews.loading(loading,empty,error);Map&lt;String,String>f=new HashMap&lt;>();ApiClient.api().technicalParts(f).enqueue(new SimpleCallback&lt;List&lt;TechnicalModels.SparePart>>(rows->{current.clear();if(rows!=null)current.addAll(rows);render();},message->StateViews.error(loading,empty,error,message,v->load())));ApiClient.api().technicalStockValue().enqueue(new SimpleCallback&lt;Map&lt;String,Object>>(value->summary.setText(&quot;Valeur totale du stock : &quot;+UiUtils.money(String.valueOf(value==null?0:value.get(&quot;total_stock_value&quot;)))+&quot; · stock faible détecté · mouvements traçables&quot;),message->summary.setText(&quot;Stock réel chargé.&quot;)));}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminPartsActivity.java"
+            line="30"
+            column="439"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void load(){StateViews.loading(loading,empty,error);Map&lt;String,String>f=new HashMap&lt;>();ApiClient.api().technicalParts(f).enqueue(new SimpleCallback&lt;List&lt;TechnicalModels.SparePart>>(rows->{current.clear();if(rows!=null)current.addAll(rows);render();},message->StateViews.error(loading,empty,error,message,v->load())));ApiClient.api().technicalStockValue().enqueue(new SimpleCallback&lt;Map&lt;String,Object>>(value->summary.setText(&quot;Valeur totale du stock : &quot;+UiUtils.money(String.valueOf(value==null?0:value.get(&quot;total_stock_value&quot;)))+&quot; · stock faible détecté · mouvements traçables&quot;),message->summary.setText(&quot;Stock réel chargé.&quot;)));}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminPartsActivity.java"
+            line="30"
+            column="439"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void load(){StateViews.loading(loading,empty,error);Map&lt;String,String>f=new HashMap&lt;>();ApiClient.api().technicalParts(f).enqueue(new SimpleCallback&lt;List&lt;TechnicalModels.SparePart>>(rows->{current.clear();if(rows!=null)current.addAll(rows);render();},message->StateViews.error(loading,empty,error,message,v->load())));ApiClient.api().technicalStockValue().enqueue(new SimpleCallback&lt;Map&lt;String,Object>>(value->summary.setText(&quot;Valeur totale du stock : &quot;+UiUtils.money(String.valueOf(value==null?0:value.get(&quot;total_stock_value&quot;)))+&quot; · stock faible détecté · mouvements traçables&quot;),message->summary.setText(&quot;Stock réel chargé.&quot;)));}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminPartsActivity.java"
+            line="30"
+            column="543"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void load(){StateViews.loading(loading,empty,error);Map&lt;String,String>f=new HashMap&lt;>();ApiClient.api().technicalParts(f).enqueue(new SimpleCallback&lt;List&lt;TechnicalModels.SparePart>>(rows->{current.clear();if(rows!=null)current.addAll(rows);render();},message->StateViews.error(loading,empty,error,message,v->load())));ApiClient.api().technicalStockValue().enqueue(new SimpleCallback&lt;Map&lt;String,Object>>(value->summary.setText(&quot;Valeur totale du stock : &quot;+UiUtils.money(String.valueOf(value==null?0:value.get(&quot;total_stock_value&quot;)))+&quot; · stock faible détecté · mouvements traçables&quot;),message->summary.setText(&quot;Stock réel chargé.&quot;)));}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminPartsActivity.java"
+            line="30"
+            column="618"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void load(){StateViews.loading(loading,empty,error);Map&lt;String,String>f=new HashMap&lt;>();ApiClient.api().technicalRepairs(f).enqueue(new SimpleCallback&lt;List&lt;TechnicalModels.Repair>>(rows->{current.clear();if(rows!=null)current.addAll(rows);render();summary.setText(current.size()+&quot; dossier(s). Statuts + sévérité + coûts + pièces + historique.&quot;);},message->StateViews.error(loading,empty,error,message,v->load())));}"
+        errorLine2="                                                                                                                                                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminRepairsActivity.java"
+            line="42"
+            column="277"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void load(){StateViews.loading(loading,empty,error);Map&lt;String,String>f=new HashMap&lt;>();ApiClient.api().technicalRepairs(f).enqueue(new SimpleCallback&lt;List&lt;TechnicalModels.Repair>>(rows->{current.clear();if(rows!=null)current.addAll(rows);render();summary.setText(current.size()+&quot; dossier(s). Statuts + sévérité + coûts + pièces + historique.&quot;);},message->StateViews.error(loading,empty,error,message,v->load())));}"
+        errorLine2="                                                                                                                                                                                                                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminRepairsActivity.java"
+            line="42"
+            column="292"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void showForm(TechnicalModels.Repair existing){android.widget.LinearLayout form=TechnicalUi.vertical(this);Spinner vehicle=TechnicalUi.spinner(this,form,new String[]{&quot;Sélectionner un véhicule&quot;});TechnicalUi.loadVehicles(this,vehicle,existing==null?null:existing.vehicle);EditText type=TechnicalUi.field(this,form,&quot;Type de panne&quot;,existing==null?&quot;&quot;:existing.repair_type);EditText description=TechnicalUi.field(this,form,&quot;Description&quot;,existing==null?&quot;&quot;:existing.description);Spinner severity=TechnicalUi.spinner(this,form,new String[]{&quot;LOW&quot;,&quot;MEDIUM&quot;,&quot;HIGH&quot;,&quot;CRITICAL&quot;});if(existing!=null&amp;&amp;existing.severity!=null)TechnicalUi.setSelection(severity,existing.severity);Spinner status=TechnicalUi.spinner(this,form,new String[]{&quot;DECLARED&quot;,&quot;DIAGNOSIS&quot;,&quot;IN_REPAIR&quot;,&quot;WAITING_PARTS&quot;,&quot;REPAIRED&quot;,&quot;CLOSED&quot;});if(existing!=null&amp;&amp;existing.status!=null)TechnicalUi.setSelection(status,existing.status);EditText odometer=TechnicalUi.field(this,form,&quot;Kilométrage&quot;,existing==null?&quot;0&quot;:String.valueOf(existing.odometer_km));EditText garage=TechnicalUi.field(this,form,&quot;Garage ou mécanicien / garage&quot;,existing==null?&quot;&quot;:existing.garage);EditText mechanic=TechnicalUi.field(this,form,&quot;Mécanicien&quot;,existing==null?&quot;&quot;:existing.mechanic);EditText estimated=TechnicalUi.field(this,form,&quot;Devis estimé (DT)&quot;,existing==null?&quot;0&quot;:existing.estimated_cost);EditText actual=TechnicalUi.field(this,form,&quot;Coût réel (DT)&quot;,existing==null?&quot;0&quot;:existing.actual_cost);EditText started=TechnicalUi.field(this,form,&quot;Début JJ/MM/AAAA&quot;,existing==null?&quot;&quot;:existing.repair_started_at);EditText finished=TechnicalUi.field(this,form,&quot;Fin JJ/MM/AAAA&quot;,existing==null?&quot;&quot;:existing.repair_finished_at);started.setOnClickListener(v->DateUtils.pickDate(this,TechnicalUi.text(started).isEmpty()?DateUtils.today():TechnicalUi.text(started),d->started.setText(DateUtils.format(d))));finished.setOnClickListener(v->DateUtils.pickDate(this,TechnicalUi.text(finished).isEmpty()?DateUtils.today():TechnicalUi.text(finished),d->finished.setText(DateUtils.format(d))));EditText comment=TechnicalUi.field(this,form,&quot;Commentaire&quot;,existing==null?&quot;&quot;:existing.comment);Switch immobilized=new Switch(this);immobilized.setText(&quot;Véhicule immobilisé / indisponible&quot;);immobilized.setChecked(existing!=null&amp;&amp;existing.is_vehicle_immobilized);form.addView(immobilized);AlertDialog.Builder b=new AlertDialog.Builder(this).setTitle(existing==null?&quot;Déclarer une panne&quot;:&quot;Modifier&quot;).setView(form).setNegativeButton(R.string.cancel,null).setPositiveButton(R.string.save,(d,w)->{});AlertDialog dialog=b.create();dialog.setOnShowListener(x->dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v->{int vehicleId=TechnicalUi.vehicleId(vehicle);if(vehicleId&lt;=0){toast(&quot;Véhicule requis.&quot;);return;}Map&lt;String,Object>body=new HashMap&lt;>();body.put(&quot;vehicle&quot;,vehicleId);body.put(&quot;repair_type&quot;,TechnicalUi.text(type));body.put(&quot;description&quot;,TechnicalUi.text(description));body.put(&quot;severity&quot;,String.valueOf(severity.getSelectedItem()));body.put(&quot;status&quot;,String.valueOf(status.getSelectedItem()));body.put(&quot;odometer_km&quot;,TechnicalUi.integer(odometer,0));body.put(&quot;garage&quot;,TechnicalUi.text(garage));body.put(&quot;mechanic&quot;,TechnicalUi.text(mechanic));body.put(&quot;estimated_cost&quot;,TechnicalUi.number(estimated,&quot;0&quot;));body.put(&quot;actual_cost&quot;,TechnicalUi.number(actual,&quot;0&quot;));if(!TechnicalUi.text(started).isEmpty())body.put(&quot;repair_started_at&quot;,TechnicalUi.text(started));if(!TechnicalUi.text(finished).isEmpty())body.put(&quot;repair_finished_at&quot;,TechnicalUi.text(finished));body.put(&quot;comment&quot;,TechnicalUi.text(comment));body.put(&quot;is_vehicle_immobilized&quot;,immobilized.isChecked());retrofit2.Call&lt;TechnicalModels.Repair>call=existing==null?ApiClient.api().technicalRepairCreate(body):ApiClient.api().technicalRepairUpdate(existing.id,body);call.enqueue(new SimpleCallback&lt;TechnicalModels.Repair>(saved->{dialog.dismiss();if(immobilized.isChecked()&amp;&amp;saved!=null)markUnavailable(saved,false);else load();},this::toast));}));dialog.show();}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminRepairsActivity.java"
+            line="46"
+            column="2161"/>
     </issue>
 
     <issue
@@ -3343,6 +3909,204 @@
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\adapters\AdminReservationAdapter.java"
             line="56"
             column="30"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void load(){ApiClient.api().technicalDashboard().enqueue(new SimpleCallback&lt;TechnicalModels.Dashboard>(this::render,message->((TextView)findViewById(R.id.textTechnicalSummary)).setText(message)));ApiClient.api().technicalReports().enqueue(new SimpleCallback&lt;Map&lt;String,Object>>(report->{if(report==null)return;((TextView)findViewById(R.id.textTechnicalReport)).setText(&quot;Rapports réels · &quot;+value(report.get(&quot;currency&quot;),&quot;DT&quot;)+&quot; · &quot;+String.valueOf(report.get(&quot;monthly&quot;)).substring(0,Math.min(120,String.valueOf(report.get(&quot;monthly&quot;)).length())));},message->{ }));}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminTechnicalDashboardActivity.java"
+            line="22"
+            column="382"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void load(){ApiClient.api().technicalDashboard().enqueue(new SimpleCallback&lt;TechnicalModels.Dashboard>(this::render,message->((TextView)findViewById(R.id.textTechnicalSummary)).setText(message)));ApiClient.api().technicalReports().enqueue(new SimpleCallback&lt;Map&lt;String,Object>>(report->{if(report==null)return;((TextView)findViewById(R.id.textTechnicalReport)).setText(&quot;Rapports réels · &quot;+value(report.get(&quot;currency&quot;),&quot;DT&quot;)+&quot; · &quot;+String.valueOf(report.get(&quot;monthly&quot;)).substring(0,Math.min(120,String.valueOf(report.get(&quot;monthly&quot;)).length())));},message->{ }));}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                             ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminTechnicalDashboardActivity.java"
+            line="22"
+            column="382"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void render(TechnicalModels.Dashboard d){if(d==null)return;((TextView)findViewById(R.id.textTechnicalSummary)).setText(&quot;Véhicules suivis &quot;+d.vehicles_tracked+&quot; · visites expirées &quot;+d.inspections_expired+&quot; · bientôt expirées &quot;+d.inspections_expiring+&quot; · pannes en cours &quot;+d.repairs_in_progress+&quot; · immobilisés &quot;+d.vehicles_immobilized+&quot; · accidents ouverts &quot;+d.accidents_open+&quot; · stock faible &quot;+d.parts_low_stock);money(R.id.textFuelExpenses,&quot;Carburant&quot;,d.fuel_expenses);money(R.id.textRepairExpenses,&quot;Réparations&quot;,d.repair_expenses);money(R.id.textAccidentExpenses,&quot;Accidents&quot;,d.accident_expenses);money(R.id.textTotalExpenses,&quot;Total technique&quot;,d.technical_expenses_total);List&lt;String>monthLabels=new ArrayList&lt;>();List&lt;Double>monthValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.monthly){monthLabels.add(value(row.get(&quot;month&quot;),&quot;&quot;));monthValues.add(number(row.get(&quot;total&quot;)));}((TechnicalBarChart)findViewById(R.id.chartMonthly)).setData(monthLabels,monthValues);List&lt;String>vehicleLabels=new ArrayList&lt;>();List&lt;Double>vehicleValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.by_vehicle){vehicleLabels.add(value(row.get(&quot;vehicle_name&quot;),&quot;&quot;));vehicleValues.add(number(row.get(&quot;total&quot;)));}((TechnicalBarChart)findViewById(R.id.chartByVehicle)).setData(vehicleLabels,vehicleValues);List&lt;String>consumptionLabels=new ArrayList&lt;>();List&lt;Double>consumptionValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.consumption){Object avg=row.get(&quot;average_consumption_per_100km&quot;);if(avg==null)continue;consumptionLabels.add(value(row.get(&quot;vehicle_name&quot;),&quot;&quot;)+&quot; /100 km&quot;);consumptionValues.add(number(avg));}((TechnicalBarChart)findViewById(R.id.chartConsumption)).setData(consumptionLabels,consumptionValues);}"
+        errorLine2="                                                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminTechnicalDashboardActivity.java"
+            line="23"
+            column="132"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void render(TechnicalModels.Dashboard d){if(d==null)return;((TextView)findViewById(R.id.textTechnicalSummary)).setText(&quot;Véhicules suivis &quot;+d.vehicles_tracked+&quot; · visites expirées &quot;+d.inspections_expired+&quot; · bientôt expirées &quot;+d.inspections_expiring+&quot; · pannes en cours &quot;+d.repairs_in_progress+&quot; · immobilisés &quot;+d.vehicles_immobilized+&quot; · accidents ouverts &quot;+d.accidents_open+&quot; · stock faible &quot;+d.parts_low_stock);money(R.id.textFuelExpenses,&quot;Carburant&quot;,d.fuel_expenses);money(R.id.textRepairExpenses,&quot;Réparations&quot;,d.repair_expenses);money(R.id.textAccidentExpenses,&quot;Accidents&quot;,d.accident_expenses);money(R.id.textTotalExpenses,&quot;Total technique&quot;,d.technical_expenses_total);List&lt;String>monthLabels=new ArrayList&lt;>();List&lt;Double>monthValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.monthly){monthLabels.add(value(row.get(&quot;month&quot;),&quot;&quot;));monthValues.add(number(row.get(&quot;total&quot;)));}((TechnicalBarChart)findViewById(R.id.chartMonthly)).setData(monthLabels,monthValues);List&lt;String>vehicleLabels=new ArrayList&lt;>();List&lt;Double>vehicleValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.by_vehicle){vehicleLabels.add(value(row.get(&quot;vehicle_name&quot;),&quot;&quot;));vehicleValues.add(number(row.get(&quot;total&quot;)));}((TechnicalBarChart)findViewById(R.id.chartByVehicle)).setData(vehicleLabels,vehicleValues);List&lt;String>consumptionLabels=new ArrayList&lt;>();List&lt;Double>consumptionValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.consumption){Object avg=row.get(&quot;average_consumption_per_100km&quot;);if(avg==null)continue;consumptionLabels.add(value(row.get(&quot;vehicle_name&quot;),&quot;&quot;)+&quot; /100 km&quot;);consumptionValues.add(number(avg));}((TechnicalBarChart)findViewById(R.id.chartConsumption)).setData(consumptionLabels,consumptionValues);}"
+        errorLine2="                                                                                                                                   ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminTechnicalDashboardActivity.java"
+            line="23"
+            column="132"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void render(TechnicalModels.Dashboard d){if(d==null)return;((TextView)findViewById(R.id.textTechnicalSummary)).setText(&quot;Véhicules suivis &quot;+d.vehicles_tracked+&quot; · visites expirées &quot;+d.inspections_expired+&quot; · bientôt expirées &quot;+d.inspections_expiring+&quot; · pannes en cours &quot;+d.repairs_in_progress+&quot; · immobilisés &quot;+d.vehicles_immobilized+&quot; · accidents ouverts &quot;+d.accidents_open+&quot; · stock faible &quot;+d.parts_low_stock);money(R.id.textFuelExpenses,&quot;Carburant&quot;,d.fuel_expenses);money(R.id.textRepairExpenses,&quot;Réparations&quot;,d.repair_expenses);money(R.id.textAccidentExpenses,&quot;Accidents&quot;,d.accident_expenses);money(R.id.textTotalExpenses,&quot;Total technique&quot;,d.technical_expenses_total);List&lt;String>monthLabels=new ArrayList&lt;>();List&lt;Double>monthValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.monthly){monthLabels.add(value(row.get(&quot;month&quot;),&quot;&quot;));monthValues.add(number(row.get(&quot;total&quot;)));}((TechnicalBarChart)findViewById(R.id.chartMonthly)).setData(monthLabels,monthValues);List&lt;String>vehicleLabels=new ArrayList&lt;>();List&lt;Double>vehicleValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.by_vehicle){vehicleLabels.add(value(row.get(&quot;vehicle_name&quot;),&quot;&quot;));vehicleValues.add(number(row.get(&quot;total&quot;)));}((TechnicalBarChart)findViewById(R.id.chartByVehicle)).setData(vehicleLabels,vehicleValues);List&lt;String>consumptionLabels=new ArrayList&lt;>();List&lt;Double>consumptionValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.consumption){Object avg=row.get(&quot;average_consumption_per_100km&quot;);if(avg==null)continue;consumptionLabels.add(value(row.get(&quot;vehicle_name&quot;),&quot;&quot;)+&quot; /100 km&quot;);consumptionValues.add(number(avg));}((TechnicalBarChart)findViewById(R.id.chartConsumption)).setData(consumptionLabels,consumptionValues);}"
+        errorLine2="                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminTechnicalDashboardActivity.java"
+            line="23"
+            column="171"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void render(TechnicalModels.Dashboard d){if(d==null)return;((TextView)findViewById(R.id.textTechnicalSummary)).setText(&quot;Véhicules suivis &quot;+d.vehicles_tracked+&quot; · visites expirées &quot;+d.inspections_expired+&quot; · bientôt expirées &quot;+d.inspections_expiring+&quot; · pannes en cours &quot;+d.repairs_in_progress+&quot; · immobilisés &quot;+d.vehicles_immobilized+&quot; · accidents ouverts &quot;+d.accidents_open+&quot; · stock faible &quot;+d.parts_low_stock);money(R.id.textFuelExpenses,&quot;Carburant&quot;,d.fuel_expenses);money(R.id.textRepairExpenses,&quot;Réparations&quot;,d.repair_expenses);money(R.id.textAccidentExpenses,&quot;Accidents&quot;,d.accident_expenses);money(R.id.textTotalExpenses,&quot;Total technique&quot;,d.technical_expenses_total);List&lt;String>monthLabels=new ArrayList&lt;>();List&lt;Double>monthValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.monthly){monthLabels.add(value(row.get(&quot;month&quot;),&quot;&quot;));monthValues.add(number(row.get(&quot;total&quot;)));}((TechnicalBarChart)findViewById(R.id.chartMonthly)).setData(monthLabels,monthValues);List&lt;String>vehicleLabels=new ArrayList&lt;>();List&lt;Double>vehicleValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.by_vehicle){vehicleLabels.add(value(row.get(&quot;vehicle_name&quot;),&quot;&quot;));vehicleValues.add(number(row.get(&quot;total&quot;)));}((TechnicalBarChart)findViewById(R.id.chartByVehicle)).setData(vehicleLabels,vehicleValues);List&lt;String>consumptionLabels=new ArrayList&lt;>();List&lt;Double>consumptionValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.consumption){Object avg=row.get(&quot;average_consumption_per_100km&quot;);if(avg==null)continue;consumptionLabels.add(value(row.get(&quot;vehicle_name&quot;),&quot;&quot;)+&quot; /100 km&quot;);consumptionValues.add(number(avg));}((TechnicalBarChart)findViewById(R.id.chartConsumption)).setData(consumptionLabels,consumptionValues);}"
+        errorLine2="                                                                                                                                                                                                                       ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminTechnicalDashboardActivity.java"
+            line="23"
+            column="216"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void render(TechnicalModels.Dashboard d){if(d==null)return;((TextView)findViewById(R.id.textTechnicalSummary)).setText(&quot;Véhicules suivis &quot;+d.vehicles_tracked+&quot; · visites expirées &quot;+d.inspections_expired+&quot; · bientôt expirées &quot;+d.inspections_expiring+&quot; · pannes en cours &quot;+d.repairs_in_progress+&quot; · immobilisés &quot;+d.vehicles_immobilized+&quot; · accidents ouverts &quot;+d.accidents_open+&quot; · stock faible &quot;+d.parts_low_stock);money(R.id.textFuelExpenses,&quot;Carburant&quot;,d.fuel_expenses);money(R.id.textRepairExpenses,&quot;Réparations&quot;,d.repair_expenses);money(R.id.textAccidentExpenses,&quot;Accidents&quot;,d.accident_expenses);money(R.id.textTotalExpenses,&quot;Total technique&quot;,d.technical_expenses_total);List&lt;String>monthLabels=new ArrayList&lt;>();List&lt;Double>monthValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.monthly){monthLabels.add(value(row.get(&quot;month&quot;),&quot;&quot;));monthValues.add(number(row.get(&quot;total&quot;)));}((TechnicalBarChart)findViewById(R.id.chartMonthly)).setData(monthLabels,monthValues);List&lt;String>vehicleLabels=new ArrayList&lt;>();List&lt;Double>vehicleValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.by_vehicle){vehicleLabels.add(value(row.get(&quot;vehicle_name&quot;),&quot;&quot;));vehicleValues.add(number(row.get(&quot;total&quot;)));}((TechnicalBarChart)findViewById(R.id.chartByVehicle)).setData(vehicleLabels,vehicleValues);List&lt;String>consumptionLabels=new ArrayList&lt;>();List&lt;Double>consumptionValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.consumption){Object avg=row.get(&quot;average_consumption_per_100km&quot;);if(avg==null)continue;consumptionLabels.add(value(row.get(&quot;vehicle_name&quot;),&quot;&quot;)+&quot; /100 km&quot;);consumptionValues.add(number(avg));}((TechnicalBarChart)findViewById(R.id.chartConsumption)).setData(consumptionLabels,consumptionValues);}"
+        errorLine2="                                                                                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminTechnicalDashboardActivity.java"
+            line="23"
+            column="262"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void render(TechnicalModels.Dashboard d){if(d==null)return;((TextView)findViewById(R.id.textTechnicalSummary)).setText(&quot;Véhicules suivis &quot;+d.vehicles_tracked+&quot; · visites expirées &quot;+d.inspections_expired+&quot; · bientôt expirées &quot;+d.inspections_expiring+&quot; · pannes en cours &quot;+d.repairs_in_progress+&quot; · immobilisés &quot;+d.vehicles_immobilized+&quot; · accidents ouverts &quot;+d.accidents_open+&quot; · stock faible &quot;+d.parts_low_stock);money(R.id.textFuelExpenses,&quot;Carburant&quot;,d.fuel_expenses);money(R.id.textRepairExpenses,&quot;Réparations&quot;,d.repair_expenses);money(R.id.textAccidentExpenses,&quot;Accidents&quot;,d.accident_expenses);money(R.id.textTotalExpenses,&quot;Total technique&quot;,d.technical_expenses_total);List&lt;String>monthLabels=new ArrayList&lt;>();List&lt;Double>monthValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.monthly){monthLabels.add(value(row.get(&quot;month&quot;),&quot;&quot;));monthValues.add(number(row.get(&quot;total&quot;)));}((TechnicalBarChart)findViewById(R.id.chartMonthly)).setData(monthLabels,monthValues);List&lt;String>vehicleLabels=new ArrayList&lt;>();List&lt;Double>vehicleValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.by_vehicle){vehicleLabels.add(value(row.get(&quot;vehicle_name&quot;),&quot;&quot;));vehicleValues.add(number(row.get(&quot;total&quot;)));}((TechnicalBarChart)findViewById(R.id.chartByVehicle)).setData(vehicleLabels,vehicleValues);List&lt;String>consumptionLabels=new ArrayList&lt;>();List&lt;Double>consumptionValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.consumption){Object avg=row.get(&quot;average_consumption_per_100km&quot;);if(avg==null)continue;consumptionLabels.add(value(row.get(&quot;vehicle_name&quot;),&quot;&quot;)+&quot; /100 km&quot;);consumptionValues.add(number(avg));}((TechnicalBarChart)findViewById(R.id.chartConsumption)).setData(consumptionLabels,consumptionValues);}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                 ~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminTechnicalDashboardActivity.java"
+            line="23"
+            column="306"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void render(TechnicalModels.Dashboard d){if(d==null)return;((TextView)findViewById(R.id.textTechnicalSummary)).setText(&quot;Véhicules suivis &quot;+d.vehicles_tracked+&quot; · visites expirées &quot;+d.inspections_expired+&quot; · bientôt expirées &quot;+d.inspections_expiring+&quot; · pannes en cours &quot;+d.repairs_in_progress+&quot; · immobilisés &quot;+d.vehicles_immobilized+&quot; · accidents ouverts &quot;+d.accidents_open+&quot; · stock faible &quot;+d.parts_low_stock);money(R.id.textFuelExpenses,&quot;Carburant&quot;,d.fuel_expenses);money(R.id.textRepairExpenses,&quot;Réparations&quot;,d.repair_expenses);money(R.id.textAccidentExpenses,&quot;Accidents&quot;,d.accident_expenses);money(R.id.textTotalExpenses,&quot;Total technique&quot;,d.technical_expenses_total);List&lt;String>monthLabels=new ArrayList&lt;>();List&lt;Double>monthValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.monthly){monthLabels.add(value(row.get(&quot;month&quot;),&quot;&quot;));monthValues.add(number(row.get(&quot;total&quot;)));}((TechnicalBarChart)findViewById(R.id.chartMonthly)).setData(monthLabels,monthValues);List&lt;String>vehicleLabels=new ArrayList&lt;>();List&lt;Double>vehicleValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.by_vehicle){vehicleLabels.add(value(row.get(&quot;vehicle_name&quot;),&quot;&quot;));vehicleValues.add(number(row.get(&quot;total&quot;)));}((TechnicalBarChart)findViewById(R.id.chartByVehicle)).setData(vehicleLabels,vehicleValues);List&lt;String>consumptionLabels=new ArrayList&lt;>();List&lt;Double>consumptionValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.consumption){Object avg=row.get(&quot;average_consumption_per_100km&quot;);if(avg==null)continue;consumptionLabels.add(value(row.get(&quot;vehicle_name&quot;),&quot;&quot;)+&quot; /100 km&quot;);consumptionValues.add(number(avg));}((TechnicalBarChart)findViewById(R.id.chartConsumption)).setData(consumptionLabels,consumptionValues);}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminTechnicalDashboardActivity.java"
+            line="23"
+            column="347"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void render(TechnicalModels.Dashboard d){if(d==null)return;((TextView)findViewById(R.id.textTechnicalSummary)).setText(&quot;Véhicules suivis &quot;+d.vehicles_tracked+&quot; · visites expirées &quot;+d.inspections_expired+&quot; · bientôt expirées &quot;+d.inspections_expiring+&quot; · pannes en cours &quot;+d.repairs_in_progress+&quot; · immobilisés &quot;+d.vehicles_immobilized+&quot; · accidents ouverts &quot;+d.accidents_open+&quot; · stock faible &quot;+d.parts_low_stock);money(R.id.textFuelExpenses,&quot;Carburant&quot;,d.fuel_expenses);money(R.id.textRepairExpenses,&quot;Réparations&quot;,d.repair_expenses);money(R.id.textAccidentExpenses,&quot;Accidents&quot;,d.accident_expenses);money(R.id.textTotalExpenses,&quot;Total technique&quot;,d.technical_expenses_total);List&lt;String>monthLabels=new ArrayList&lt;>();List&lt;Double>monthValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.monthly){monthLabels.add(value(row.get(&quot;month&quot;),&quot;&quot;));monthValues.add(number(row.get(&quot;total&quot;)));}((TechnicalBarChart)findViewById(R.id.chartMonthly)).setData(monthLabels,monthValues);List&lt;String>vehicleLabels=new ArrayList&lt;>();List&lt;Double>vehicleValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.by_vehicle){vehicleLabels.add(value(row.get(&quot;vehicle_name&quot;),&quot;&quot;));vehicleValues.add(number(row.get(&quot;total&quot;)));}((TechnicalBarChart)findViewById(R.id.chartByVehicle)).setData(vehicleLabels,vehicleValues);List&lt;String>consumptionLabels=new ArrayList&lt;>();List&lt;Double>consumptionValues=new ArrayList&lt;>();for(Map&lt;String,Object>row:d.consumption){Object avg=row.get(&quot;average_consumption_per_100km&quot;);if(avg==null)continue;consumptionLabels.add(value(row.get(&quot;vehicle_name&quot;),&quot;&quot;)+&quot; /100 km&quot;);consumptionValues.add(number(avg));}((TechnicalBarChart)findViewById(R.id.chartConsumption)).setData(consumptionLabels,consumptionValues);}"
+        errorLine2="                                                                                                                                                                                                                                                                                                                                                                                                   ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminTechnicalDashboardActivity.java"
+            line="23"
+            column="388"/>
+    </issue>
+
+    <issue
+        id="SetTextI18n"
+        severity="Warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders."
+        category="Internationalization"
+        priority="6"
+        summary="TextView Internationalization"
+        explanation="When calling `TextView#setText`&#xA;* Never call `Number#toString()` to format numbers; it will not handle fraction separators and locale-specific digits properly. Consider using `String#format` with proper format specifications (`%d` or `%f`) instead.&#xA;* Do not pass a string literal (e.g. &quot;Hello&quot;) to display text. Hardcoded text can not be properly translated to other languages. Consider using Android resource strings instead.&#xA;* Do not build messages by concatenating text chunks. Such messages can not be properly translated."
+        url="https://developer.android.com/guide/topics/resources/localization.html"
+        urls="https://developer.android.com/guide/topics/resources/localization.html"
+        errorLine1="    private void money(int id,String label,double amount){((TextView)findViewById(id)).setText(label+&quot;\n&quot;+UiUtils.money(String.valueOf(amount)));}"
+        errorLine2="                                                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\java\com\rentgo\app\admin\AdminTechnicalDashboardActivity.java"
+            line="24"
+            column="96"/>
     </issue>
 
     <issue
@@ -3730,6 +4494,22 @@
     <issue
         id="HardcodedText"
         severity="Warning"
+        message="Hardcoded string &quot;GESTION TECHNIQUE ET MAINTENANCE&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="                android:text=&quot;GESTION TECHNIQUE ET MAINTENANCE&quot; />"
+        errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_dashboard.xml"
+            line="50"
+            column="17"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
         message="Hardcoded string &quot;Gestion des clients&quot;, should use `@string` resource"
         category="Internationalization"
         priority="5"
@@ -3739,8 +4519,248 @@
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_dashboard.xml"
-            line="210"
+            line="218"
             column="17"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;Tableau de bord technique&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="&lt;com.google.android.material.appbar.MaterialToolbar android:id=&quot;@+id/toolbarTechnical&quot; style=&quot;@style/Widget.RentGo.Toolbar&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;?attr/actionBarSize&quot; android:title=&quot;Tableau de bord technique&quot; />"
+        errorLine2="                                                                                                                                                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_dashboard.xml"
+            line="4"
+            column="205"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;Rafraîchir + rapports réels&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="&lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/btnTechnicalReload&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;Rafraîchir + rapports réels&quot; />"
+        errorLine2="                                                                                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_dashboard.xml"
+            line="5"
+            column="162"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;Dépenses par mois&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="&lt;TextView android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;20dp&quot; android:text=&quot;Dépenses par mois&quot; android:textAppearance=&quot;@style/TextAppearance.RentGo.Section&quot; />&lt;com.rentgo.app.adapters.TechnicalBarChart android:id=&quot;@+id/chartMonthly&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; />"
+        errorLine2="                                                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_dashboard.xml"
+            line="9"
+            column="116"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;Dépenses par véhicule&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="&lt;TextView android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;Dépenses par véhicule&quot; android:textAppearance=&quot;@style/TextAppearance.RentGo.Section&quot; />&lt;com.rentgo.app.adapters.TechnicalBarChart android:id=&quot;@+id/chartByVehicle&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; />"
+        errorLine2="                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_dashboard.xml"
+            line="10"
+            column="84"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;Consommation de carburant + coût des réparations + accidents&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="&lt;TextView android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;Consommation de carburant + coût des réparations + accidents&quot; android:textAppearance=&quot;@style/TextAppearance.RentGo.Section&quot; />&lt;com.rentgo.app.adapters.TechnicalBarChart android:id=&quot;@+id/chartConsumption&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; />"
+        errorLine2="                                                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_dashboard.xml"
+            line="11"
+            column="84"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;Ajouter&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="            &lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/btnAddTechnical&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;Ajouter&quot; />"
+        errorLine2="                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_list.xml"
+            line="8"
+            column="171"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;Vérifier les alertes&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="            &lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/btnScanTechnical&quot; style=&quot;@style/Widget.RentGo.Button.Outlined&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;8dp&quot; android:text=&quot;Vérifier les alertes&quot; android:visibility=&quot;gone&quot; />"
+        errorLine2="                                                                                                                                                                                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_list.xml"
+            line="9"
+            column="248"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;GESTION TECHNIQUE ET MAINTENANCE&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="        &lt;TextView android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:text=&quot;GESTION TECHNIQUE ET MAINTENANCE&quot; android:textAppearance=&quot;@style/TextAppearance.RentGo.Headline&quot; />"
+        errorLine2="                                                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_maintenance.xml"
+            line="4"
+            column="92"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;Carburant, visites, pièces, pannes, accidents, rapports. Données réelles uniquement.&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="        &lt;TextView android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;8dp&quot; android:text=&quot;Carburant, visites, pièces, pannes, accidents, rapports. Données réelles uniquement.&quot; android:textAppearance=&quot;@style/TextAppearance.RentGo.Subtitle&quot; />"
+        errorLine2="                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_maintenance.xml"
+            line="5"
+            column="123"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;1. Gestion du carburant&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="        &lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/btnTechnicalFuel&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;20dp&quot; android:text=&quot;1. Gestion du carburant&quot; />"
+        errorLine2="                                                                                                                                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_maintenance.xml"
+            line="6"
+            column="200"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;2. Visites techniques&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="        &lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/btnTechnicalInspections&quot; style=&quot;@style/Widget.RentGo.Button.Outlined&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;8dp&quot; android:text=&quot;2. Visites techniques&quot; />"
+        errorLine2="                                                                                                                                                                                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_maintenance.xml"
+            line="7"
+            column="251"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;3. Pièces de rechange&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="        &lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/btnTechnicalParts&quot; style=&quot;@style/Widget.RentGo.Button.Outlined&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;8dp&quot; android:text=&quot;3. Pièces de rechange&quot; />"
+        errorLine2="                                                                                                                                                                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_maintenance.xml"
+            line="8"
+            column="245"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;4. Pannes et réparations&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="        &lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/btnTechnicalRepairs&quot; style=&quot;@style/Widget.RentGo.Button.Outlined&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;8dp&quot; android:text=&quot;4. Pannes et réparations&quot; />"
+        errorLine2="                                                                                                                                                                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_maintenance.xml"
+            line="9"
+            column="247"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;5. Accidents&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="        &lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/btnTechnicalAccidents&quot; style=&quot;@style/Widget.RentGo.Button.Outlined&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;8dp&quot; android:text=&quot;5. Accidents&quot; />"
+        errorLine2="                                                                                                                                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_maintenance.xml"
+            line="10"
+            column="249"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;6. Tableau de bord et rapports&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="        &lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/btnTechnicalDashboard&quot; style=&quot;@style/Widget.RentGo.Button.Outlined&quot; android:layout_width=&quot;match_parent&quot; android:layout_height=&quot;wrap_content&quot; android:layout_marginTop=&quot;8dp&quot; android:text=&quot;6. Tableau de bord et rapports&quot; />"
+        errorLine2="                                                                                                                                                                                                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\activity_admin_technical_maintenance.xml"
+            line="11"
+            column="249"/>
     </issue>
 
     <issue
@@ -4173,6 +5193,54 @@
             file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\item_admin_client.xml"
             line="54"
             column="17"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;Modifier&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="            &lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/btnTechnicalEdit&quot; style=&quot;@style/Widget.RentGo.Button.Text&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;wrap_content&quot; android:layout_weight=&quot;1&quot; android:text=&quot;Modifier&quot; />"
+        errorLine2="                                                                                                                                                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\item_technical_card.xml"
+            line="13"
+            column="230"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;Ajouter&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="            &lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/btnTechnicalExtra&quot; style=&quot;@style/Widget.RentGo.Button.Text&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;wrap_content&quot; android:layout_weight=&quot;1&quot; android:text=&quot;Ajouter&quot; />"
+        errorLine2="                                                                                                                                                                                                                                      ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\item_technical_card.xml"
+            line="14"
+            column="231"/>
+    </issue>
+
+    <issue
+        id="HardcodedText"
+        severity="Warning"
+        message="Hardcoded string &quot;Supprimer&quot;, should use `@string` resource"
+        category="Internationalization"
+        priority="5"
+        summary="Hardcoded text"
+        explanation="Hardcoding text attributes directly in layout files is bad for several reasons:&#xA;&#xA;* When creating configuration variations (for example for landscape or portrait) you have to repeat the actual text (and keep it up to date when making changes)&#xA;&#xA;* The application cannot be translated to other languages by just adding new translations for existing string resources.&#xA;&#xA;There are quickfixes to automatically extract this hardcoded string into a resource lookup."
+        errorLine1="            &lt;com.google.android.material.button.MaterialButton android:id=&quot;@+id/btnTechnicalDelete&quot; style=&quot;@style/Widget.RentGo.Button.Text&quot; android:layout_width=&quot;0dp&quot; android:layout_height=&quot;wrap_content&quot; android:layout_weight=&quot;1&quot; android:text=&quot;Supprimer&quot; />"
+        errorLine2="                                                                                                                                                                                                                                       ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\res\layout\item_technical_card.xml"
+            line="15"
+            column="232"/>
     </issue>
 
 </issues>

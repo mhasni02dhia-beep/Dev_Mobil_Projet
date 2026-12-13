@@ -1,9 +1,9 @@
 -- Merging decision tree log ---
 manifest
-ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:2:1-64:12
-INJECTED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:2:1-64:12
-INJECTED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:2:1-64:12
-INJECTED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:2:1-64:12
+ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:2:1-71:12
+INJECTED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:2:1-71:12
+INJECTED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:2:1-71:12
+INJECTED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:2:1-71:12
 MERGED from [com.google.android.material:material:1.12.0] C:\Users\Admin\.gradle\caches\8.9\transforms\0c904728dc3a8d192cc0c0faeb598900\transformed\material-1.12.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.constraintlayout:constraintlayout:2.2.0] C:\Users\Admin\.gradle\caches\8.9\transforms\86fbaa1eee45abb1c010ea86868139d4\transformed\constraintlayout-2.2.0\AndroidManifest.xml:2:1-9:12
 MERGED from [androidx.appcompat:appcompat-resources:1.7.0] C:\Users\Admin\.gradle\caches\8.9\transforms\e6497f35cd5f97d4e0f2281c4a223bc7\transformed\appcompat-resources-1.7.0\AndroidManifest.xml:2:1-7:12
@@ -63,8 +63,8 @@ ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\mai
 	android:name
 		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:4:22-64
 application
-ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:6:5-62:19
-INJECTED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:6:5-62:19
+ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:6:5-69:19
+INJECTED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:6:5-69:19
 MERGED from [com.google.android.material:material:1.12.0] C:\Users\Admin\.gradle\caches\8.9\transforms\0c904728dc3a8d192cc0c0faeb598900\transformed\material-1.12.0\AndroidManifest.xml:22:5-20
 MERGED from [com.google.android.material:material:1.12.0] C:\Users\Admin\.gradle\caches\8.9\transforms\0c904728dc3a8d192cc0c0faeb598900\transformed\material-1.12.0\AndroidManifest.xml:22:5-20
 MERGED from [androidx.constraintlayout:constraintlayout:2.2.0] C:\Users\Admin\.gradle\caches\8.9\transforms\86fbaa1eee45abb1c010ea86868139d4\transformed\constraintlayout-2.2.0\AndroidManifest.xml:7:5-20
@@ -279,24 +279,66 @@ ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\mai
 		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:57:67-91
 	android:name
 		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:57:19-66
+activity#com.rentgo.app.admin.AdminTechnicalMaintenanceActivity
+ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:58:9-102
+	android:exported
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:58:75-99
+	android:name
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:58:19-74
+activity#com.rentgo.app.admin.AdminFuelActivity
+ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:59:9-86
+	android:exported
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:59:59-83
+	android:name
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:59:19-58
+activity#com.rentgo.app.admin.AdminInspectionsActivity
+ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:60:9-93
+	android:exported
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:60:66-90
+	android:name
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:60:19-65
+activity#com.rentgo.app.admin.AdminPartsActivity
+ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:61:9-87
+	android:exported
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:61:60-84
+	android:name
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:61:19-59
+activity#com.rentgo.app.admin.AdminRepairsActivity
+ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:62:9-89
+	android:exported
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:62:62-86
+	android:name
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:62:19-61
+activity#com.rentgo.app.admin.AdminAccidentsActivity
+ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:63:9-91
+	android:exported
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:63:64-88
+	android:name
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:63:19-63
+activity#com.rentgo.app.admin.AdminTechnicalDashboardActivity
+ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:64:9-100
+	android:exported
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:64:73-97
+	android:name
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:64:19-72
 activity#com.rentgo.app.admin.ClientInfoActivity
-ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:58:9-87
+ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:65:9-87
 	android:exported
-		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:58:60-84
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:65:60-84
 	android:name
-		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:58:19-59
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:65:19-59
 activity#com.rentgo.app.admin.AdminRentalsActivity
-ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:59:9-89
+ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:66:9-89
 	android:exported
-		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:59:62-86
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:66:62-86
 	android:name
-		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:59:19-61
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:66:19-61
 activity#com.rentgo.app.admin.AdminSettingsActivity
-ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:60:9-90
+ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:67:9-90
 	android:exported
-		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:60:63-87
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:67:63-87
 	android:name
-		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:60:19-62
+		ADDED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:67:19-62
 uses-sdk
 INJECTED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml

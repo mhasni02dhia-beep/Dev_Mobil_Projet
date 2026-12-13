@@ -7,6 +7,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.rentgo.app.local.LocalCall;
 import com.rentgo.app.local.LocalRentGoApi;
 import com.rentgo.app.utils.Constants;
 import com.rentgo.app.utils.SessionManager;
@@ -85,6 +86,10 @@ public final class ApiClient {
     }
 
     public static String errorMessage(Throwable throwable) {
+        if (throwable instanceof LocalCall.LocalException) {
+            String message = throwable.getMessage();
+            if (message != null && !message.trim().isEmpty()) return message;
+        }
         if (throwable instanceof HttpException) {
             HttpException httpException = (HttpException) throwable;
             ResponseBody body = httpException.response().errorBody();
@@ -92,20 +97,8 @@ public final class ApiClient {
                 try {
                     String raw = body.string();
                     JsonElement parsed = JsonParser.parseString(raw);
-                    if (parsed.isJsonObject()) {
-                        JsonObject object = parsed.getAsJsonObject();
-                        String direct = firstString(object, "detail", "error", "message");
-                        if (direct != null) return direct;
-                        for (Map.Entry<String, JsonElement> entry : object.entrySet()) {
-                            JsonElement value = entry.getValue();
-                            if (value.isJsonArray()) {
-                                JsonArray array = value.getAsJsonArray();
-                                if (array.size() > 0) return array.get(0).getAsString();
-                            } else if (value.isJsonPrimitive()) {
-                                return value.getAsString();
-                            }
-                        }
-                    }
+                    String message = extractErrorMessage(parsed);
+                    if (message != null && !message.trim().isEmpty()) return message;
                 } catch (Exception ignored) {
                     // Fall through to generic message.
                 }
@@ -123,10 +116,29 @@ public final class ApiClient {
         return "Une erreur est survenue. Veuillez réessayer.";
     }
 
-    private static String firstString(JsonObject object, String... keys) {
-        for (String key : keys) {
-            if (object.has(key) && object.get(key).isJsonPrimitive()) {
-                return object.get(key).getAsString();
+    private static String extractErrorMessage(JsonElement element) {
+        if (element == null || element.isJsonNull()) return null;
+        if (element.isJsonPrimitive()) return element.getAsString();
+        if (element.isJsonArray()) {
+            JsonArray array = element.getAsJsonArray();
+            for (JsonElement item : array) {
+                String message = extractErrorMessage(item);
+                if (message != null && !message.trim().isEmpty()) return message;
+            }
+            return null;
+        }
+        if (element.isJsonObject()) {
+            JsonObject object = element.getAsJsonObject();
+            String[] preferredKeys = {"detail", "error", "message", "non_field_errors"};
+            for (String key : preferredKeys) {
+                if (object.has(key)) {
+                    String message = extractErrorMessage(object.get(key));
+                    if (message != null && !message.trim().isEmpty()) return message;
+                }
+            }
+            for (Map.Entry<String, JsonElement> entry : object.entrySet()) {
+                String message = extractErrorMessage(entry.getValue());
+                if (message != null && !message.trim().isEmpty()) return message;
             }
         }
         return null;

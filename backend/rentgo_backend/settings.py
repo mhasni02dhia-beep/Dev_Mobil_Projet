@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     "rentals",
     "notifications",
     "agency",
+    "technical_maintenance",
 ]
 
 MIDDLEWARE = [

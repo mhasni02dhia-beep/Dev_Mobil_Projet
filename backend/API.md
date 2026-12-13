@@ -278,3 +278,25 @@ Exemple de réponse :
 
 Durée configurable par la variable d'environnement `PENDING_EXPIRY_HOURS` (défaut : `48`).  
 Commande : `python manage.py expire_pending`.
+
+---
+
+## Gestion technique et maintenance
+
+Base authentifiée `/api/`, rôles **ADMIN** global + **AGENCE** `Vehicle.owner` / `SparePart.owner`; `CLIENT` `403`. Endpoints additifs `admin/technical/`, `admin/technical-dashboard/`, `admin/technical-reports/`. Fichier complet [`docs/RENTGO_TECHNICAL_MAINTENANCE.md`](../docs/RENTGO_TECHNICAL_MAINTENANCE.md). 
+
+- `fuel/`, `fuel/{id}/`, `fuel/statistics/`, `fuel/monthly/`
+- `inspections/`, `inspections/{id}/`, `inspections/{id}/attachments/`, `inspections/{id}/attachments/{attachment_id}/`, `inspections/scan-alerts/`
+- `parts/`, `parts/{id}/`, `parts/{id}/stock-in/`, `parts/{id}/stock-out/`, `parts/stock-movements/`, `parts/low-stock/`, `parts/stock-value/`
+- `repairs/`, `repairs/{id}/`, `repairs/{id}/add-part/`, `repairs/{id}/assign-garage/`, `repairs/{id}/mark-unavailable/`, `repairs/{id}/attachments/`, `repairs/{id}/attachments/{attachment_id}/`
+- `accidents/`, `accidents/{id}/`, `accidents/{id}/attachments/`, `accidents/{id}/attachments/{attachment_id}/`
+
+Préfixe complet pour les routers `admin/technical/`. CRUD `GET`, `POST`, `PATCH`, `PUT`, `DELETE`; attachments `multipart/form-data`. Erreurs DRF `detail`, `error`, `message`, `non_field_errors`, lists/objects; `400`, `403`, `404`, `409`. 
+
+Carburant `unit=LITERS|KWH`, `is_full`, `odometer_km`, `unit_price`, `amount`, `station`, `volume`. Inspection `VALIDE`, `EXPIRE`, `REFUSE`, `A_REVOIR`, `alert_days`, `expiration_date`. Pièces `reference`, `category`, `supplier`, `quantity_minimum`, `storage_location`, `total_stock_value`, `IN`, `OUT`, `unit_cost`, `reservation`, `vehicle`, `repair`, `created_by`. Réparation `DECLARED`, `DIAGNOSIS`, `IN_REPAIR`, `WAITING_PARTS`, `REPAIRED`, `CLOSED`, `parts_cost`, `actual_cost`, `total_cost`. Accident `DECLARED`, `INSURANCE_PENDING`, `UNDER_REVIEW`, `IN_REPAIR`, `REPAIRED`, `CLOSED`, `damage_level`, `estimated_cost`, `actual_cost`, `insurance`, `claim_number`, `garage`, `PHOTO_BEFORE`, `PHOTO_AFTER`, `DOCUMENT`. 
+
+Stock + `add_repair_part`, `stock_in`, `stock_out`. `@transaction.atomic`, `select_for_update`, no-overdraw, `WHERE quantity_available >= quantity`, `F`. 
+
+Conflit `CONFIRMED`, `IN_PROGRESS`, `[start_date,end_date)`, `mark-unavailable`, `force`, `409`, `requires_confirmation`, `conflicts`. Sans confirmation explicite pas de `force=true`; `force` ne permet pas un autre propriétaire / rôle. Aucune réservation n'est modifiée. Success `Vehicle.is_active=false`. 
+
+Migration `technical_maintenance.0001_initial`; `notifications.0002_notification_event_key_notification_event_type`; `event_key`, `event_type`.

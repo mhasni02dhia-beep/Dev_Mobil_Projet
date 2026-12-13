@@ -32,6 +32,7 @@ urlpatterns = [
     path("api/", include("rentals.urls")),
     path("api/", include("notifications.urls")),
     path("api/", include("agency.urls")),
+    path("api/", include("technical_maintenance.urls")),
 ]
 
 if settings.DEBUG:

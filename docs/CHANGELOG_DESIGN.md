@@ -1,5 +1,24 @@
 # Changelog Design RentGo V3
 
+## Correctif — Connexions ADMIN / AGENCE hors ligne (12/12/2026)
+
+- `LocalRentGoApi.adminLogin` accepte désormais `ADMIN` **et** `AGENCE`, comme le backend `AdminLoginSerializer`, au lieu de `ADMIN` seul.
+- `LocalRentGoApi.login` renvoie « Utilisez la connexion administrateur. » quand un compte gestionnaire est saisi dans le formulaire client, au lieu d'un refus ambigu.
+- `ApiClient.errorMessage` relaie le message réel des échecs `LocalCall.LocalException` ; les erreurs métier hors ligne (« Identifiants incorrects. », « Accès administrateur refusé. », stock, validations) ne sont plus remplacées par « Une erreur est survenue… ».
+- Vérifié sur émulateur hors ligne : `admin@gmail.com` / `Admin@1234` et `agence@gmail.com` / `Agence@1234` ouvrent `AdminDashboardActivity` (sessions `ADMIN` / `AGENCE`), le formulaire client explique le bon chemin, aucun crash `AndroidRuntime`.
+- APK Debug taille `7901653` octets, SHA-256 `F9D62F79F5A935D2F4C84FDD548396D951D8E24BF881854ECD493C03007A014B`.
+
+## Add-on — Gestion technique et maintenance
+
+- Backend `technical_maintenance` (`models`, `serializers`, `views`, `services`, `urls`, `tests`, `admin`, migration `0001_initial`), `INSTALLED_APPS`, `rentgo_backend/urls.py`, migrations add causales `notifications/0002`, `vehicles/0002`, `accounts/0004`; `backend/db.sqlite3` conservé, aucun reset.
+- Six modules réels **ADMIN + AGENCE** : carburant (litres / kWh, plein complet / partiel, kilométrage, prix unitaire, montant, station, consommation fiable plein → plein seulement) ; visites techniques (`VALIDE`, `EXPIRE`, `REFUSE`, `A_REVOIR`, alertes `30 / 15 / 7` configurables, pièces jointes, refus jamais valide) ; pièces de rechange (`IN` / `OUT` atomiques sans découvert, stock mini, emplacement, valeur, trace mouvement + véhicule + réservation + utilisateur) ; pannes / réparations (`DECLARED`, `DIAGNOSIS`, `IN_REPAIR`, `WAITING_PARTS`, `REPAIRED`, `CLOSED`, `add-part` avec déduction stock + coût automatique) ; accidents (`DECLARED`, `INSURANCE_PENDING`, `UNDER_REVIEW`, `IN_REPAIR`, `REPAIRED`, `CLOSED`, photos avant / après + documents + assurance) ; tableau de bord + rapports (`monthly`, `by_vehicle`, `consumption`, `fuel`, totaux `DT`).
+- Permissions serveur : `ADMIN` global, `AGENCE` limité à `Vehicle.owner` / `SparePart.owner`, `CLIENT` `403` sur tous les endpoints techniques ; jamais uniquement côté Android.
+- Conflit `CONFIRMED` / `IN_PROGRESS` : `mark-unavailable` `force=false` → `409` + `conflicts`, `force=true` seulement après confirmation administrateur explicite ; `Vehicle.is_active=false` ; aucune réservation créée / modifiée / annulée / déplacée. `is_vehicle_immobilized` ne contourne pas la confirmation.
+- Notifications additives `Notification.event_key` / `event_type`, `technical.inspection_expiring`, `technical.inspection_expired`, `technical.low_stock`, déduplication `event_key` ; seuils configurables.
+- Android Java + XML : `AdminTechnicalMaintenanceActivity` (hub), `AdminFuelActivity`, `AdminInspectionsActivity`, `AdminPartsActivity`, `AdminRepairsActivity`, `AdminAccidentsActivity`, `AdminTechnicalDashboardActivity`, `TechnicalModels`, `TechnicalReporting`, `TechnicalUi`, `TechnicalCardAdapter`, `TechnicalBarChart`, `AdminDashboard.btnAdminTechnical`, `RentGoApi` ; offline `LocalRentGoApi`, `LocalDatabase`, `LocalRentGoStore` listes additives + `nextTechnicalId`, `AppNotification.event_key` / `event_type`, **`rentgo_local.sqlite` / `rentgo_state` conservés** ; aucune synchro Django revendiquée.
+- **52 backend tests OK** (dont 10 techniques), `check` / `makemigrations --check` / `migrate --check` OK, `smoke_api.py` OK, tests JVM 5/5 (`TechnicalReportingTest` 3 + `ApiClientErrorMessageTest` 2), `assembleDebug lint testDebugUnitTest` **BUILD SUCCESSFUL**, lint **0 erreur**, APK Debug taille `7901653` octets SHA-256 `F9D62F79F5A935D2F4C84FDD548396D951D8E24BF881854ECD493C03007A014B`.
+- Runtime vérifié : ADMIN + AGENCE offline (hub, six écrans, CRUD pièces, persistance après relance), CLIENT refusé, régressions admin + client, endpoints serveur `200` ADMIN / `403` CLIENT.
+
 ## Add-on — Compte `AGENCE` scoped à ses véhicules
 
 - `User.Role.AGENCE`, migration `accounts/0004_alter_user_role`, `agence@gmail.com`, `Agence@1234`, connexion `AdminLogin` `ADMIN` + `AGENCE`.

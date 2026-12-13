@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.rentgo.app.api.ApiClientErrorMessageTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T19:02:50" hostname="DESKTOP-O4BU2FT" time="0.04">
+  <properties/>
+  <testcase name="unknownFailureStillFallsBackToGenericError" classname="com.rentgo.app.api.ApiClientErrorMessageTest" time="0.039"/>
+  <testcase name="localFailureMessageIsShownInsteadOfGenericError" classname="com.rentgo.app.api.ApiClientErrorMessageTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

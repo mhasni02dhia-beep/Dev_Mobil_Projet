@@ -5,10 +5,11 @@
 Depuis `backend/` :
 
 ```powershell
-python manage.py test agency reservations accounts rentals vehicles --verbosity 1
+python manage.py test agency reservations accounts rentals vehicles notifications technical_maintenance --verbosity 1
+# Ran 52 tests ... OK
 ```
 
-37 tests (couverture historique ci-dessous + Phase 5.x). Les tests antérieurs couvrent :
+52 tests, dont **10 pour `technical_maintenance`** (section 7) et 42 pour l'existant. Les tests antérieurs couvrent :
 
 1. refus d'une date de retour égale ou antérieure au départ ;
 2. blocage d'une demande qui chevauche une réservation `CONFIRMED` ;
@@ -77,6 +78,14 @@ Ce script affiche les codes et compteurs des endpoints principaux avec les compt
 8. Paramètres agence : modifier nom/contact/gouvernorat/ville/région, saisir les conditions (texte libre) puis vérifier l'affichage côté client.
 9. « Expirer les en attente » traite la demande expirée générée par `seed_demo`.
 
+### Connexions ADMIN / AGENCE (hors ligne)
+
+1. Formulaire client (`Se connecter`) avec `admin@gmail.com` / `Admin@1234` → message **« Utilisez la connexion administrateur. »**, aucune session créée.
+2. `Espace administrateur` avec `agence@gmail.com` / `Agence@1234` → `AdminDashboardActivity`, session `AGENCE`, tableau de bord et module technique accessibles, données limitées à l'agence.
+3. Déconnexion puis `Espace administrateur` avec `admin@gmail.com` / `Admin@1234` → `AdminDashboardActivity`, session `ADMIN` globale.
+4. Mauvais mot de passe → message explicite (« Accès administrateur refusé. »), plus de message générique, aucun crash.
+5. Vérifié le 12/12/2026 après correctif `LocalRentGoApi.adminLogin` / `ApiClient.errorMessage`.
+
 ## 4. Phase 5.4 — Transactions interne
 
 1. Connexion admin + `Transactions internes` depuis le tableau de bord.
@@ -130,3 +139,46 @@ Ce script affiche les codes et compteurs des endpoints principaux avec les compt
 Le test automatisé n°5 simule le cas critique : deux administrateurs (ou deux requêtes) acceptant deux demandes différentes pour le même véhicule. La transaction avec `select_for_update()` sur le véhicule et la ligne de réservation garantit qu'un seul `CONFIRMED` est possible.
 
 > SQLite sérialise les écritures au niveau base de données (timeout 20 s dans `settings.py`). Pour une mise en production, basculer sur PostgreSQL conserve exactement la même logique `select_for_update()` avec un verrouillage de ligne réel.
+
+## 7. Add-on — Gestion technique et maintenance
+
+### Automatisé backend
+
+```powershell
+python manage.py test agency reservations accounts rentals vehicles notifications technical_maintenance --verbosity 1
+# Found 52 test(s). Ran 52 tests ... OK
+```
+
+- `TechnicalMaintenanceTests` (**10 tests**) couvre : carburant litres / kWh, montant calculé ou explicite, statistiques mensuelles, `CLIENT` `403` ; consommation fiable uniquement plein complet → plein complet (pleins partiels accumulés, distance / volume nuls ignorés) ; cycle visite `VALIDE` / `EXPIRE` / `REFUSE` / `A_REVOIR`, alertes `30 / 15 / 7`, pièce jointe, **refus jamais valide** ; stock `IN` / `OUT` atomique sans découvert, trace mouvement, pièce de réparation et coûts ; réparations + historique + `mark-unavailable` avec conflit **sans mutation de réservation** ; dossier accident + pièces jointes + coûts + statuts ; recalcul `PATCH` carburant ; `is_vehicle_immobilized` qui ne contourne pas la confirmation de conflit ; dashboard / rapports réels (`monthly`, `by_vehicle`, `consumption`, `fuel`) ; scope `ADMIN` global, `AGENCE` limité à `owner`, `CLIENT` `403` sur **tous** les endpoints techniques.
+- `TechnicalReportingTest` (JVM Android, **3 tests**) : consommation plein → plein, accumulation des partiels, rapport mensuel / par véhicule.
+- `ApiClientErrorMessageTest` (JVM Android, **2 tests**) : les messages d'échec `LocalCall.LocalException` (connexion, permissions) sont affichés tels quels ; une erreur inconnue garde le message générique.
+
+### Contrôle manuel des endpoints
+
+```powershell
+$headers=@{Authorization='Token <token-admin>'}
+Invoke-WebRequest 'http://127.0.0.1:8000/api/admin/technical/fuel/' -Headers $headers
+Invoke-WebRequest 'http://127.0.0.1:8000/api/admin/technical-dashboard/' -Headers $headers
+Invoke-WebRequest 'http://127.0.0.1:8000/api/admin/technical-reports/' -Headers $headers
+# 200 ; CLIENT -> 403
+```
+
+### Scénarios manuels Android (émulateur `Small_Phone_API_35`)
+
+1. **ADMIN** : `AdminDashboard → GESTION TECHNIQUE ET MAINTENANCE` → les six modules s'ouvrent et reviennent sans `AndroidRuntime` error.
+2. **Carburant** : ajouter `40 L × 2,500 DT = 100,00 DT`, modifier, supprimer ; relancer l'app → aucune donnée fantôme.
+3. **Pièces** : ajouter `5 × 12,50 = 62,50 DT`, renommer ; `OUT 999` refusé (dialogue reste), `OUT 2` → stock `3` / `37,50 DT`, `IN 4` → stock `7` / `87,50 DT` ; force-stop + relance → quantités et valeur persistées ; supprimer → liste vide / `0 DT`.
+4. **AGENCE** : hub + pièces accessibles, listes limitées à ses véhicules (base de démo sans propriétaire → `0` véhicule / `0 DT`), pas de crash.
+5. **CLIENT** : session client → `HomeActivity`, aucun accès admin / technique ; les endpoints renvoient `403` (tests backend).
+6. **Régressions** : admin dashboard + véhicules + demandes + transactions + journal + clients + calendrier + paramètres ; client accueil + catalogue (`6 voitures`) + fiche + formulaire de réservation (étape `1 / 3`), sans créer de réservation.
+7. **Serveur Django** : `GET` carburant / pièces / dashboard / rapports `200` ADMIN ; création + édition + suppression carburant via l'UI serveur ; après suppression, liste `[]`.
+
+> Émulateur parfois lent : `RentGo isn't responding` sur `SplashActivity` (Input dispatching timeout), aucune `FATAL EXCEPTION`, l'app atteint ensuite `HomeActivity` / `AdminDashboardActivity`. Voir la section « Limites » de `docs/RENTGO_TECHNICAL_MAINTENANCE.md`.
+
+### Rapport de test complet
+
+```powershell
+cd android
+.\gradlew.bat testDebugUnitTest assembleDebug lint --no-daemon --console=plain
+# BUILD SUCCESSFUL ; tests JVM 5/5 ; lint 0 error
+```

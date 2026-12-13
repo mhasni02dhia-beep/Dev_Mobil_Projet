@@ -3394,6 +3394,7 @@ id btnAccountReactivate
 id btnAccountSuspend
 id btnAccountWhatsApp
 id btnActiveRentals
+id btnAddTechnical
 id btnAddTransaction
 id btnAddVehicle
 id btnAdminArea
@@ -3409,6 +3410,7 @@ id btnAdminOpenCalendar
 id btnAdminPrev
 id btnAdminSettings
 id btnAdminSignIn
+id btnAdminTechnical
 id btnAdminTransactions
 id btnApplyFilters
 id btnArchiveVehicle
@@ -3461,10 +3463,21 @@ id btnReturnRental
 id btnSaveAgency
 id btnSaveProfile
 id btnSaveVehicle
+id btnScanTechnical
 id btnSeeRequests
 id btnSendReset
 id btnStartRental
 id btnSubmitReservation
+id btnTechnicalAccidents
+id btnTechnicalDashboard
+id btnTechnicalDelete
+id btnTechnicalEdit
+id btnTechnicalExtra
+id btnTechnicalFuel
+id btnTechnicalInspections
+id btnTechnicalParts
+id btnTechnicalReload
+id btnTechnicalRepairs
 id btnToggleActive
 id btnViewAllRequests
 id btnViewClient
@@ -3488,6 +3501,9 @@ id center_vertical
 id chain
 id chain2
 id chains
+id chartByVehicle
+id chartConsumption
+id chartMonthly
 id checkbox
 id checked
 id chipAccountsAdmins
@@ -3847,6 +3863,7 @@ id recyclerFeatured
 id recyclerPhotos
 id recyclerRentals
 id recyclerReservations
+id recyclerTechnical
 id recyclerVehicles
 id report_drawn
 id reverseSawtooth
@@ -3964,6 +3981,7 @@ id tag_unhandled_key_listeners
 id tag_window_insets_animation_callback
 id text
 id text2
+id textAccidentExpenses
 id textAccountAvatar
 id textAccountContact
 id textAccountEmail
@@ -4041,6 +4059,7 @@ id textErrorStep3
 id textEstimateDays
 id textEstimateTotal
 id textFeaturedTitle
+id textFuelExpenses
 id textGreeting
 id textGuestError
 id textHomeSubtitle
@@ -4072,6 +4091,7 @@ id textRentalPeriod
 id textRentalStatus
 id textRentalSummary
 id textRentalVehicle
+id textRepairExpenses
 id textReservationDates
 id textReservationPrice
 id textReservationStatus
@@ -4086,8 +4106,15 @@ id textStart
 id textStartDate
 id textStatusBadge
 id textStep
+id textTechnicalBadge
+id textTechnicalMeta
+id textTechnicalReport
+id textTechnicalSubtitle
+id textTechnicalSummary
+id textTechnicalTitle
 id textTop
 id textTotalCancelled
+id textTotalExpenses
 id textTotalPaid
 id textTotalPartial
 id textTotalPending
@@ -4140,6 +4167,7 @@ id toolbarProfile
 id toolbarProfileEdit
 id toolbarReservation
 id toolbarReservations
+id toolbarTechnical
 id toolbarVehicleForm
 id top
 id topPanel
@@ -4304,6 +4332,9 @@ layout activity_admin_photos
 layout activity_admin_rentals
 layout activity_admin_reservations
 layout activity_admin_settings
+layout activity_admin_technical_dashboard
+layout activity_admin_technical_list
+layout activity_admin_technical_maintenance
 layout activity_admin_transactions
 layout activity_admin_vehicle_form
 layout activity_admin_vehicles
@@ -4358,6 +4389,7 @@ layout item_image_page
 layout item_photo
 layout item_rental
 layout item_reservation
+layout item_technical_card
 layout item_vehicle
 layout m3_alert_dialog
 layout m3_alert_dialog_actions

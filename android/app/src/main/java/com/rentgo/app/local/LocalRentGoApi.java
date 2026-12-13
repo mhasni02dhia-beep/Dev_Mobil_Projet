@@ -19,6 +19,7 @@ import com.rentgo.app.models.RegisterRequest;
 import com.rentgo.app.models.Rental;
 import com.rentgo.app.models.Reservation;
 import com.rentgo.app.models.ReservationRequest;
+import com.rentgo.app.models.TechnicalModels;
 import com.rentgo.app.models.User;
 import com.rentgo.app.models.Vehicle;
 import com.rentgo.app.models.VehicleImage;
@@ -153,6 +154,10 @@ public final class LocalRentGoApi implements RentGoApi {
     public Call<AuthResponse> login(Credentials credentials) {
         if (credentials == null) return LocalCall.failure("Identifiants incorrects.");
         LocalUser user = store.findUser(credentials.username);
+        if (user != null && user.password != null && user.password.equals(credentials.password)
+                && Constants.isManagerRole(user.role)) {
+            return LocalCall.failure("Utilisez la connexion administrateur.");
+        }
         if (user == null || user.password == null || !user.password.equals(credentials.password)
                 || !Constants.ROLE_CLIENT.equals(user.role)) {
             return LocalCall.failure("Identifiants incorrects.");
@@ -166,7 +171,7 @@ public final class LocalRentGoApi implements RentGoApi {
         if (credentials == null) return LocalCall.failure("Accès administrateur refusé.");
         LocalUser user = store.findUser(credentials.username);
         if (user == null || user.password == null || !user.password.equals(credentials.password)
-                || !Constants.ROLE_ADMIN.equals(user.role)) {
+                || !Constants.isManagerRole(user.role)) {
             return LocalCall.failure("Accès administrateur refusé.");
         }
         if (!user.is_active) return LocalCall.failure("Compte administrateur suspendu.");
@@ -1145,6 +1150,430 @@ public final class LocalRentGoApi implements RentGoApi {
         log.created_at = LocalRentGoStore.timestamp();
         store.db().auditLogs.add(log);
     }
+
+    // ---------- Gestion technique et maintenance (Offline SQLite) ----------
+    private boolean canManageTechnicalVehicle(Vehicle vehicle) {
+        User user = currentUser();
+        if (user == null || vehicle == null || !Boolean.TRUE.equals(user.is_active)) return false;
+        if (Constants.ROLE_ADMIN.equals(user.role)) return true;
+        return Constants.ROLE_AGENCE.equals(user.role) && vehicle.owner != null && vehicle.owner == user.id;
+    }
+
+    private boolean canManageTechnicalPart(TechnicalModels.SparePart part) {
+        User user = currentUser();
+        if (user == null || part == null || !Boolean.TRUE.equals(user.is_active)) return false;
+        if (Constants.ROLE_ADMIN.equals(user.role)) return true;
+        return Constants.ROLE_AGENCE.equals(user.role) && part.owner != null && part.owner == user.id;
+    }
+
+    private boolean managerOnly() {
+        return isAdmin(); // ADMIN + AGENCE in local mode; backend rechecks role + owner.
+    }
+
+    private static String bodyString(Map<String, Object> body, String key, String fallback) {
+        if (body == null || body.get(key) == null) return fallback;
+        String value = String.valueOf(body.get(key)).trim();
+        return value.isEmpty() ? fallback : value;
+    }
+
+    private static int bodyInt(Map<String, Object> body, String key, int fallback) {
+        if (body == null || body.get(key) == null || String.valueOf(body.get(key)).trim().isEmpty()) return fallback;
+        try { return Integer.parseInt(String.valueOf(body.get(key)).trim()); }
+        catch (NumberFormatException e) { return fallback; }
+    }
+
+    private static BigDecimal bodyDecimal(Map<String, Object> body, String key, BigDecimal fallback) {
+        if (body == null || body.get(key) == null || String.valueOf(body.get(key)).trim().isEmpty()) return fallback;
+        try {
+            BigDecimal value = new BigDecimal(String.valueOf(body.get(key)).replace(',', '.').trim());
+            return value.compareTo(BigDecimal.ZERO) < 0 ? fallback : value;
+        } catch (NumberFormatException e) { return fallback; }
+    }
+
+    private int nextTechnicalId() { return store.db().nextTechnicalId++; }
+
+    private void addTechnicalNotification(String title, String body, String eventKey, String eventType) {
+        for (AppNotification notification : store.db().notifications) {
+            if (eventKey != null && !eventKey.isEmpty() && eventKey.equals(notification.event_key)) return;
+            String existing = notification.title + "|" + notification.body;
+            if ((eventKey == null || eventKey.isEmpty()) && existing.equals(title + "|" + body)) return;
+        }
+        AppNotification notification = new AppNotification();
+        notification.id = store.nextNotificationId();
+        notification.title = title;
+        notification.body = body == null ? "" : body;
+        notification.is_read = false;
+        notification.created_at = LocalRentGoStore.timestamp();
+        notification.event_key = eventKey;
+        notification.event_type = eventType;
+        store.db().notifications.add(notification);
+    }
+
+    @Override
+    public Call<List<TechnicalModels.FuelRecord>> technicalFuel(Map<String, String> filters) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis.");
+        List<TechnicalModels.FuelRecord> result = new ArrayList<>();
+        String vehicleId = filters == null ? "" : safe(filters.get("vehicle_id"));
+        String unit = filters == null ? "" : safe(filters.get("unit"));
+        String month = filters == null ? "" : safe(filters.get("month"));
+        String search = filters == null ? "" : safe(filters.get("search")).toLowerCase();
+        String start = filters == null ? "" : safe(filters.get("start_date"));
+        String end = filters == null ? "" : safe(filters.get("end_date"));
+        boolean isFullFilter = filters != null && !safe(filters.get("is_full")).isEmpty();
+        boolean isFull = filters != null && "true".equalsIgnoreCase(safe(filters.get("is_full")));
+        for (TechnicalModels.FuelRecord record : store.db().technicalFuel) {
+            Vehicle vehicle = store.vehicle(record.vehicle == null ? 0 : record.vehicle);
+            if (!canManageTechnicalVehicle(vehicle)) continue;
+            if (!vehicleId.isEmpty() && record.vehicle != null && !vehicleId.equals(String.valueOf(record.vehicle))) continue;
+            if (!unit.isEmpty() && !unit.equals(record.unit)) continue;
+            if (!month.isEmpty() && (record.recorded_date == null || !record.recorded_date.startsWith(month))) continue;
+            if (!start.isEmpty() && record.recorded_date != null && record.recorded_date.compareTo(start) < 0) continue;
+            if (!end.isEmpty() && record.recorded_date != null && record.recorded_date.compareTo(end) > 0) continue;
+            if (isFullFilter && record.is_full != isFull) continue;
+            if (!search.isEmpty() && !((record.station == null ? "" : record.station) + " " + (record.note == null ? "" : record.note)).toLowerCase().contains(search)) continue;
+            result.add(record);
+        }
+        return LocalCall.success(result);
+    }
+
+    @Override
+    public Call<TechnicalModels.FuelRecord> technicalFuelCreate(Map<String, Object> body) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis.");
+        Vehicle vehicle = store.vehicle(bodyInt(body, "vehicle", 0));
+        if (!canManageTechnicalVehicle(vehicle)) return LocalCall.failure("Véhicule non autorisé.");
+        TechnicalModels.FuelRecord record = new TechnicalModels.FuelRecord();
+        record.id = nextTechnicalId();
+        record.vehicle = vehicle.id;
+        record.vehicle_name = vehicle.full_name;
+        record.recorded_date = bodyString(body, "recorded_date", LocalRentGoStore.today());
+        record.odometer_km = bodyInt(body, "odometer_km", bodyInt(body, "odometer", 0));
+        record.unit = "KWH".equals(bodyString(body, "unit", "LITERS")) ? "KWH" : "LITERS";
+        BigDecimal volume = bodyDecimal(body, "volume", bodyDecimal(body, "KWH".equals(record.unit) ? "kwh" : "liters", BigDecimal.ZERO));
+        if ("KWH".equals(record.unit)) { record.kwh = volume.toPlainString(); record.liters = "0"; }
+        else { record.liters = volume.toPlainString(); record.kwh = "0"; }
+        if (body != null && body.containsKey("liters") && !body.containsKey("volume")) record.liters = bodyDecimal(body, "liters", BigDecimal.ZERO).toPlainString();
+        if (body != null && body.containsKey("kwh") && !body.containsKey("volume")) record.kwh = bodyDecimal(body, "kwh", BigDecimal.ZERO).toPlainString();
+        record.unit_price = bodyDecimal(body, "unit_price", BigDecimal.ZERO).toPlainString();
+        BigDecimal effectiveVolume = bodyDecimal(body, "volume", new BigDecimal("KWH".equals(record.unit) ? record.kwh : record.liters));
+        BigDecimal amount = bodyDecimal(body, "amount", new BigDecimal(record.unit_price).multiply(effectiveVolume));
+        record.amount = amount.toPlainString();
+        record.station = bodyString(body, "station", "");
+        record.is_full = body == null || !body.containsKey("is_full") || Boolean.parseBoolean(String.valueOf(body.get("is_full")));
+        record.note = bodyString(body, "note", "");
+        record.created_by = currentUserId();
+        record.created_by_name = currentUser() == null ? "" : currentUser().displayName();
+        record.created_at = LocalRentGoStore.timestamp(); record.updated_at = record.created_at;
+        store.db().technicalFuel.add(record);
+        recordAudit("fuel.create", "Carburant #" + record.id);
+        store.save();
+        return LocalCall.success(record);
+    }
+
+    @Override
+    public Call<TechnicalModels.FuelRecord> technicalFuelUpdate(int id, Map<String, Object> patch) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis.");
+        for (TechnicalModels.FuelRecord record : store.db().technicalFuel) {
+            if (record.id != id) continue;
+            Vehicle vehicle = store.vehicle(record.vehicle == null ? 0 : record.vehicle);
+            if (!canManageTechnicalVehicle(vehicle)) return LocalCall.failure("Véhicule non autorisé.");
+            if (patch != null) {
+                if (patch.containsKey("vehicle")) { Vehicle target=store.vehicle(bodyInt(patch,"vehicle",record.vehicle==null?0:record.vehicle));if(!canManageTechnicalVehicle(target))return LocalCall.failure("Véhicule non autorisé.");record.vehicle=target.id;record.vehicle_name=target.full_name; }
+                if (patch.containsKey("recorded_date")) record.recorded_date = bodyString(patch, "recorded_date", record.recorded_date);
+                if (patch.containsKey("odometer_km")) record.odometer_km = bodyInt(patch, "odometer_km", record.odometer_km);
+                if (patch.containsKey("unit")) record.unit = "KWH".equals(String.valueOf(patch.get("unit"))) ? "KWH" : "LITERS";
+                if (patch.containsKey("volume")) {
+                    BigDecimal volume = bodyDecimal(patch, "volume", BigDecimal.ZERO);
+                    if ("KWH".equals(record.unit)) { record.kwh = volume.toPlainString(); record.liters = "0"; }
+                    else { record.liters = volume.toPlainString(); record.kwh = "0"; }
+                } else {
+                    if (patch.containsKey("liters")) record.liters = bodyDecimal(patch, "liters", BigDecimal.ZERO).toPlainString();
+                    if (patch.containsKey("kwh")) record.kwh = bodyDecimal(patch, "kwh", BigDecimal.ZERO).toPlainString();
+                }
+                if (patch.containsKey("unit_price")) record.unit_price = bodyDecimal(patch, "unit_price", BigDecimal.ZERO).toPlainString();
+                if (record.liters==null)record.liters="0";if(record.kwh==null)record.kwh="0";if(record.unit_price==null)record.unit_price="0";
+                if (patch.containsKey("amount")) record.amount = bodyDecimal(patch, "amount", BigDecimal.ZERO).toPlainString();
+                else if (patch.containsKey("volume") || patch.containsKey("liters") || patch.containsKey("kwh") || patch.containsKey("unit") || patch.containsKey("unit_price")) {
+                    BigDecimal volume = "KWH".equals(record.unit) ? safeDecimal(record.kwh) : safeDecimal(record.liters);
+                    record.amount = volume.multiply(safeDecimal(record.unit_price)).toPlainString();
+                }
+                if (patch.containsKey("station")) record.station = bodyString(patch, "station", "");
+                if (patch.containsKey("note")) record.note = bodyString(patch, "note", "");
+                if (patch.containsKey("is_full")) record.is_full = Boolean.parseBoolean(String.valueOf(patch.get("is_full")));
+            }
+            record.updated_at = LocalRentGoStore.timestamp();
+            recordAudit("fuel.update", "Carburant #" + id); store.save(); return LocalCall.success(record);
+        }
+        return LocalCall.failure("Ravitaillement introuvable.");
+    }
+
+    @Override
+    public Call<Void> technicalFuelDelete(int id) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis.");
+        TechnicalModels.FuelRecord removed = null;
+        for (TechnicalModels.FuelRecord record : store.db().technicalFuel) if (record.id == id) { removed = record; break; }
+        if (removed == null) return LocalCall.failure("Ravitaillement introuvable.");
+        Vehicle vehicle = store.vehicle(removed.vehicle == null ? 0 : removed.vehicle);
+        if (!canManageTechnicalVehicle(vehicle)) return LocalCall.failure("Véhicule non autorisé.");
+        store.db().technicalFuel.remove(removed); recordAudit("fuel.delete", "Carburant #" + id); store.save(); return LocalCall.success(null);
+    }
+
+    @Override
+    public Call<java.util.Map<String, Object>> technicalFuelStatistics(Map<String, String> filters) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis.");
+        BigDecimal total = BigDecimal.ZERO; BigDecimal liters = BigDecimal.ZERO; BigDecimal kwh = BigDecimal.ZERO;
+        java.util.Map<Integer,BigDecimal[]>perVehicle=new java.util.HashMap<>();java.util.Map<String,BigDecimal[]>monthly=new java.util.HashMap<>();
+        String vehicleFilter=filters==null?"":safe(filters.get("vehicle_id"));String monthFilter=filters==null?"":safe(filters.get("month"));
+        for (TechnicalModels.FuelRecord record : store.db().technicalFuel) {
+            Vehicle vehicle = store.vehicle(record.vehicle == null ? 0 : record.vehicle); if (!canManageTechnicalVehicle(vehicle)) continue;
+            if (!vehicleFilter.isEmpty() && !vehicleFilter.equals(String.valueOf(record.vehicle))) continue;
+            if (!monthFilter.isEmpty()&&(record.recorded_date==null||!record.recorded_date.startsWith(monthFilter)))continue;
+            BigDecimal amount=safeDecimal(record.amount);total=total.add(amount);liters=liters.add(safeDecimal(record.liters));kwh=kwh.add(safeDecimal(record.kwh));
+            int id=record.vehicle==null?0:record.vehicle;BigDecimal[]pv=perVehicle.get(id);if(pv==null){pv=new BigDecimal[]{BigDecimal.ZERO,BigDecimal.ZERO,BigDecimal.ZERO};perVehicle.put(id,pv);}pv[0]=pv[0].add(amount);pv[1]=pv[1].add(safeDecimal(record.liters));pv[2]=pv[2].add(safeDecimal(record.kwh));
+            if(record.recorded_date!=null&&record.recorded_date.length()>=7){String key=record.recorded_date.substring(0,7);BigDecimal[]mv=monthly.get(key);if(mv==null){mv=new BigDecimal[]{BigDecimal.ZERO,BigDecimal.ZERO,BigDecimal.ZERO};monthly.put(key,mv);}mv[0]=mv[0].add(amount);mv[1]=mv[1].add(safeDecimal(record.liters));mv[2]=mv[2].add(safeDecimal(record.kwh));}
+        }
+        List<java.util.Map<String,Object>>perVehicleRows=new ArrayList<>();for(java.util.Map.Entry<Integer,BigDecimal[]>entry:perVehicle.entrySet()){String name="";for(Vehicle vehicle:store.db().vehicles)if(vehicle.id==entry.getKey()){name=vehicle.full_name;break;}java.util.Map<String,Object>row=new java.util.HashMap<>();row.put("vehicle_id",entry.getKey());row.put("vehicle_name",name);row.put("amount",entry.getValue()[0].toPlainString());row.put("liters",entry.getValue()[1].toPlainString());row.put("kwh",entry.getValue()[2].toPlainString());perVehicleRows.add(row);}
+        List<java.util.Map<String,Object>>monthlyRows=new ArrayList<>();for(java.util.Map.Entry<String,BigDecimal[]>entry:monthly.entrySet()){java.util.Map<String,Object>row=new java.util.HashMap<>();row.put("month",entry.getKey());row.put("amount",entry.getValue()[0].toPlainString());row.put("volume",entry.getValue()[1].add(entry.getValue()[2]).toPlainString());row.put("records",0);monthlyRows.add(row);}java.util.Collections.sort(monthlyRows,(a,b)->String.valueOf(a.get("month")).compareTo(String.valueOf(b.get("month"))));
+        java.util.Map<String, Object> result = new java.util.HashMap<>(); result.put("total_amount", total.toPlainString()); result.put("total_liters", liters.toPlainString()); result.put("total_kwh", kwh.toPlainString()); result.put("monthly", monthlyRows); result.put("per_vehicle", perVehicleRows); return LocalCall.success(result);
+    }
+
+    private static List<Integer> parseTechnicalAlertDays(Object raw) {
+        List<Integer> result=new ArrayList<>();if(raw==null){result.add(30);result.add(15);result.add(7);return result;}if(!(raw instanceof List))return null;for(Object item:(List<?>)raw){if(item==null)return null;try{int day=Integer.parseInt(String.valueOf(item).trim());if(day<0||day>3650)return null;if(!result.contains(day))result.add(day);}catch(NumberFormatException e){return null;}}return result;
+    }
+
+   private static BigDecimal safeDecimal(String raw) { try { return raw == null ? BigDecimal.ZERO : new BigDecimal(raw); } catch (NumberFormatException e) { return BigDecimal.ZERO; } }
+
+    private static BigDecimal partUnitCost(TechnicalModels.SparePart part) {if(part==null)return BigDecimal.ZERO;boolean hasPurchase=part.purchase_price!=null&&!part.purchase_price.trim().isEmpty();boolean hasUnit=part.unit_price!=null&&!part.unit_price.trim().isEmpty();BigDecimal purchase=safeDecimal(part.purchase_price);BigDecimal unit=safeDecimal(part.unit_price);if(hasPurchase&&purchase.compareTo(BigDecimal.ZERO)!=0)return purchase;if(hasUnit&&unit.compareTo(BigDecimal.ZERO)!=0)return unit;if(hasPurchase)return purchase;if(hasUnit)return unit;if(part.purchase_unit_price!=null&&!part.purchase_unit_price.trim().isEmpty())return safeDecimal(part.purchase_unit_price);return BigDecimal.ZERO;}
+
+    private static void refreshPart(TechnicalModels.SparePart part) {if(part==null)return;if(part.quantity_available==null)part.quantity_available="0";if(part.quantity_minimum==null)part.quantity_minimum="0";part.purchase_unit_price=partUnitCost(part).toPlainString();part.total_stock_value=safeDecimal(part.quantity_available).multiply(partUnitCost(part)).toPlainString();part.is_low_stock=safeDecimal(part.quantity_available).compareTo(safeDecimal(part.quantity_minimum))<=0;}
+
+    @Override
+    public Call<List<java.util.Map<String, Object>>> technicalFuelMonthly() {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis.");
+        List<java.util.Map<String, Object>> result=new ArrayList<>(); java.util.Map<String,BigDecimal[]> monthly=new java.util.HashMap<>();
+        for(TechnicalModels.FuelRecord record:store.db().technicalFuel){Vehicle vehicle=store.vehicle(record.vehicle==null?0:record.vehicle);if(!canManageTechnicalVehicle(vehicle))continue;if(record.recorded_date==null||record.recorded_date.length()<7)continue;String key=record.recorded_date.substring(0,7);BigDecimal[] values=monthly.get(key);if(values==null){values=new BigDecimal[]{BigDecimal.ZERO,BigDecimal.ZERO,BigDecimal.ZERO};monthly.put(key,values);}values[0]=values[0].add(safeDecimal(record.amount));values[1]=values[1].add(safeDecimal(record.liters));values[2]=values[2].add(safeDecimal(record.kwh));}
+        for(java.util.Map.Entry<String,BigDecimal[]>entry:monthly.entrySet()){java.util.Map<String,Object>row=new java.util.HashMap<>();row.put("month",entry.getKey());row.put("amount",entry.getValue()[0].toPlainString());row.put("volume",entry.getValue()[1].add(entry.getValue()[2]).toPlainString());row.put("records",0);result.add(row);}java.util.Collections.sort(result,(a,b)->String.valueOf(a.get("month")).compareTo(String.valueOf(b.get("month"))));return LocalCall.success(result);
+    }
+
+    @Override
+    public Call<List<TechnicalModels.TechnicalInspection>> technicalInspections(Map<String, String> filters) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis.");
+        List<TechnicalModels.TechnicalInspection> result = new ArrayList<>();
+        String vehicleId = filters == null ? "" : safe(filters.get("vehicle_id"));
+        String inspectionStatus = filters == null ? "" : safe(filters.get("status"));
+        String search = filters == null ? "" : safe(filters.get("search")).toLowerCase();
+        for (TechnicalModels.TechnicalInspection inspection : store.db().technicalInspections) {
+            Vehicle vehicle = store.vehicle(inspection.vehicle == null ? 0 : inspection.vehicle); if (!canManageTechnicalVehicle(vehicle)) continue;
+            if (!vehicleId.isEmpty() && inspection.vehicle != null && !vehicleId.equals(String.valueOf(inspection.vehicle))) continue;
+            if (!inspectionStatus.isEmpty() && !inspectionStatus.equals(inspection.status)) continue;
+            if (!search.isEmpty() && !((inspection.control_center == null ? "" : inspection.control_center) + " " + (inspection.comment == null ? "" : inspection.comment) + " " + vehicle.full_name).toLowerCase().contains(search)) continue;
+            attachInspection(inspection); result.add(inspection);
+        }
+        return LocalCall.success(result);
+    }
+
+    private void attachInspection(TechnicalModels.TechnicalInspection inspection) {
+        inspection.attachments = new ArrayList<>();
+        for (TechnicalModels.InspectionAttachment attachment : store.db().inspectionAttachments) if (attachment.inspection == inspection.id) inspection.attachments.add(attachment);
+        String today=LocalRentGoStore.today();String expiration=inspection.expiration_date==null?today:inspection.expiration_date;int remaining=0;try{java.text.SimpleDateFormat format=new java.text.SimpleDateFormat("yyyy-MM-dd",java.util.Locale.US);java.util.Date expires=format.parse(expiration);java.util.Date start=format.parse(today);remaining=(int)((expires.getTime()-start.getTime())/(24L*60L*60L*1000L));}catch(java.text.ParseException ignored){ }inspection.days_remaining=remaining;String status=inspection.status==null?"A_REVOIR":inspection.status;inspection.effective_status="VALIDE".equals(status)&&expiration.compareTo(today)<0?"EXPIRE":status;inspection.is_valid="VALIDE".equals(status)&&expiration.compareTo(today)>=0&&!isRefusedInspectionResult(inspection.result);inspection.status_display=inspection.effective_status;
+    }
+
+    private static boolean isRefusedInspectionResult(String result) { if(result==null)return false;String value=result.trim().toUpperCase(java.util.Locale.ROOT);return value.contains("REFUSE")||value.contains("REFUSÉ")||value.contains("REFUSÉE")||value.contains("REFUSEE"); }
+
+    @Override
+    public Call<TechnicalModels.TechnicalInspection> technicalInspectionCreate(Map<String, Object> body) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis.");
+        Vehicle vehicle = store.vehicle(bodyInt(body, "vehicle", 0)); if (!canManageTechnicalVehicle(vehicle)) return LocalCall.failure("Véhicule non autorisé.");
+        TechnicalModels.TechnicalInspection inspection = new TechnicalModels.TechnicalInspection();
+        inspection.id = nextTechnicalId(); inspection.vehicle = vehicle.id; inspection.vehicle_name = vehicle.full_name;
+        inspection.visit_date = bodyString(body, "visit_date", LocalRentGoStore.today()); inspection.expiration_date = bodyString(body, "expiration_date", inspection.visit_date);
+        inspection.control_center = bodyString(body, "control_center", ""); inspection.result = bodyString(body, "result", ""); inspection.status = bodyString(body, "status", "A_REVOIR");
+        inspection.cost = bodyDecimal(body, "cost", BigDecimal.ZERO).toPlainString(); inspection.odometer_km = bodyInt(body, "odometer_km", 0); inspection.comment = bodyString(body, "note", bodyString(body, "comment", ""));
+        List<Integer> alertDays=parseTechnicalAlertDays(body==null?null:body.get("alert_days"));if(alertDays==null)return LocalCall.failure("Jours d'alerte invalides.");inspection.alert_days=alertDays;
+        inspection.created_by = currentUserId(); inspection.created_by_name = currentUser() == null ? "" : currentUser().displayName(); inspection.created_at = LocalRentGoStore.timestamp(); inspection.updated_at = inspection.created_at;
+        if ("VALIDE".equals(inspection.status) && isRefusedInspectionResult(inspection.result)) return LocalCall.failure("Une visite refusée ne peut pas être considérée comme valide."); if(inspection.expiration_date.compareTo(inspection.visit_date)<0)return LocalCall.failure("La date d'expiration doit suivre la date de visite.");
+        store.db().technicalInspections.add(inspection); recordAudit("inspection.create", "Visite technique #" + inspection.id); store.save(); attachInspection(inspection); return LocalCall.success(inspection);
+    }
+
+    @Override
+    public Call<TechnicalModels.TechnicalInspection> technicalInspectionUpdate(int id, Map<String, Object> patch) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis.");
+        for (TechnicalModels.TechnicalInspection inspection : store.db().technicalInspections) {
+            if (inspection.id != id) continue; Vehicle vehicle = store.vehicle(inspection.vehicle == null ? 0 : inspection.vehicle); if (!canManageTechnicalVehicle(vehicle)) return LocalCall.failure("Véhicule non autorisé.");
+            if (patch != null) {
+                if (patch.containsKey("visit_date")) inspection.visit_date = bodyString(patch, "visit_date", inspection.visit_date);
+                if (patch.containsKey("expiration_date")) inspection.expiration_date = bodyString(patch, "expiration_date", inspection.expiration_date);
+                if (patch.containsKey("control_center")) inspection.control_center = bodyString(patch, "control_center", "");
+                if (patch.containsKey("result")) inspection.result = bodyString(patch, "result", "");
+                if (patch.containsKey("status")) inspection.status = bodyString(patch, "status", inspection.status);
+                if (patch.containsKey("cost")) inspection.cost = bodyDecimal(patch, "cost", BigDecimal.ZERO).toPlainString();
+                if (patch.containsKey("odometer_km")) inspection.odometer_km = bodyInt(patch, "odometer_km", inspection.odometer_km);
+                if (patch.containsKey("comment")) inspection.comment = bodyString(patch, "comment", "");
+                if (patch.containsKey("alert_days")) { List<Integer> alertDays=parseTechnicalAlertDays(patch.get("alert_days"));if(alertDays==null)return LocalCall.failure("Jours d'alerte invalides.");inspection.alert_days=alertDays; }
+            }
+            if ("VALIDE".equals(inspection.status) && isRefusedInspectionResult(inspection.result)) return LocalCall.failure("Une visite refusée ne peut pas être considérée comme valide.");if(inspection.expiration_date!=null&&inspection.visit_date!=null&&inspection.expiration_date.compareTo(inspection.visit_date)<0)return LocalCall.failure("La date d'expiration doit suivre la date de visite.");
+            inspection.updated_at = LocalRentGoStore.timestamp(); inspection.is_valid = "VALIDE".equals(inspection.status) && inspection.expiration_date.compareTo(LocalRentGoStore.today()) >= 0;
+            recordAudit("inspection.update", "Visite technique #" + id); store.save(); attachInspection(inspection); return LocalCall.success(inspection);
+        }
+        return LocalCall.failure("Visite technique introuvable.");
+    }
+
+    @Override
+public Call<Void> technicalInspectionDelete(int id) {
+    if (!managerOnly()) return LocalCall.failure("Accès administrateur requis.");
+    TechnicalModels.TechnicalInspection removed=null;for(TechnicalModels.TechnicalInspection inspection:store.db().technicalInspections)if(inspection.id==id){removed=inspection;break;}if(removed==null)return LocalCall.failure("Visite technique introuvable.");if(!canManageTechnicalVehicle(store.vehicle(removed.vehicle==null?0:removed.vehicle)))return LocalCall.failure("Véhicule non autorisé.");store.db().technicalInspections.remove(removed);List<TechnicalModels.InspectionAttachment>orphaned=new ArrayList<>();for(TechnicalModels.InspectionAttachment attachment:store.db().inspectionAttachments)if(attachment.inspection==id)orphaned.add(attachment);store.db().inspectionAttachments.removeAll(orphaned);recordAudit("inspection.delete","Visite technique #"+id);store.save();return LocalCall.success(null);
+}
+
+    @Override
+public Call<java.util.Map<String, Object>> technicalInspectionScanAlerts(Map<String, Object> body) {
+    if (!managerOnly()) return LocalCall.failure("Accès administrateur requis."); int created=0;List<Integer>notificationIds=new ArrayList<>();String today=LocalRentGoStore.today();String tomorrow=today;java.util.Calendar calendar=java.util.Calendar.getInstance();calendar.add(java.util.Calendar.DAY_OF_MONTH,30);java.text.SimpleDateFormat format=new java.text.SimpleDateFormat("yyyy-MM-dd",java.util.Locale.US);String future=format.format(calendar.getTime());
+    for(TechnicalModels.TechnicalInspection inspection:store.db().technicalInspections){if(inspection.vehicle==null||!canManageTechnicalVehicle(store.vehicle(inspection.vehicle))||inspection.expiration_date==null)continue;String label=store.vehicle(inspection.vehicle).full_name;int remaining=0;try{java.util.Date expires=format.parse(inspection.expiration_date);java.util.Date start=format.parse(today);remaining=(int)((expires.getTime()-start.getTime())/(24L*60L*60L*1000L));}catch(java.text.ParseException ignored){continue;}if(remaining<0){int before=store.db().notifications.size();addTechnicalNotification("Visite technique expirée",label+" — expiration.","inspection:"+inspection.id+":expired","technical.inspection_expired");if(store.db().notifications.size()>before){created++;notificationIds.add(store.db().notifications.get(store.db().notifications.size()-1).id);}if("VALIDE".equals(inspection.status)){inspection.status="EXPIRE";}}else if("VALIDE".equals(inspection.status)){List<Integer>thresholds=new ArrayList<>();for(Integer value:inspection.alert_days){if(value!=null&&value>=0)thresholds.add(value);}if(thresholds.isEmpty()){thresholds.add(30);thresholds.add(15);thresholds.add(7);}List<Integer>applicable=new ArrayList<>();for(Integer threshold:thresholds)if(remaining<=threshold)applicable.add(threshold);if(!applicable.isEmpty()){int min=Integer.MAX_VALUE;for(Integer value:applicable)min=Math.min(min,value);int before=store.db().notifications.size();addTechnicalNotification("Visite technique bientôt expirée",label+" — "+remaining+" jour(s), alerte "+min+".","inspection:"+inspection.id+":days:"+min,"technical.inspection_expiring");if(store.db().notifications.size()>before){created++;notificationIds.add(store.db().notifications.get(store.db().notifications.size()-1).id);}}}}
+    for(TechnicalModels.SparePart part:store.db().technicalParts){if(!canManageTechnicalPart(part))continue;if(safeDecimal(part.quantity_available).compareTo(safeDecimal(part.quantity_minimum))>0)continue;int before=store.db().notifications.size();addTechnicalNotification("Stock de pièces faible",part.name+" — disponible "+part.quantity_available+", minimum "+part.quantity_minimum+".","part:"+part.id+":low-stock","technical.low_stock");if(store.db().notifications.size()>before){created++;notificationIds.add(store.db().notifications.get(store.db().notifications.size()-1).id);}}
+    if(created>0)store.save();java.util.Map<String,Object>result=new java.util.HashMap<>();result.put("created",created);result.put("notifications",notificationIds);return LocalCall.success(result);
+}
+
+    @Override
+    public Call<List<TechnicalModels.InspectionAttachment>> technicalInspectionAttachmentUpload(int id, MultipartBody.Part file, String kind) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis."); TechnicalModels.TechnicalInspection inspection = null;
+        for (TechnicalModels.TechnicalInspection candidate : store.db().technicalInspections) if (candidate.id == id) { inspection = candidate; break; } if (inspection == null) return LocalCall.failure("Visite technique introuvable."); if (!canManageTechnicalVehicle(store.vehicle(inspection.vehicle==null?0:inspection.vehicle))) return LocalCall.failure("Véhicule non autorisé.");
+        java.io.File copied; try { copied = copyTechnicalPart(file); } catch (java.io.IOException e) { return LocalCall.failure("Impossible de lire le document."); }
+        String attachmentKind=kind==null||kind.isEmpty()?"DOCUMENT":kind;if(!"DOCUMENT".equals(attachmentKind)&&!"PHOTO".equals(attachmentKind))return LocalCall.failure("Type de pièce jointe invalide.");TechnicalModels.InspectionAttachment attachment = new TechnicalModels.InspectionAttachment(); attachment.id = nextTechnicalId(); attachment.inspection = id; attachment.file = android.net.Uri.fromFile(copied).toString(); attachment.kind = attachmentKind; attachment.uploaded_by = currentUserId(); attachment.created_at = LocalRentGoStore.timestamp(); store.db().inspectionAttachments.add(attachment); recordAudit("inspection.attachment_upload", "Visite #" + id); store.save(); List<TechnicalModels.InspectionAttachment> result = new ArrayList<>(); result.add(attachment); return LocalCall.success(result);
+    }
+
+    @Override
+public Call<Void> technicalInspectionAttachmentDelete(int id, int attachmentId) {
+    if (!managerOnly()) return LocalCall.failure("Accès administrateur requis."); TechnicalModels.InspectionAttachment removed=null;for(TechnicalModels.InspectionAttachment attachment:store.db().inspectionAttachments)if(attachment.id==attachmentId){removed=attachment;break;}if(removed==null||removed.inspection!=id)return LocalCall.failure("Pièce jointe introuvable.");TechnicalModels.TechnicalInspection inspection=null;for(TechnicalModels.TechnicalInspection candidate:store.db().technicalInspections)if(candidate.id==id){inspection=candidate;break;}if(inspection==null||!canManageTechnicalVehicle(store.vehicle(inspection.vehicle==null?0:inspection.vehicle)))return LocalCall.failure("Véhicule non autorisé.");store.db().inspectionAttachments.remove(removed);recordAudit("inspection.attachment_delete","Pièce #"+attachmentId);store.save();return LocalCall.success(null);
+}
+
+    @Override
+    public Call<List<TechnicalModels.SparePart>> technicalParts(Map<String, String> filters) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis."); List<TechnicalModels.SparePart> result = new ArrayList<>(); String search = filters == null ? "" : safe(filters.get("search")).toLowerCase(); String category = filters == null ? "" : safe(filters.get("category"));
+        boolean low = filters != null && ("true".equalsIgnoreCase(safe(filters.get("low_stock"))) || "1".equals(safe(filters.get("low_stock"))));
+        for (TechnicalModels.SparePart part : store.db().technicalParts) { if (!canManageTechnicalPart(part)) continue; if (!search.isEmpty() && !((part.name == null ? "" : part.name) + " " + (part.reference == null ? "" : part.reference) + " " + (part.supplier == null ? "" : part.supplier)).toLowerCase().contains(search)) continue; if (!category.isEmpty() && !category.equalsIgnoreCase(part.category == null ? "" : part.category)) continue; refreshPart(part); if (low && !part.is_low_stock) continue; result.add(part); } return LocalCall.success(result);
+    }
+
+    @Override
+    public Call<TechnicalModels.SparePart> technicalPartCreate(Map<String, Object> body) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis."); TechnicalModels.SparePart part = new TechnicalModels.SparePart(); part.id = nextTechnicalId(); part.name = bodyString(body, "name", ""); part.reference = bodyString(body, "reference", ""); part.category = bodyString(body, "category", ""); part.description = bodyString(body, "description", ""); part.quantity_available = bodyDecimal(body, "quantity_available", BigDecimal.ZERO).toPlainString(); part.quantity_minimum = bodyDecimal(body, "quantity_minimum", BigDecimal.ZERO).toPlainString(); part.unit_price = bodyDecimal(body, "unit_price", bodyDecimal(body, "purchase_price", BigDecimal.ZERO)).toPlainString(); part.purchase_price = bodyDecimal(body, "purchase_price", bodyDecimal(body, "unit_price", BigDecimal.ZERO)).toPlainString(); part.purchase_unit_price = part.purchase_price; part.supplier = bodyString(body, "supplier", ""); part.purchase_date = bodyString(body, "purchase_date", ""); part.storage_location = bodyString(body, "storage_location", ""); part.owner = Constants.ROLE_AGENCE.equals(currentUser() == null ? "" : currentUser().role) ? currentUserId() : null; part.created_by = currentUserId(); part.created_at = LocalRentGoStore.timestamp(); part.updated_at = part.created_at; if (part.name.isEmpty()) return LocalCall.failure("Nom de pièce requis."); refreshPart(part); store.db().technicalParts.add(part); recordAudit("part.create", "Pièce #" + part.id + " · " + part.name); notifyPartLow(part); store.save(); return LocalCall.success(part);
+    }
+
+    private void notifyPartLow(TechnicalModels.SparePart part) { if (safeDecimal(part.quantity_available).compareTo(safeDecimal(part.quantity_minimum)) <= 0) addTechnicalNotification("Stock de pièces faible", part.name + " — disponible " + part.quantity_available + ", minimum " + part.quantity_minimum + ".", "part:" + part.id + ":low-stock", "technical.low_stock"); }
+
+    @Override
+    public Call<TechnicalModels.SparePart> technicalPartUpdate(int id, Map<String, Object> patch) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis."); for (TechnicalModels.SparePart part : store.db().technicalParts) { if (part.id != id) continue; if (!canManageTechnicalPart(part)) return LocalCall.failure("Pièce non autorisée."); if (patch != null) { if (patch.containsKey("name")) part.name = bodyString(patch, "name", part.name); if (patch.containsKey("reference")) part.reference = bodyString(patch, "reference", ""); if (patch.containsKey("category")) part.category = bodyString(patch, "category", ""); if (patch.containsKey("description")) part.description = bodyString(patch, "description", ""); if (patch.containsKey("quantity_available")) part.quantity_available = bodyDecimal(patch, "quantity_available", BigDecimal.ZERO).toPlainString(); if (patch.containsKey("quantity_minimum")) part.quantity_minimum = bodyDecimal(patch, "quantity_minimum", BigDecimal.ZERO).toPlainString(); if (patch.containsKey("purchase_price")) part.purchase_price = bodyDecimal(patch, "purchase_price", BigDecimal.ZERO).toPlainString(); if (patch.containsKey("unit_price")) part.unit_price = bodyDecimal(patch, "unit_price", BigDecimal.ZERO).toPlainString(); if (patch.containsKey("supplier")) part.supplier = bodyString(patch, "supplier", ""); if (patch.containsKey("storage_location")) part.storage_location = bodyString(patch, "storage_location", ""); } part.updated_at = LocalRentGoStore.timestamp(); refreshPart(part); recordAudit("part.update", "Pièce #" + id); notifyPartLow(part); store.save(); return LocalCall.success(part); } return LocalCall.failure("Pièce introuvable.");
+    }
+
+    @Override public Call<Void> technicalPartDelete(int id) { if (!managerOnly()) return LocalCall.failure("Accès administrateur requis."); TechnicalModels.SparePart removed=null; for(TechnicalModels.SparePart p:store.db().technicalParts)if(p.id==id){removed=p;break;}if(removed==null)return LocalCall.failure("Pièce introuvable.");if(!canManageTechnicalPart(removed))return LocalCall.failure("Pièce non autorisée.");store.db().technicalParts.remove(removed);recordAudit("part.delete","Pièce #"+id);store.save();return LocalCall.success(null); }
+
+    private TechnicalModels.SparePart findPart(int id) { for (TechnicalModels.SparePart part : store.db().technicalParts) if (part.id == id) return part; return null; }
+
+    @Override
+    public synchronized Call<TechnicalModels.StockMovement> technicalStockIn(int id, Map<String, Object> body) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis."); TechnicalModels.SparePart part = findPart(id); if (part == null) return LocalCall.failure("Pièce introuvable."); if (!canManageTechnicalPart(part)) return LocalCall.failure("Pièce non autorisée."); if(bodyInt(body,"vehicle_id",0)>0&&!canManageTechnicalVehicle(store.vehicle(bodyInt(body,"vehicle_id",0))))return LocalCall.failure("Véhicule non autorisé."); BigDecimal quantity = bodyDecimal(body, "quantity", BigDecimal.ZERO); if (quantity.compareTo(BigDecimal.ZERO) <= 0) return LocalCall.failure("Quantité invalide."); part.quantity_available = safeDecimal(part.quantity_available).add(quantity).toPlainString(); part.updated_at = LocalRentGoStore.timestamp(); refreshPart(part); BigDecimal unitCost = bodyDecimal(body, "unit_cost", partUnitCost(part)); TechnicalModels.StockMovement movement = addStockMovement(part, "IN", quantity, unitCost); movement.reference = bodyString(body, "reference", ""); movement.note = bodyString(body, "note", ""); if (bodyInt(body, "vehicle_id", 0) > 0) { Vehicle relatedVehicle=store.vehicle(bodyInt(body,"vehicle_id",0));movement.vehicle=relatedVehicle.id;movement.vehicle_name=relatedVehicle.full_name; } recordAudit("stock.in", part.name + " +" + quantity); store.save(); return LocalCall.success(movement);
+    }
+
+    @Override
+    public synchronized Call<TechnicalModels.StockMovement> technicalStockOut(int id, Map<String, Object> body) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis."); TechnicalModels.SparePart part = findPart(id); if (part == null) return LocalCall.failure("Pièce introuvable."); if (!canManageTechnicalPart(part)) return LocalCall.failure("Pièce non autorisée."); BigDecimal quantity = bodyDecimal(body, "quantity", BigDecimal.ZERO); if (quantity.compareTo(BigDecimal.ZERO) <= 0) return LocalCall.failure("Quantité invalide.");
+        int vehicleId=bodyInt(body,"vehicle_id",0); Vehicle relatedVehicle=null; if(vehicleId>0){relatedVehicle=store.vehicle(vehicleId);if(!canManageTechnicalVehicle(relatedVehicle))return LocalCall.failure("Véhicule non autorisé.");}
+        int repairId=bodyInt(body,"repair_id",0); if(repairId>0){TechnicalModels.Repair relatedRepair=null;for(TechnicalModels.Repair candidate:store.db().technicalRepairs)if(candidate.id==repairId){relatedRepair=candidate;break;}if(relatedRepair==null||!canManageTechnicalVehicle(store.vehicle(relatedRepair.vehicle==null?0:relatedRepair.vehicle)))return LocalCall.failure("Réparation non autorisée.");if(relatedVehicle==null){relatedVehicle=store.vehicle(relatedRepair.vehicle==null?0:relatedRepair.vehicle);vehicleId=relatedVehicle==null?0:relatedVehicle.id;}}
+        int reservationId=bodyInt(body,"reservation_id",0); if(reservationId>0){Reservation reservation=store.reservation(reservationId);if(reservation==null||!canManageTechnicalVehicle(store.vehicle(reservation.vehicle_id)))return LocalCall.failure("Réservation non autorisée.");if(relatedVehicle==null){relatedVehicle=store.vehicle(reservation.vehicle_id);vehicleId=relatedVehicle==null?0:relatedVehicle.id;}}
+        if (safeDecimal(part.quantity_available).compareTo(quantity) < 0) return LocalCall.failure("Sortie supérieure au stock disponible."); part.quantity_available = safeDecimal(part.quantity_available).subtract(quantity).toPlainString(); part.updated_at = LocalRentGoStore.timestamp(); refreshPart(part); TechnicalModels.StockMovement movement = addStockMovement(part, "OUT", quantity, partUnitCost(part)); movement.reference = bodyString(body, "reference", ""); movement.note = bodyString(body, "note", ""); if (vehicleId > 0) {movement.vehicle=vehicleId;if(relatedVehicle!=null)movement.vehicle_name=relatedVehicle.full_name;} if (repairId > 0) movement.repair=repairId; if (reservationId > 0) movement.reservation=reservationId; recordAudit("stock.out", part.name + " -" + quantity); notifyPartLow(part); store.save(); return LocalCall.success(movement);
+    }
+
+    private TechnicalModels.StockMovement addStockMovement(TechnicalModels.SparePart part, String type, BigDecimal quantity, BigDecimal unitCost) { TechnicalModels.StockMovement movement = new TechnicalModels.StockMovement(); movement.id = nextTechnicalId(); movement.part = part.id; movement.part_name = part.name; movement.part_reference = part.reference; movement.movement_type = type; movement.movement_type_display = "IN".equals(type) ? "Entrée" : "Sortie"; movement.quantity = quantity.toPlainString(); movement.unit_cost = unitCost.toPlainString(); movement.created_by = currentUserId(); movement.created_by_name=currentUser()==null?"":currentUser().displayName(); movement.created_at = LocalRentGoStore.timestamp(); movement.updated_at = movement.created_at; store.db().stockMovements.add(movement); return movement; }
+
+    @Override
+    public Call<List<TechnicalModels.StockMovement>> technicalStockMovements(Map<String, String> filters) { if (!managerOnly()) return LocalCall.failure("Accès administrateur requis."); List<TechnicalModels.StockMovement> result = new ArrayList<>(); for (TechnicalModels.StockMovement movement : store.db().stockMovements) { TechnicalModels.SparePart part = findPart(movement.part); if (part == null || !canManageTechnicalPart(part)) continue; if (filters != null && !safe(filters.get("movement_type")).isEmpty() && !safe(filters.get("movement_type")).equals(movement.movement_type)) continue; result.add(movement); } return LocalCall.success(result); }
+
+    @Override public Call<List<TechnicalModels.SparePart>> technicalLowStock() { Map<String,String> filters = new java.util.HashMap<>(); filters.put("low_stock","true"); Call<List<TechnicalModels.SparePart>> call=technicalParts(filters); return call; }
+
+    @Override public Call<java.util.Map<String, Object>> technicalStockValue() { BigDecimal total=BigDecimal.ZERO; if (managerOnly()) for(TechnicalModels.SparePart part:store.db().technicalParts)if(canManageTechnicalPart(part)){BigDecimal price=partUnitCost(part);total=total.add(safeDecimal(part.quantity_available).multiply(price));}java.util.Map<String,Object>result=new java.util.HashMap<>();result.put("total_stock_value",total.toPlainString());result.put("currency","DT");return LocalCall.success(result); }
+
+    @Override
+    public Call<List<TechnicalModels.Repair>> technicalRepairs(Map<String, String> filters) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis."); List<TechnicalModels.Repair> result=new ArrayList<>();String vehicleId=filters==null?"":safe(filters.get("vehicle_id"));String repairStatus=filters==null?"":safe(filters.get("status"));String severity=filters==null?"":safe(filters.get("severity"));String search=filters==null?"":safe(filters.get("search")).toLowerCase();for(TechnicalModels.Repair repair:store.db().technicalRepairs){Vehicle vehicle=store.vehicle(repair.vehicle==null?0:repair.vehicle);if(!canManageTechnicalVehicle(vehicle))continue;if(!vehicleId.isEmpty()&&repair.vehicle!=null&&!vehicleId.equals(String.valueOf(repair.vehicle)))continue;if(!repairStatus.isEmpty()&&!repairStatus.equals(repair.status))continue;if(!severity.isEmpty()&&!severity.equals(repair.severity))continue;if(!search.isEmpty()&&!((repair.description==null?"":repair.description)+" "+(repair.repair_type==null?"":repair.repair_type)+" "+vehicle.full_name).toLowerCase().contains(search))continue;attachRepair(repair);result.add(repair);}return LocalCall.success(result);
+    }
+
+    private void attachRepair(TechnicalModels.Repair repair) { repair.parts_used=new ArrayList<>();repair.attachments=new ArrayList<>();for(TechnicalModels.RepairPart p:store.db().repairParts)if(p.repair==repair.id)repair.parts_used.add(p);for(TechnicalModels.RepairAttachment a:store.db().repairAttachments)if(a.repair==repair.id)repair.attachments.add(a); }
+
+    @Override
+    public Call<TechnicalModels.Repair> technicalRepairCreate(Map<String, Object> body) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis.");Vehicle vehicle=store.vehicle(bodyInt(body,"vehicle",0));if(!canManageTechnicalVehicle(vehicle))return LocalCall.failure("Véhicule non autorisé.");TechnicalModels.Repair repair=new TechnicalModels.Repair();repair.id=nextTechnicalId();repair.vehicle=vehicle.id;repair.vehicle_name=vehicle.full_name;repair.declared_at=bodyString(body,"declared_at",LocalRentGoStore.timestamp());repair.odometer_km=bodyInt(body,"odometer_km",0);repair.repair_type=bodyString(body,"repair_type","");repair.description=bodyString(body,"description","");repair.severity=bodyString(body,"severity","MEDIUM");repair.status=bodyString(body,"status","DECLARED");repair.garage=bodyString(body,"garage","");repair.mechanic=bodyString(body,"mechanic","");repair.estimated_cost=bodyDecimal(body,"estimated_cost",BigDecimal.ZERO).toPlainString();repair.actual_cost=bodyDecimal(body,"actual_cost",BigDecimal.ZERO).toPlainString();repair.total_cost=repair.actual_cost;repair.repair_started_at=bodyString(body,"repair_started_at","");repair.repair_finished_at=bodyString(body,"repair_finished_at","");repair.comment=bodyString(body,"comment","");repair.is_vehicle_immobilized=body!=null&&Boolean.parseBoolean(String.valueOf(body.get("is_vehicle_immobilized")));repair.created_by=currentUserId();repair.created_at=LocalRentGoStore.timestamp();repair.updated_at=repair.created_at;if(repair.description.isEmpty())return LocalCall.failure("Description de panne requise.");store.db().technicalRepairs.add(repair);recordAudit("repair.create",repair.vehicle_name+" · "+repair.repair_type);addTechnicalNotification("Nouveau dossier de panne",repair.vehicle_name+" — "+(repair.repair_type.isEmpty()?repair.description:repair.repair_type),"repair:"+repair.id+":created","technical.repair_created");store.save();return LocalCall.success(repair);
+    }
+
+    @Override
+    public Call<TechnicalModels.Repair> technicalRepairUpdate(int id, Map<String, Object> patch) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis.");for(TechnicalModels.Repair repair:store.db().technicalRepairs){if(repair.id!=id)continue;Vehicle vehicle=store.vehicle(repair.vehicle==null?0:repair.vehicle);if(!canManageTechnicalVehicle(vehicle))return LocalCall.failure("Véhicule non autorisé.");String previous=repair.status;if(patch!=null){if(patch.containsKey("repair_type"))repair.repair_type=bodyString(patch,"repair_type","");if(patch.containsKey("description"))repair.description=bodyString(patch,"description",repair.description);if(patch.containsKey("severity"))repair.severity=bodyString(patch,"severity",repair.severity);if(patch.containsKey("status"))repair.status=bodyString(patch,"status",repair.status);if(patch.containsKey("garage"))repair.garage=bodyString(patch,"garage","");if(patch.containsKey("mechanic"))repair.mechanic=bodyString(patch,"mechanic","");if(patch.containsKey("estimated_cost"))repair.estimated_cost=bodyDecimal(patch,"estimated_cost",BigDecimal.ZERO).toPlainString();if(patch.containsKey("actual_cost")){repair.actual_cost=bodyDecimal(patch,"actual_cost",BigDecimal.ZERO).toPlainString();repair.total_cost=repair.actual_cost;}if(patch.containsKey("repair_started_at"))repair.repair_started_at=bodyString(patch,"repair_started_at","");if(patch.containsKey("repair_finished_at"))repair.repair_finished_at=bodyString(patch,"repair_finished_at","");if(patch.containsKey("comment"))repair.comment=bodyString(patch,"comment","");if(patch.containsKey("is_vehicle_immobilized"))repair.is_vehicle_immobilized=Boolean.parseBoolean(String.valueOf(patch.get("is_vehicle_immobilized")));}if(("REPAIRED".equals(repair.status)||"CLOSED".equals(repair.status))&&!"REPAIRED".equals(previous)&&!"CLOSED".equals(previous)){if(repair.repair_finished_at==null||repair.repair_finished_at.isEmpty())repair.repair_finished_at=LocalRentGoStore.today();addTechnicalNotification("Réparation terminée",repair.vehicle_name+" terminée.","repair:"+repair.id+":repaired","technical.repair_completed");}repair.updated_at=LocalRentGoStore.timestamp();recordAudit("repair.update","Réparation #"+id);store.save();return LocalCall.success(repair);}return LocalCall.failure("Réparation introuvable.");
+    }
+
+    @Override
+public Call<Void> technicalRepairDelete(int id) {
+    if(!managerOnly())return LocalCall.failure("Accès administrateur requis.");TechnicalModels.Repair removed=null;for(TechnicalModels.Repair repair:store.db().technicalRepairs)if(repair.id==id){removed=repair;break;}if(removed==null)return LocalCall.failure("Réparation introuvable.");if(!canManageTechnicalVehicle(store.vehicle(removed.vehicle==null?0:removed.vehicle)))return LocalCall.failure("Véhicule non autorisé.");store.db().technicalRepairs.remove(removed);List<TechnicalModels.RepairAttachment>orphaned=new ArrayList<>();for(TechnicalModels.RepairAttachment attachment:store.db().repairAttachments)if(attachment.repair==id)orphaned.add(attachment);store.db().repairAttachments.removeAll(orphaned);recordAudit("repair.delete","Réparation #"+id);store.save();return LocalCall.success(null);
+}
+
+    @Override
+    public synchronized Call<TechnicalModels.Repair> technicalRepairAddPart(int id, Map<String, Object> body) {
+        if (!managerOnly()) return LocalCall.failure("Accès administrateur requis.");TechnicalModels.Repair repair=null;for(TechnicalModels.Repair candidate:store.db().technicalRepairs)if(candidate.id==id){repair=candidate;break;}if(repair==null)return LocalCall.failure("Réparation introuvable.");Vehicle vehicle=store.vehicle(repair.vehicle==null?0:repair.vehicle);if(!canManageTechnicalVehicle(vehicle))return LocalCall.failure("Véhicule non autorisé.");TechnicalModels.SparePart part=findPart(bodyInt(body,"part",0));if(part==null)return LocalCall.failure("Pièce introuvable.");if(!canManageTechnicalPart(part))return LocalCall.failure("Pièce non autorisée.");BigDecimal quantity=bodyDecimal(body,"quantity",BigDecimal.ZERO);if(quantity.compareTo(BigDecimal.ZERO)<=0)return LocalCall.failure("Quantité invalide.");if(safeDecimal(part.quantity_available).compareTo(quantity)<0)return LocalCall.failure("Sortie supérieure au stock disponible.");BigDecimal unitCost=partUnitCost(part);BigDecimal added=unitCost.multiply(quantity);part.quantity_available=safeDecimal(part.quantity_available).subtract(quantity).toPlainString();part.updated_at=LocalRentGoStore.timestamp();refreshPart(part);TechnicalModels.RepairPart usage=null;for(TechnicalModels.RepairPart p:store.db().repairParts)if(p.repair==repair.id&&p.part==part.id){usage=p;break;}if(usage==null){usage=new TechnicalModels.RepairPart();usage.id=nextTechnicalId();usage.repair=repair.id;usage.part=part.id;usage.part_name=part.name;usage.part_reference=part.reference;usage.vehicle=vehicle.id;usage.unit_cost=unitCost.toPlainString();usage.quantity=quantity.toPlainString();usage.total_cost=added.toPlainString();usage.note=bodyString(body,"note","");usage.recorded_by=currentUserId();usage.created_at=LocalRentGoStore.timestamp();usage.updated_at=usage.created_at;store.db().repairParts.add(usage);}else{usage.quantity=safeDecimal(usage.quantity).add(quantity).toPlainString();usage.total_cost=safeDecimal(usage.total_cost).add(added).toPlainString();}repair.parts_cost=safeDecimal(repair.parts_cost).add(added).toPlainString();repair.actual_cost=safeDecimal(repair.actual_cost).add(added).toPlainString();repair.total_cost=repair.actual_cost;if("WAITING_PARTS".equals(repair.status))repair.status="IN_REPAIR";repair.updated_at=LocalRentGoStore.timestamp();TechnicalModels.StockMovement movement=addStockMovement(part,"OUT",quantity,unitCost);movement.repair=repair.id;movement.vehicle=vehicle.id;movement.reference="Réparation #"+repair.id;movement.note=bodyString(body,"note","");if(bodyInt(body,"reservation",0)>0)movement.reservation=bodyInt(body,"reservation",0);if(bodyInt(body,"reservation_id",0)>0)movement.reservation=bodyInt(body,"reservation_id",0);recordAudit("repair.part_add",part.name+" +"+quantity);store.save();attachRepair(repair);return LocalCall.success(repair);
+    }
+
+    @Override public Call<TechnicalModels.Repair> technicalRepairAssignGarage(int id, Map<String, Object> body) { if(!managerOnly())return LocalCall.failure("Accès administrateur requis.");for(TechnicalModels.Repair repair:store.db().technicalRepairs){if(repair.id!=id)continue;if(!canManageTechnicalVehicle(store.vehicle(repair.vehicle==null?0:repair.vehicle)))return LocalCall.failure("Véhicule non autorisé.");repair.garage=body!=null&&body.get("garage")!=null?String.valueOf(body.get("garage")).trim():(repair.garage==null?"":repair.garage);repair.mechanic=body!=null&&body.get("mechanic")!=null?String.valueOf(body.get("mechanic")).trim():(repair.mechanic==null?"":repair.mechanic);repair.updated_at=LocalRentGoStore.timestamp();recordAudit("repair.assign_garage",repair.garage);store.save();return LocalCall.success(repair);}return LocalCall.failure("Réparation introuvable."); }
+
+    @Override
+    public Call<TechnicalModels.Repair> technicalRepairMarkUnavailable(int id, Map<String, Object> body) {
+        if(!managerOnly())return LocalCall.failure("Accès administrateur requis.");TechnicalModels.Repair repair=null;for(TechnicalModels.Repair candidate:store.db().technicalRepairs)if(candidate.id==id){repair=candidate;break;}if(repair==null)return LocalCall.failure("Réparation introuvable.");Vehicle vehicle=store.vehicle(repair.vehicle==null?0:repair.vehicle);if(!canManageTechnicalVehicle(vehicle))return LocalCall.failure("Véhicule non autorisé.");List<java.util.Map<String,Object>>conflicts=new ArrayList<>();for(Reservation reservation:store.db().reservations){if(reservation.vehicle_id!=vehicle.id)continue;if(!Constants.STATUS_CONFIRMED.equals(reservation.status)&&!Constants.STATUS_IN_PROGRESS.equals(reservation.status))continue;java.util.Map<String,Object>row=new java.util.HashMap<>();row.put("id",reservation.id);row.put("reference",reservation.reference);row.put("status",reservation.status);row.put("start_date",reservation.start_date);row.put("end_date",reservation.end_date);conflicts.add(row);}boolean force=body!=null&&(Boolean.parseBoolean(String.valueOf(body.get("force")))||"true".equals(String.valueOf(body.get("force"))));if(!conflicts.isEmpty()&&!force){return LocalCall.failure("Conflit avec une location confirmée ou en cours. Confirmation administrateur requise. Conflit: "+conflicts.size());}vehicle.is_active=false;repair.is_vehicle_immobilized=true;repair.updated_at=LocalRentGoStore.timestamp();recordAudit("vehicle.immobilized",vehicle.full_name);addTechnicalNotification("Véhicule immobilisé",vehicle.full_name+" indisponible à la location.","vehicle:"+vehicle.id+":immobilized","technical.vehicle_immobilized");store.save();return LocalCall.success(repair);
+    }
+
+    @Override
+    public Call<List<TechnicalModels.RepairAttachment>> technicalRepairAttachmentUpload(int id, MultipartBody.Part file) { if(!managerOnly())return LocalCall.failure("Accès administrateur requis.");TechnicalModels.Repair repair=null;for(TechnicalModels.Repair candidate:store.db().technicalRepairs)if(candidate.id==id){repair=candidate;break;}if(repair==null)return LocalCall.failure("Réparation introuvable.");if(!canManageTechnicalVehicle(store.vehicle(repair.vehicle==null?0:repair.vehicle)))return LocalCall.failure("Véhicule non autorisé.");java.io.File copied;try{copied=copyTechnicalPart(file);}catch(java.io.IOException e){return LocalCall.failure("Impossible de lire le document.");}TechnicalModels.RepairAttachment attachment=new TechnicalModels.RepairAttachment();attachment.id=nextTechnicalId();attachment.repair=id;attachment.file=android.net.Uri.fromFile(copied).toString();attachment.uploaded_by=currentUserId();attachment.created_at=LocalRentGoStore.timestamp();store.db().repairAttachments.add(attachment);recordAudit("repair.attachment_upload","Réparation #"+id);store.save();List<TechnicalModels.RepairAttachment>result=new ArrayList<>();result.add(attachment);return LocalCall.success(result); }
+
+    @Override
+public Call<Void> technicalRepairAttachmentDelete(int id, int attachmentId) {
+    if(!managerOnly())return LocalCall.failure("Accès administrateur requis.");TechnicalModels.RepairAttachment removed=null;for(TechnicalModels.RepairAttachment attachment:store.db().repairAttachments)if(attachment.id==attachmentId){removed=attachment;break;}if(removed==null||removed.repair!=id)return LocalCall.failure("Pièce jointe introuvable.");TechnicalModels.Repair repair=null;for(TechnicalModels.Repair candidate:store.db().technicalRepairs)if(candidate.id==id){repair=candidate;break;}if(repair==null||!canManageTechnicalVehicle(store.vehicle(repair.vehicle==null?0:repair.vehicle)))return LocalCall.failure("Véhicule non autorisé.");store.db().repairAttachments.remove(removed);recordAudit("repair.attachment_delete","Pièce #"+attachmentId);store.save();return LocalCall.success(null);
+}
+
+    @Override
+    public Call<List<TechnicalModels.Accident>> technicalAccidents(Map<String, String> filters) { if(!managerOnly())return LocalCall.failure("Accès administrateur requis.");List<TechnicalModels.Accident>result=new ArrayList<>();String vehicleId=filters==null?"":safe(filters.get("vehicle_id"));String accidentStatus=filters==null?"":safe(filters.get("status"));String severity=filters==null?"":safe(filters.get("severity"));if(severity.isEmpty()&&filters!=null)severity=safe(filters.get("damage_level"));String search=filters==null?"":safe(filters.get("search")).toLowerCase();for(TechnicalModels.Accident accident:store.db().technicalAccidents){Vehicle vehicle=store.vehicle(accident.vehicle==null?0:accident.vehicle);if(!canManageTechnicalVehicle(vehicle))continue;if(!vehicleId.isEmpty()&&accident.vehicle!=null&&!vehicleId.equals(String.valueOf(accident.vehicle)))continue;if(!accidentStatus.isEmpty()&&!accidentStatus.equals(accident.status))continue;if(!severity.isEmpty()&&!severity.equals(accident.damage_level))continue;if(!search.isEmpty()&&!((accident.location==null?"":accident.location)+" "+(accident.circumstances==null?"":accident.circumstances)+" "+(accident.driver==null?"":accident.driver)).toLowerCase().contains(search))continue;attachAccident(accident);result.add(accident);}return LocalCall.success(result); }
+
+    private void attachAccident(TechnicalModels.Accident accident){accident.attachments=new ArrayList<>();for(TechnicalModels.AccidentAttachment attachment:store.db().accidentAttachments)if(attachment.accident==accident.id)accident.attachments.add(attachment);}
+
+    @Override
+    public Call<TechnicalModels.Accident> technicalAccidentCreate(Map<String, Object> body) { if(!managerOnly())return LocalCall.failure("Accès administrateur requis.");Vehicle vehicle=store.vehicle(bodyInt(body,"vehicle",0));if(!canManageTechnicalVehicle(vehicle))return LocalCall.failure("Véhicule non autorisé.");TechnicalModels.Accident accident=new TechnicalModels.Accident();accident.id=nextTechnicalId();accident.vehicle=vehicle.id;accident.vehicle_name=vehicle.full_name;accident.occurred_at=bodyString(body,"occurred_at",LocalRentGoStore.timestamp());accident.location=bodyString(body,"location","");accident.odometer_km=bodyInt(body,"odometer_km",0);accident.circumstances=bodyString(body,"circumstances","");accident.driver=bodyString(body,"driver","");accident.third_parties=bodyString(body,"third_parties","");accident.third_party_contact=bodyString(body,"third_party_contact","");accident.material_damage=bodyString(body,"material_damage","");accident.damage_level=bodyString(body,"damage_level","MINOR");accident.estimated_cost=bodyDecimal(body,"estimated_cost",BigDecimal.ZERO).toPlainString();accident.actual_cost=bodyDecimal(body,"actual_cost",BigDecimal.ZERO).toPlainString();accident.insurance=bodyString(body,"insurance","");accident.claim_number=bodyString(body,"claim_number","");accident.garage=bodyString(body,"garage","");accident.status=bodyString(body,"status","DECLARED");accident.comment=bodyString(body,"comment","");accident.created_by=currentUserId();accident.created_at=LocalRentGoStore.timestamp();accident.updated_at=accident.created_at;store.db().technicalAccidents.add(accident);recordAudit("accident.create",accident.vehicle_name+" · "+accident.location);addTechnicalNotification("Accident déclaré",accident.vehicle_name+" — "+(accident.location.isEmpty()?"lieu non renseigné":accident.location),"accident:"+accident.id+":declared","technical.accident_declared");store.save();return LocalCall.success(accident); }
+
+    @Override public Call<TechnicalModels.Accident> technicalAccidentUpdate(int id, Map<String, Object> patch) { if(!managerOnly())return LocalCall.failure("Accès administrateur requis.");for(TechnicalModels.Accident accident:store.db().technicalAccidents){if(accident.id!=id)continue;Vehicle vehicle=store.vehicle(accident.vehicle==null?0:accident.vehicle);if(!canManageTechnicalVehicle(vehicle))return LocalCall.failure("Véhicule non autorisé.");if(patch!=null){if(patch.containsKey("occurred_at"))accident.occurred_at=bodyString(patch,"occurred_at",accident.occurred_at);if(patch.containsKey("location"))accident.location=bodyString(patch,"location","");if(patch.containsKey("odometer_km"))accident.odometer_km=bodyInt(patch,"odometer_km",accident.odometer_km);if(patch.containsKey("circumstances"))accident.circumstances=bodyString(patch,"circumstances","");if(patch.containsKey("driver"))accident.driver=bodyString(patch,"driver","");if(patch.containsKey("third_parties"))accident.third_parties=bodyString(patch,"third_parties","");if(patch.containsKey("third_party_contact"))accident.third_party_contact=bodyString(patch,"third_party_contact","");if(patch.containsKey("material_damage"))accident.material_damage=bodyString(patch,"material_damage","");if(patch.containsKey("damage_level"))accident.damage_level=bodyString(patch,"damage_level",accident.damage_level);if(patch.containsKey("estimated_cost"))accident.estimated_cost=bodyDecimal(patch,"estimated_cost",BigDecimal.ZERO).toPlainString();if(patch.containsKey("actual_cost"))accident.actual_cost=bodyDecimal(patch,"actual_cost",BigDecimal.ZERO).toPlainString();if(patch.containsKey("insurance"))accident.insurance=bodyString(patch,"insurance","");if(patch.containsKey("claim_number"))accident.claim_number=bodyString(patch,"claim_number","");if(patch.containsKey("garage"))accident.garage=bodyString(patch,"garage","");if(patch.containsKey("status"))accident.status=bodyString(patch,"status",accident.status);if(patch.containsKey("comment"))accident.comment=bodyString(patch,"comment","");}accident.updated_at=LocalRentGoStore.timestamp();recordAudit("accident.update","Accident #"+id);store.save();return LocalCall.success(accident);}return LocalCall.failure("Accident introuvable."); }
+
+    @Override
+public Call<Void> technicalAccidentDelete(int id) {
+    if(!managerOnly())return LocalCall.failure("Accès administrateur requis.");TechnicalModels.Accident removed=null;for(TechnicalModels.Accident accident:store.db().technicalAccidents)if(accident.id==id){removed=accident;break;}if(removed==null)return LocalCall.failure("Accident introuvable.");if(!canManageTechnicalVehicle(store.vehicle(removed.vehicle==null?0:removed.vehicle)))return LocalCall.failure("Véhicule non autorisé.");store.db().technicalAccidents.remove(removed);List<TechnicalModels.AccidentAttachment>orphaned=new ArrayList<>();for(TechnicalModels.AccidentAttachment attachment:store.db().accidentAttachments)if(attachment.accident==id)orphaned.add(attachment);store.db().accidentAttachments.removeAll(orphaned);recordAudit("accident.delete","Accident #"+id);store.save();return LocalCall.success(null);
+}
+
+    @Override
+    public Call<List<TechnicalModels.AccidentAttachment>> technicalAccidentAttachmentUpload(int id, MultipartBody.Part file, String kind) { if(!managerOnly())return LocalCall.failure("Accès administrateur requis.");TechnicalModels.Accident accident=null;for(TechnicalModels.Accident candidate:store.db().technicalAccidents)if(candidate.id==id){accident=candidate;break;}if(accident==null)return LocalCall.failure("Accident introuvable.");if(!canManageTechnicalVehicle(store.vehicle(accident.vehicle==null?0:accident.vehicle)))return LocalCall.failure("Véhicule non autorisé.");String attachmentKind=kind==null||kind.isEmpty()?"DOCUMENT":kind;if(!"DOCUMENT".equals(attachmentKind)&&!"PHOTO_BEFORE".equals(attachmentKind)&&!"PHOTO_AFTER".equals(attachmentKind))return LocalCall.failure("Type de pièce jointe invalide.");java.io.File copied;try{copied=copyTechnicalPart(file);}catch(java.io.IOException e){return LocalCall.failure("Impossible de lire le document.");}TechnicalModels.AccidentAttachment attachment=new TechnicalModels.AccidentAttachment();attachment.id=nextTechnicalId();attachment.accident=id;attachment.file=android.net.Uri.fromFile(copied).toString();attachment.kind=attachmentKind;attachment.uploaded_by=currentUserId();attachment.created_at=LocalRentGoStore.timestamp();store.db().accidentAttachments.add(attachment);recordAudit("accident.attachment_upload","Accident #"+id);store.save();List<TechnicalModels.AccidentAttachment>result=new ArrayList<>();result.add(attachment);return LocalCall.success(result); }
+
+    @Override
+public Call<Void> technicalAccidentAttachmentDelete(int id, int attachmentId) {
+    if(!managerOnly())return LocalCall.failure("Accès administrateur requis.");TechnicalModels.AccidentAttachment removed=null;for(TechnicalModels.AccidentAttachment attachment:store.db().accidentAttachments)if(attachment.id==attachmentId){removed=attachment;break;}if(removed==null||removed.accident!=id)return LocalCall.failure("Pièce jointe introuvable.");TechnicalModels.Accident accident=null;for(TechnicalModels.Accident candidate:store.db().technicalAccidents)if(candidate.id==id){accident=candidate;break;}if(accident==null||!canManageTechnicalVehicle(store.vehicle(accident.vehicle==null?0:accident.vehicle)))return LocalCall.failure("Véhicule non autorisé.");store.db().accidentAttachments.remove(removed);recordAudit("accident.attachment_delete","Pièce #"+attachmentId);store.save();return LocalCall.success(null);
+}
+
+    private java.io.File copyTechnicalPart(MultipartBody.Part part) throws java.io.IOException { if(part==null||part.body()==null)throw new java.io.IOException("Pièce jointe vide.");okio.Buffer buffer=new okio.Buffer();part.body().writeTo(buffer);byte[]bytes=buffer.readByteArray();buffer.close();if(bytes.length==0)throw new java.io.IOException("Pièce jointe vide.");java.io.File directory=new java.io.File(appContext.getFilesDir(),"technical_maintenance");if(!directory.exists()&&!directory.mkdirs())throw new java.io.IOException("Dossier indisponible.");java.io.File output=new java.io.File(directory,"technical_"+java.util.UUID.randomUUID()+".bin");try(java.io.FileOutputStream stream=new java.io.FileOutputStream(output)){stream.write(bytes);}return output; }
+
+    @Override
+    public Call<TechnicalModels.Dashboard> technicalDashboard() {
+        if(!managerOnly())return LocalCall.failure("Accès administrateur requis.");TechnicalModels.Dashboard result=new TechnicalModels.Dashboard();List<Vehicle>vehicles=new ArrayList<>();User user=currentUser();for(Vehicle vehicle:store.db().vehicles){if(canManageTechnicalVehicle(vehicle))vehicles.add(vehicle);}List<Integer>vehicleIds=new ArrayList<>();for(Vehicle vehicle:vehicles)vehicleIds.add(vehicle.id);result.vehicles_tracked=vehicles.size();String today=LocalRentGoStore.today();BigDecimal fuelTotal=BigDecimal.ZERO;BigDecimal repairTotal=BigDecimal.ZERO;BigDecimal accidentTotal=BigDecimal.ZERO;java.util.Map<Integer,BigDecimal>perVehicleFuel=new java.util.HashMap<>();java.util.Map<Integer,BigDecimal>perVehicleRepairs=new java.util.HashMap<>();java.util.Map<Integer,BigDecimal>perVehicleAccidents=new java.util.HashMap<>();java.util.Map<String,BigDecimal[]>monthly=new java.util.HashMap<>();for(TechnicalModels.FuelRecord record:store.db().technicalFuel){if(record.vehicle==null||!vehicleIds.contains(record.vehicle))continue;BigDecimal amount=safeDecimal(record.amount);fuelTotal=fuelTotal.add(amount);int vid=record.vehicle;perVehicleFuel.put(vid,(perVehicleFuel.get(vid)==null?BigDecimal.ZERO:perVehicleFuel.get(vid)).add(amount));String key=record.recorded_date==null||record.recorded_date.length()<7?today.substring(0,7):record.recorded_date.substring(0,7);monthlyBucket(monthly,key)[0]=monthlyBucket(monthly,key)[0].add(amount);}for(TechnicalModels.Repair repair:store.db().technicalRepairs){if(repair.vehicle==null||!vehicleIds.contains(repair.vehicle))continue;if("DECLARED".equals(repair.status)||"DIAGNOSIS".equals(repair.status)||"IN_REPAIR".equals(repair.status)||"WAITING_PARTS".equals(repair.status))result.repairs_in_progress++;if(repair.is_vehicle_immobilized&&!"CLOSED".equals(repair.status))result.vehicles_immobilized++;BigDecimal amount=safeDecimal(repair.actual_cost);repairTotal=repairTotal.add(amount);int vid=repair.vehicle;perVehicleRepairs.put(vid,(perVehicleRepairs.get(vid)==null?BigDecimal.ZERO:perVehicleRepairs.get(vid)).add(amount));String key=repair.declared_at==null||repair.declared_at.length()<7?today.substring(0,7):repair.declared_at.substring(0,7);monthlyBucket(monthly,key)[1]=monthlyBucket(monthly,key)[1].add(amount);}for(TechnicalModels.Accident accident:store.db().technicalAccidents){if(accident.vehicle==null||!vehicleIds.contains(accident.vehicle))continue;if(!"CLOSED".equals(accident.status))result.accidents_open++;BigDecimal amount=safeDecimal(accident.actual_cost).compareTo(BigDecimal.ZERO)>0?safeDecimal(accident.actual_cost):safeDecimal(accident.estimated_cost);accidentTotal=accidentTotal.add(amount);int vid=accident.vehicle;perVehicleAccidents.put(vid,(perVehicleAccidents.get(vid)==null?BigDecimal.ZERO:perVehicleAccidents.get(vid)).add(amount));String key=accident.occurred_at==null||accident.occurred_at.length()<7?today.substring(0,7):accident.occurred_at.substring(0,7);monthlyBucket(monthly,key)[2]=monthlyBucket(monthly,key)[2].add(amount);}for(TechnicalModels.TechnicalInspection inspection:store.db().technicalInspections){if(inspection.vehicle==null||!vehicleIds.contains(inspection.vehicle))continue;if(inspection.expiration_date==null)continue;if(inspection.expiration_date.compareTo(today)<0)result.inspections_expired++;else if("VALIDE".equals(inspection.status)&&inspection.expiration_date.compareTo(today)>=0){attachInspection(inspection);if(inspection.days_remaining<=30)result.inspections_expiring++;}}for(TechnicalModels.SparePart part:store.db().technicalParts){if(!canManageTechnicalPart(part))continue;if(safeDecimal(part.quantity_available).compareTo(safeDecimal(part.quantity_minimum))<=0)result.parts_low_stock++;}result.fuel_expenses=fuelTotal.doubleValue();result.repair_expenses=repairTotal.doubleValue();result.accident_expenses=accidentTotal.doubleValue();result.technical_expenses_total=fuelTotal.add(repairTotal).add(accidentTotal).doubleValue();List<TechnicalModels.FuelRecord>consumptionFuel=new ArrayList<>();for(TechnicalModels.FuelRecord record:store.db().technicalFuel)if(record.vehicle!=null&&vehicleIds.contains(record.vehicle))consumptionFuel.add(record);result.consumption=TechnicalReporting.consumption(vehicles,consumptionFuel);result.fuel=TechnicalReporting.fuelSummary(vehicles,consumptionFuel);for(java.util.Map.Entry<String,BigDecimal[]>entry:monthly.entrySet()){BigDecimal[]values=entry.getValue();java.util.Map<String,Object>row=new java.util.HashMap<>();row.put("month",entry.getKey());row.put("fuel",values[0].toPlainString());row.put("repairs",values[1].toPlainString());row.put("accidents",values[2].toPlainString());row.put("total",values[0].add(values[1]).add(values[2]).toPlainString());result.monthly.add(row);}java.util.Collections.sort(result.monthly,(a,b)->String.valueOf(a.get("month")).compareTo(String.valueOf(b.get("month"))));for(Integer id:vehicleIds){BigDecimal fuel=getOrZero(perVehicleFuel,id);BigDecimal repairs=getOrZero(perVehicleRepairs,id);BigDecimal accidents=getOrZero(perVehicleAccidents,id);if(fuel.compareTo(BigDecimal.ZERO)==0&&repairs.compareTo(BigDecimal.ZERO)==0&&accidents.compareTo(BigDecimal.ZERO)==0)continue;String name="";for(Vehicle vehicle:vehicles)if(vehicle.id==id){name=vehicle.full_name;break;}java.util.Map<String,Object>row=new java.util.HashMap<>();row.put("vehicle_id",id);row.put("vehicle_name",name);row.put("fuel",fuel.toPlainString());row.put("repairs",repairs.toPlainString());row.put("accidents",accidents.toPlainString());row.put("total",fuel.add(repairs).add(accidents).toPlainString());result.by_vehicle.add(row);}return LocalCall.success(result);
+    }
+
+    @Override
+public Call<java.util.Map<String, Object>> technicalReports() {
+    if(!managerOnly())return LocalCall.failure("Accès administrateur requis.");List<Vehicle>vehicles=new ArrayList<>();for(Vehicle vehicle:store.db().vehicles)if(canManageTechnicalVehicle(vehicle))vehicles.add(vehicle);for(TechnicalModels.SparePart part:store.db().technicalParts)if(canManageTechnicalPart(part))refreshPart(part);for(TechnicalModels.TechnicalInspection inspection:store.db().technicalInspections){Vehicle vehicle=store.vehicle(inspection.vehicle==null?0:inspection.vehicle);if(canManageTechnicalVehicle(vehicle))attachInspection(inspection);}return LocalCall.success(TechnicalReporting.reports(store.db(),vehicles,LocalRentGoStore.today()));
+}
+
+    private static BigDecimal[] monthlyBucket(java.util.Map<String, BigDecimal[]> monthly, String key) {
+        BigDecimal[] values=monthly.get(key);
+        if(values==null){values=new BigDecimal[]{BigDecimal.ZERO,BigDecimal.ZERO,BigDecimal.ZERO};monthly.put(key,values);}
+        return values;
+    }
+
+    private static BigDecimal getOrZero(java.util.Map<Integer,BigDecimal> map,Integer key){BigDecimal value=map.get(key);return value==null?BigDecimal.ZERO:value;}
 
     private static boolean empty(String value) {
         return value == null || value.trim().isEmpty();

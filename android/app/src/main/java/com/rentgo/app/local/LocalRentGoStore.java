@@ -103,6 +103,17 @@ public final class LocalRentGoStore {
         if (database.users == null) database.users = new ArrayList<>();
         if (database.transactions == null) database.transactions = new ArrayList<>();
         if (database.auditLogs == null) database.auditLogs = new ArrayList<>();
+        if (database.technicalFuel == null) database.technicalFuel = new ArrayList<>();
+        if (database.technicalInspections == null) database.technicalInspections = new ArrayList<>();
+        if (database.inspectionAttachments == null) database.inspectionAttachments = new ArrayList<>();
+        if (database.technicalParts == null) database.technicalParts = new ArrayList<>();
+        if (database.stockMovements == null) database.stockMovements = new ArrayList<>();
+        if (database.technicalRepairs == null) database.technicalRepairs = new ArrayList<>();
+        if (database.repairParts == null) database.repairParts = new ArrayList<>();
+        if (database.repairAttachments == null) database.repairAttachments = new ArrayList<>();
+        if (database.technicalAccidents == null) database.technicalAccidents = new ArrayList<>();
+        if (database.accidentAttachments == null) database.accidentAttachments = new ArrayList<>();
+        if (database.nextTechnicalId < 1) database.nextTechnicalId = 1;
         if (database.passwordResetTokens == null) database.passwordResetTokens = new ArrayList<>();
         migrateLegacyAccounts(database);
         if (database.agency == null) database.agency = new AgencySettings();

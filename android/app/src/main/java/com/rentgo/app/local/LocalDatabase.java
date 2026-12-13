@@ -6,6 +6,7 @@ import com.rentgo.app.models.AuditLog;
 import com.rentgo.app.models.InternalTransaction;
 import com.rentgo.app.models.Rental;
 import com.rentgo.app.models.Reservation;
+import com.rentgo.app.models.TechnicalModels;
 import com.rentgo.app.models.Vehicle;
 
 import java.util.ArrayList;
@@ -28,6 +29,17 @@ public class LocalDatabase {
     public List<LocalUser> users = new ArrayList<>();
     public List<InternalTransaction> transactions = new ArrayList<>();
     public List<AuditLog> auditLogs = new ArrayList<>();
+    public List<TechnicalModels.FuelRecord> technicalFuel = new ArrayList<>();
+    public List<TechnicalModels.TechnicalInspection> technicalInspections = new ArrayList<>();
+    public List<TechnicalModels.InspectionAttachment> inspectionAttachments = new ArrayList<>();
+    public List<TechnicalModels.SparePart> technicalParts = new ArrayList<>();
+    public List<TechnicalModels.StockMovement> stockMovements = new ArrayList<>();
+    public List<TechnicalModels.Repair> technicalRepairs = new ArrayList<>();
+    public List<TechnicalModels.RepairPart> repairParts = new ArrayList<>();
+    public List<TechnicalModels.RepairAttachment> repairAttachments = new ArrayList<>();
+    public List<TechnicalModels.Accident> technicalAccidents = new ArrayList<>();
+    public List<TechnicalModels.AccidentAttachment> accidentAttachments = new ArrayList<>();
+    public int nextTechnicalId = 1;
     public List<LocalPasswordResetToken> passwordResetTokens = new ArrayList<>();
     public AgencySettings agency = new AgencySettings();
 }

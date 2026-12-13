@@ -22,6 +22,7 @@ C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\build\outputs\apk\
 
 Package : `com.rentgo.app`.  
 Activity de lancement : `com.rentgo.app/.activities.SplashActivity`.  
+APK Debug : taille `7901653` octets, SHA-256 `F9D62F79F5A935D2F4C84FDD548396D951D8E24BF881854ECD493C03007A014B`.  
 Application laissée ouverte / installée pour test manuel. Backend `python manage.py runserver 0.0.0.0:8000 --noreload` reste disponible dans la session.
 
 **Aucune fonctionnalité, activité, `android:id`, API, donnée, migration existante, backend Django n’a été supprimé.** Aucune donnée réelle ou de démonstration n’a été inventée. Conditions agence uniquement saisies par l’agence. Marché tunisien `DT`, `TND`, `+216`, `JJ/MM/AAAA`, `UiUtils.money`, `TunisiaUtils`.
@@ -84,6 +85,17 @@ Backend `InternalTransaction`, migration `rentals/0002_internaltransaction`, `In
 - Corrections `android:tint`→`app:tint`, `Map.getOrDefault`→API 23-safe, lint error cleanup.
 - Mode sombre sans nouvelle dépendance, sans modification backend, sans invention donnée.
 
+### Add-on — Gestion technique et maintenance
+- Backend Django `technical_maintenance` additif : `FuelRecord`, `TechnicalInspection` + `InspectionAttachment`, `SparePart` + `StockMovement`, `Repair` + `RepairPart` + `RepairAttachment`, `Accident` + `AccidentAttachment`, migration `0001_initial` ; `INSTALLED_APPS` + `rentgo_backend/urls.py` ; `db.sqlite3` et migrations antérieures conservés.
+- Carburant litres / kWh, plein complet / partiel, kilométrage, prix unitaire, montant (`volume × prix` si absent), station, filtres, mensuel / par véhicule ; consommation calculée **uniquement** plein complet → plein complet, pleins partiels accumulés, sinon aucune valeur inventée.
+- Visites `VALIDE`, `EXPIRE`, `REFUSE`, `A_REVOIR` ; une visite refusée n'est jamais valide ; alertes configurables `30 / 15 / 7` jours ; prochaine expiration ; pièces jointes.
+- Pièces `IN` / `OUT` atomiques (`F()` + `UPDATE` conditionnel) sans découvert, stock mini, emplacement, valeur, historique mouvement + véhicule + réservation + réparation + utilisateur ; `add-part` déduit le stock et ajoute automatiquement le coût à la réparation.
+- Réparations `DECLARED`, `DIAGNOSIS`, `IN_REPAIR`, `WAITING_PARTS`, `REPAIRED`, `CLOSED`, garage / mécanicien / coûts / pièces / pièces jointes ; accidents `DECLARED`, `INSURANCE_PENDING`, `UNDER_REVIEW`, `IN_REPAIR`, `REPAIRED`, `CLOSED`, dégâts / sévérité / assurance / constat / garage / photos avant / après / documents.
+- `mark-unavailable` : `force=false` + réservation `CONFIRMED` / `IN_PROGRESS` → `409` + `conflicts` ; `force=true` seulement après confirmation explicite ; `Vehicle.is_active=false` ; aucune réservation modifiée silencieusement. `is_vehicle_immobilized` ne contourne pas le conflit.
+- Permissions : `ADMIN` global, `AGENCE` scoped `owner`, `CLIENT` `403` ; notifications `event_key` / `event_type` (`technical.inspection_expiring`, `technical.inspection_expired`, `technical.low_stock`) dédupliquées.
+- Android : hub + six activités, `TechnicalModels`, `TechnicalReporting`, `TechnicalUi`, `TechnicalCardAdapter`, `TechnicalBarChart`, dashboard / rapports réels ; offline `LocalRentGoApi` / `LocalDatabase` / `LocalRentGoStore`, `rentgo_local.sqlite` + `rentgo_state` conservés, aucun sync Django revendiqué.
+- Détail complet : `docs/RENTGO_TECHNICAL_MAINTENANCE.md`.
+
 ---
 
 ## 3. Validation exécutée
@@ -99,15 +111,17 @@ python manage.py makemigrations --check --dry-run
 python manage.py migrate
 # No migrations to apply (rentals.0002 + existing migrations applied)
 
-python manage.py test agency reservations accounts rentals vehicles --verbosity 1
-# Ran 37 tests in ... OK
+python manage.py test agency reservations accounts rentals vehicles notifications technical_maintenance --verbosity 1
+# Found 52 test(s). Ran 52 tests in 215.654s ... OK
 
 python smoke_api.py
 # OK
 ```
-- **37 backend tests OK**, `smoke_api.py OK`.
+- **52 backend tests OK** (dont **10 `technical_maintenance`**), `smoke_api.py OK`.
 - `GET /health` `200`, `GET /api/agency/settings/` `200`, `GET /api/vehicles/` `200`, `POST /api/accounts/login/` `200`, `POST /api/accounts/admin-login/` `200`, admin + rentals + reservations smoke.
-- `migration rentals 0002 applied`, `migration accounts 0003`, `migration accounts 0002`, `migration reservations 0003`, all existing migrations.
+- `GET /api/admin/technical/fuel/`, `/parts/`, `/technical-dashboard/`, `/technical-reports/` **`200`** avec token `ADMIN` réel ; même appels `403` avec `CLIENT` (tests).
+- `TechnicalMaintenanceTests` : carburant litres / kWh + montant + mensuel, consommation pleins complets uniquement, cycle visite + refus jamais valide + alertes, stock atomique sans découvert + coûts pièces, réparation + conflit sans mutation de réservation, accident + pièces jointes, `PATCH` carburant, `is_vehicle_immobilized`, dashboard / rapports, scope `ADMIN` / `AGENCE` / `CLIENT`.
+- `migration rentals 0002 applied`, `migration accounts 0003`, `migration accounts 0002`, `migration reservations 0003`, `migration notifications 0002`, `migration vehicles 0002`, `migration accounts 0004`, `migration technical_maintenance 0001`, all existing migrations.
 - `InternalTransactionTests`: empty real base, real `Reservation`, real `Vehicle`, real `User`, `CASH`, `PAID`, `PARTIAL`, `TPE`, create + list + filter + search + patch + `CLIENT` `403`, invalid amount + method + reservation. `transaction.create` + `transaction.update`.
 - `smoke_api.py` doesn’t test Phase 5.4 write flow; Phase 5.4 covered by `InternalTransactionTests` + runtime admin read + rebuild, runtime create / patch / filter **not** performed.
 
@@ -117,18 +131,16 @@ cd android
 $env:JAVA_HOME='C:\Users\Admin\AppData\Local\Temp\opencode\jdk21\jdk-21.0.13.1+2'
 $env:ANDROID_HOME='C:\Users\Admin\AppData\Local\Android\Sdk'
 .\gradlew.bat testDebugUnitTest assembleDebug --no-daemon --console=plain
-# BUILD SUCCESSFUL; testDebugUnitTest NO-SOURCE (no Android unit tests)
+# BUILD SUCCESSFUL; tests JVM 5/5 OK
 
 .\gradlew.bat lint --no-daemon --console=plain
-# BUILD SUCCESSFUL; no errors, warnings only
-
-.\gradlew.bat assembleDebug --no-daemon --console=plain
-# BUILD SUCCESSFUL
+# BUILD SUCCESSFUL; 0 errors, 318 warnings
 ```
 - Lint report `android/app/build/reports/lint-results-debug.html`, text report `android/app/build/intermediates/lint_intermediate_text_report/debug/lintReportDebug/lint-results-debug.txt`.
-- **Warnings restants**, pas erreurs : `DefaultLocale`, `UnusedAttribute`, `CustomSplashScreen`, `OldTargetApi`, `InflateParams`, `UnusedAttribute` fonts / network, autres warnings lint. Aucune nouvelle erreur `getOrDefault`, `UseAppTint`, `NewApi`.
-- No instrumented Android test source (`testDebugUnitTest NO-SOURCE`, instrumented tests not run automatically).
-- Pre-existing build warning `deprecated API`, not error.
+- **Warnings restants**, pas erreurs : `DefaultLocale`, `UnusedAttribute`, `UnusedResources`, `HardcodedText`, `Overdraw`, `CustomSplashScreen`, `OldTargetApi`, `InflateParams`, autres warnings lint. Aucune nouvelle erreur `getOrDefault`, `UseAppTint`, `NewApi`.
+- `TechnicalReportingTest` JVM (3) : consommation plein → plein, accumulation partiels, rapport mensuel / par véhicule ; `ApiClientErrorMessageTest` JVM (2) : messages d'échec hors ligne conservés ; `assembleDebug` produit `android/app/build/outputs/apk/debug/app-debug.apk`.
+- **APK Debug** : taille `7901653` octets, SHA-256 `F9D62F79F5A935D2F4C84FDD548396D951D8E24BF881854ECD493C03007A014B` ; copie `C:\Users\Admin\AppData\Local\Temp\opencode\app-debug-technical.apk` (même hash).
+- Instrumented `connectedDebugAndroidTest` **non exécuté** (pas d'instrumentation complète) ; `testDebugUnitTest` n'est plus `NO-SOURCE`.
 
 ### Runtime ADB
 - `adb install -r android/app/build/outputs/apk/debug/app-debug.apk` **Success**.
@@ -141,13 +153,21 @@ $env:ANDROID_HOME='C:\Users\Admin\AppData\Local\Android\Sdk'
 - `AdminTransactions` creation dialog not opened in saved runtime test; creation / patch / filter selection not runtime-tested.
 - **Authentification client Django réelle** `POST /api/accounts/login/`, `client@gmail.com`, session `CLIENT`, `Profil`, **Mode sombre** + `Système/Clair/Sombre`; session injectée sur l’émulateur. Connexion via formulaire `LoginActivity` non revérifiée dans ce runtime final.
 - `rentgo_theme.mode=dark`, system night forced off, restart app, `Sombre` selected in `spinnerTheme`, no crash. Pixel-level rendering inspection unavailable to this model; screenshot generated but not visually read.
+- **Add-on technique — ADMIN offline** : `AdminDashboard → GESTION TECHNIQUE ET MAINTENANCE` → les six modules (`AdminFuelActivity`, `AdminInspectionsActivity`, `AdminPartsActivity`, `AdminRepairsActivity`, `AdminAccidentsActivity`, `AdminTechnicalDashboardActivity`) s'ouvrent et reviennent sans `AndroidRuntime` error.
+- **Add-on technique — pièces offline** : ajout `5 × 12,50 = 62,50 DT`, édition du nom, `OUT 999` refusé (dialogue reste), `OUT 2` → stock `3` / `37,50 DT`, `IN 4` → stock `7` / `87,50 DT`, force-stop + relance → pièce + quantités + valeur persistées, suppression → liste vide / `0 DT`.
+- **Add-on technique — serveur Django** : `GET` carburant / pièces / dashboard / rapports `200` avec token `ADMIN` ; ajout carburant `Mercedes Classe A`, `40 L × 2,5000 = 100,00 DT`, `Plein complet`, `Station Test`, vérifié via `GET /api/admin/technical/fuel/` ; suppression via l'UI → `[]`.
+- **Add-on technique — AGENCE offline** : session `AGENCE` routée vers `AdminDashboardActivity`, hub + pièces accessibles, listes scoped vides (`0` véhicule / `0 DT`), pas de crash. Scope `owner` aussi couvert par `TechnicalMaintenanceTests` (dont `CLIENT` `403` sur chaque endpoint).
+- **CLIENT** : session `CLIENT` → `HomeActivity` « Bonjour, Sami Benali » ; aucun bouton / écran admin ou technique accessible ; appels directs `403` (tests).
+- **Régressions admin** : `AdminDashboard` (2 en attente, 6 véhicules) + `AdminVehicles` + `AdminReservations` + `AdminTransactions` + `AdminLogs` + `AdminClients` + `AdminCalendar` + `AdminSettings` ouverts sans crash ; actions rapides accessibles après scroll (les boutons du bas restent partiellement sous la barre de navigation).
+- **Régressions client** : `HomeActivity` → `CatalogueActivity` (`6 voitures`, recherche, filtres, `Tous / Économique / Compact / SUV`) → `VehicleDetailActivity` (`Mercedes Classe A`, `320,00 DT /jour`) → `ReservationFormActivity` étape `1 / 3` (dates `09/12/2026` → `10/12/2026`, validation « Le retour doit être après le départ. »), **aucune réservation soumise** (données préservées).
+- ANR émulateur : `RentGo isn't responding` sur `SplashActivity` (`Input dispatching timed out`, `Waited 5137ms for FocusEvent`), aucune `FATAL EXCEPTION` ; après fermeture / relance lente, `HomeActivity` et `AdminDashboardActivity` s'affichent. EGL `app_time_stats` jusqu'à plusieurs secondes par frame ; `hide_error_dialogs=1` utilisé pour finir les vérifications.
 - Small-screen 360dp + large fonts + RTL visual checks **not** completed; current test `720x1280`, small phone AVD.
 - Physical device **not** tested; emulator visual **not** pixel-tested; no screenshot image inspection; no SMTP production reset e-mail test; no `X-Forwarded-For` trusted proxy test; no release build; no lint baseline hiding errors.
 
 ### Regression checklist provided / targeted
-- **Client target** `Connexion → Catalogue → Détail → Réservation → Mes réservations → Profil`: app login session + `nav_cars` + `cardVehicle` + `btnReserve` + `nav_reservations` + `nav_profile` presence / runtime navigation checked in development where applicable; full creation + reservation + reservation-list flow not newly created in final APK runtime; backend reservation tests + prior validations preserved.
-- **Admin target** `Connexion → Dashboard → Véhicules → Réservations → Calendrier → Clients → Logs → Paramètres`: screens + ids + handlers + build + backend tests preserved; `AdminDashboard` runtime + `AdminTransactions`; not all screens re-opened in final APK runtime.
-- **Phase5.4 admin** tested `AdminDashboard → AdminTransactions`; not full `Transactions interne` create + patch + filter runtime.
+- **Client** `Connexion → Accueil → Catalogue → Détail → Réservation` : runtime final `HomeActivity` + `CatalogueActivity` (`6 voitures`) + `VehicleDetailActivity` + `ReservationFormActivity` étape `1 / 3` vérifiés ; **soumission de réservation, « Mes réservations » et `Profil` non rejoués** dans ce runtime final (tests backend + runtime antérieur préservés). Aucune donnée de réservation créée.
+- **Admin** `Dashboard → Véhicules → Réservations → Calendrier → Clients → Logs → Paramètres → Transactions` : tous ouverts via l'UI dans ce runtime final, sans `AndroidRuntime` error ; `AdminRentalsActivity` et gestion de comptes non rouverts dans ce runtime.
+- **Add-on technique** : six écrans ADMIN offline, CRUD pièces offline + persistance, endpoints serveur ADMIN `200` + ajout / suppression carburant, AGENCE offline scope vide, CLIENT refusé ; création / édition / suppression des cinq autres modules vérifiées par tests backend + ouverture runtime, pas par CRUD UI complet.
 - **Phase5.5** tested `Profil → Mode sombre → Sombre`, restart; `Clair` / `Système` selection not runtime-persistence tested.
 - No repository changes outside RentGo reverted; no user changes reverted; no commits / pushes.
 
@@ -215,6 +235,9 @@ Ouvrir Android Studio + `Run app`, émulateur `http://10.0.2.2:8000/api/`. Tél�
 ## 6. Limites connues
 - Production `DEBUG=True`, SMTP non configuré / non testé, `ALLOWED_HOSTS`, secrets dev ; production reverse proxy + `trusted_proxies` pour `X-Forwarded-For`, `SECRET_KEY`, SMTP, PostgreSQL `select_for_update`, static/media production requis.
 - ADB runtime `Failed to find ColorBuffer`, emulator warnings non bloquants vus ; `System UI isn't responding` historique checkpoint ; `Failed to find ColorBuffer` peut apparaître sans crash app `AndroidRuntime`.
-- Ce runtime final ne prouve pas pixel rendering, layout 360dp + grosses polices, contraste exhaustif, physical device, instrumented tests complets, Phase5.4 create/patch/filter runtime, petit écran, sombre pixel, SMTP.
+- Ce runtime final ne prouve pas pixel rendering, layout 360dp + grosses polices, contraste exhaustif, physical device, instrumented tests complets, petit écran, sombre pixel, SMTP.
+- Add-on technique : CRUD UI runtime uniquement pièces (offline) et carburant (serveur ajout / suppression) ; visites, réparations, accidents et `add-part` / `mark-unavailable` vérifiés par tests backend, pas par parcours UI complet ; pièces jointes réelles non téléversées dans ce runtime ; AGENCE testée offline avec base sans véhicule propriétaire (scope vide) et par tests backend.
+- `RentGo isn't responding` (émulateur lent, `SplashActivity` input timeout) observé pendant les relances ; aucune `FATAL EXCEPTION`; accélération non garantie sur appareil physique.
+- `DATETIME_FORMAT` global `Y-m-d H:i:s` (déjà présent dans `settings.py` avant cet add-on) rend les horodatages API bruts ; non modifié pour ne pas changer les réponses existantes.
 - No online payment, no marketplace, no GPS, no hidden release signing, no paid dependency.
 - No commits.

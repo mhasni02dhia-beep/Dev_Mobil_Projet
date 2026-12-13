@@ -24,6 +24,8 @@ class Notification(models.Model):
     title = models.CharField(max_length=150)
     body = models.TextField(blank=True)
     is_read = models.BooleanField(default=False)
+    event_key = models.CharField(max_length=255, null=True, blank=True, unique=True, db_index=True)
+    event_type = models.CharField(max_length=80, blank=True, db_index=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:

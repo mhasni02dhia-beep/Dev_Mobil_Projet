@@ -24,7 +24,7 @@
 17-->[androidx.core:core:1.13.0] C:\Users\Admin\.gradle\caches\8.9\transforms\b203f511e6f88234a93304f4ae9934a6\transformed\core-1.13.0\AndroidManifest.xml:26:22-94
 18
 19    <application
-19-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:6:5-62:19
+19-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:6:5-69:19
 20        android:name="com.rentgo.app.utils.RentGoApp"
 20-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:7:9-40
 21        android:allowBackup="true"
@@ -45,270 +45,313 @@
 29-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:13:9-61
 30        android:supportsRtl="true"
 30-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:14:9-35
-31        android:theme="@style/Theme.RentGo"
-31-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:15:9-44
-32        android:usesCleartextTraffic="true" >
-32-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:16:9-44
-33        <activity
-33-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:18:9-25:20
-34            android:name="com.rentgo.app.activities.SplashActivity"
-34-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:19:13-54
-35            android:exported="true" >
-35-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:20:13-36
-36            <intent-filter>
-36-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:21:13-24:29
-37                <action android:name="android.intent.action.MAIN" />
-37-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:22:17-69
-37-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:22:25-66
-38
-39                <category android:name="android.intent.category.LAUNCHER" />
-39-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:23:17-77
-39-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:23:27-74
-40            </intent-filter>
-41        </activity>
-42        <activity
-42-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:27:9-87
-43            android:name="com.rentgo.app.activities.LoginActivity"
-43-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:27:19-59
-44            android:exported="false" />
-44-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:27:60-84
-45        <activity
-45-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:28:9-90
-46            android:name="com.rentgo.app.activities.RegisterActivity"
-46-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:28:19-62
-47            android:exported="false" />
-47-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:28:63-87
-48        <activity
-48-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:29:9-96
-49            android:name="com.rentgo.app.activities.ForgotPasswordActivity"
-49-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:29:19-68
-50            android:exported="false" />
-50-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:29:69-93
-51        <activity
-51-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:30:9-37:20
-52            android:name="com.rentgo.app.activities.PasswordResetConfirmActivity"
-52-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:30:19-74
-53            android:exported="true" >
-53-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:30:75-98
-54            <intent-filter>
-54-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:31:13-36:29
-55                <action android:name="android.intent.action.VIEW" />
-55-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:32:17-69
-55-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:32:25-66
-56
-57                <category android:name="android.intent.category.DEFAULT" />
-57-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:33:17-76
-57-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:33:27-73
-58                <category android:name="android.intent.category.BROWSABLE" />
-58-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:34:17-78
-58-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:34:27-75
-59
-60                <data
-60-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:35:17-79
-61                    android:host="password-reset"
-61-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:35:47-76
-62                    android:scheme="rentgo" />
-62-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:35:23-46
-63            </intent-filter>
-64        </activity>
-65        <activity
-65-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:38:9-86
-66            android:name="com.rentgo.app.activities.HomeActivity"
-66-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:38:19-58
-67            android:exported="false" />
-67-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:38:59-83
-68        <activity
-68-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:39:9-91
-69            android:name="com.rentgo.app.activities.CatalogueActivity"
-69-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:39:19-63
-70            android:exported="false" />
-70-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:39:64-88
-71        <activity
-71-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:40:9-95
-72            android:name="com.rentgo.app.activities.VehicleDetailActivity"
-72-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:40:19-67
-73            android:exported="false" />
-73-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:40:68-92
-74        <activity
-74-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:41:9-97
-75            android:name="com.rentgo.app.activities.ReservationFormActivity"
-75-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:41:19-69
-76            android:exported="false" />
-76-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:41:70-94
-77        <activity
-77-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:42:9-96
-78            android:name="com.rentgo.app.activities.MyReservationsActivity"
-78-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:42:19-68
-79            android:exported="false" />
-79-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:42:69-93
-80        <activity
-80-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:43:9-90
-81            android:name="com.rentgo.app.activities.CalendarActivity"
-81-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:43:19-62
-82            android:exported="false" />
-82-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:43:63-87
-83        <activity
-83-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:44:9-99
-84            android:name="com.rentgo.app.activities.ReservationDetailActivity"
-84-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:44:19-71
-85            android:exported="false" />
-85-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:44:72-96
-86        <activity
-86-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:45:9-89
-87            android:name="com.rentgo.app.activities.ProfileActivity"
-87-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:45:19-61
-88            android:exported="false" />
-88-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:45:62-86
-89        <activity
-89-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:46:9-93
-90            android:name="com.rentgo.app.activities.ProfileEditActivity"
-90-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:46:19-65
-91            android:exported="false" />
-91-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:46:66-90
-92        <activity
-92-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:48:9-87
-93            android:name="com.rentgo.app.admin.AdminLoginActivity"
-93-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:48:19-59
-94            android:exported="false" />
-94-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:48:60-84
-95        <activity
-95-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:49:9-91
-96            android:name="com.rentgo.app.admin.AdminDashboardActivity"
-96-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:49:19-63
-97            android:exported="false" />
-97-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:49:64-88
-98        <activity
-98-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:50:9-90
-99            android:name="com.rentgo.app.admin.AdminVehiclesActivity"
-99-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:50:19-62
-100            android:exported="false" />
-100-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:50:63-87
-101        <activity
-101-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:51:9-93
-102            android:name="com.rentgo.app.admin.AdminVehicleFormActivity"
-102-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:51:19-65
-103            android:exported="false" />
-103-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:51:66-90
-104        <activity
-104-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:52:9-88
-105            android:name="com.rentgo.app.admin.AdminPhotosActivity"
-105-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:52:19-60
-106            android:exported="false" />
-106-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:52:61-85
-107        <activity
-107-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:53:9-94
-108            android:name="com.rentgo.app.admin.AdminReservationsActivity"
-108-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:53:19-66
-109            android:exported="false" />
-109-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:53:67-91
-110        <activity
-110-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:54:9-90
-111            android:name="com.rentgo.app.admin.AdminCalendarActivity"
-111-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:54:19-62
-112            android:exported="false" />
-112-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:54:63-87
-113        <activity
-113-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:55:9-89
-114            android:name="com.rentgo.app.admin.AdminClientsActivity"
-114-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:55:19-61
-115            android:exported="false" />
-115-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:55:62-86
-116        <activity
-116-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:56:9-86
-117            android:name="com.rentgo.app.admin.AdminLogsActivity"
-117-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:56:19-58
-118            android:exported="false" />
-118-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:56:59-83
-119        <activity
-119-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:57:9-94
-120            android:name="com.rentgo.app.admin.AdminTransactionsActivity"
-120-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:57:19-66
-121            android:exported="false" />
-121-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:57:67-91
-122        <activity
-122-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:58:9-87
-123            android:name="com.rentgo.app.admin.ClientInfoActivity"
-123-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:58:19-59
-124            android:exported="false" />
-124-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:58:60-84
-125        <activity
-125-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:59:9-89
-126            android:name="com.rentgo.app.admin.AdminRentalsActivity"
-126-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:59:19-61
-127            android:exported="false" />
-127-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:59:62-86
-128        <activity
-128-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:60:9-90
-129            android:name="com.rentgo.app.admin.AdminSettingsActivity"
-129-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:60:19-62
-130            android:exported="false" />
-130-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:60:63-87
-131
-132        <provider
-132-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\061aa1b4584afb90d8d45613ef7cf7c1\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
-133            android:name="androidx.startup.InitializationProvider"
-133-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\061aa1b4584afb90d8d45613ef7cf7c1\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
-134            android:authorities="com.rentgo.app.androidx-startup"
-134-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\061aa1b4584afb90d8d45613ef7cf7c1\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
-135            android:exported="false" >
-135-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\061aa1b4584afb90d8d45613ef7cf7c1\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
-136            <meta-data
-136-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\061aa1b4584afb90d8d45613ef7cf7c1\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
-137                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-137-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\061aa1b4584afb90d8d45613ef7cf7c1\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
-138                android:value="androidx.startup" />
-138-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\061aa1b4584afb90d8d45613ef7cf7c1\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
-139            <meta-data
-139-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Admin\.gradle\caches\8.9\transforms\5847ab66ef65732d3542afd6d2149bd8\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:29:13-31:52
-140                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-140-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Admin\.gradle\caches\8.9\transforms\5847ab66ef65732d3542afd6d2149bd8\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:30:17-78
-141                android:value="androidx.startup" />
-141-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Admin\.gradle\caches\8.9\transforms\5847ab66ef65732d3542afd6d2149bd8\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:31:17-49
-142            <meta-data
-142-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
-143                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-143-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
-144                android:value="androidx.startup" />
-144-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
-145        </provider>
-146
-147        <receiver
-147-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
-148            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-148-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
-149            android:directBootAware="false"
-149-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
-150            android:enabled="true"
-150-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
-151            android:exported="true"
-151-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
-152            android:permission="android.permission.DUMP" >
-152-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
-153            <intent-filter>
-153-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
-154                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-154-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
-154-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
-155            </intent-filter>
-156            <intent-filter>
-156-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
-157                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-157-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
-157-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
-158            </intent-filter>
-159            <intent-filter>
-159-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
-160                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-160-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
-160-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
-161            </intent-filter>
-162            <intent-filter>
-162-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
-163                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-163-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
-163-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
-164            </intent-filter>
-165        </receiver>
-166    </application>
-167
-168</manifest>
+31        android:testOnly="true"
+32        android:theme="@style/Theme.RentGo"
+32-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:15:9-44
+33        android:usesCleartextTraffic="true" >
+33-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:16:9-44
+34        <activity
+34-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:18:9-25:20
+35            android:name="com.rentgo.app.activities.SplashActivity"
+35-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:19:13-54
+36            android:exported="true" >
+36-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:20:13-36
+37            <intent-filter>
+37-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:21:13-24:29
+38                <action android:name="android.intent.action.MAIN" />
+38-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:22:17-69
+38-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:22:25-66
+39
+40                <category android:name="android.intent.category.LAUNCHER" />
+40-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:23:17-77
+40-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:23:27-74
+41            </intent-filter>
+42        </activity>
+43        <activity
+43-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:27:9-87
+44            android:name="com.rentgo.app.activities.LoginActivity"
+44-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:27:19-59
+45            android:exported="false" />
+45-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:27:60-84
+46        <activity
+46-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:28:9-90
+47            android:name="com.rentgo.app.activities.RegisterActivity"
+47-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:28:19-62
+48            android:exported="false" />
+48-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:28:63-87
+49        <activity
+49-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:29:9-96
+50            android:name="com.rentgo.app.activities.ForgotPasswordActivity"
+50-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:29:19-68
+51            android:exported="false" />
+51-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:29:69-93
+52        <activity
+52-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:30:9-37:20
+53            android:name="com.rentgo.app.activities.PasswordResetConfirmActivity"
+53-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:30:19-74
+54            android:exported="true" >
+54-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:30:75-98
+55            <intent-filter>
+55-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:31:13-36:29
+56                <action android:name="android.intent.action.VIEW" />
+56-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:32:17-69
+56-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:32:25-66
+57
+58                <category android:name="android.intent.category.DEFAULT" />
+58-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:33:17-76
+58-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:33:27-73
+59                <category android:name="android.intent.category.BROWSABLE" />
+59-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:34:17-78
+59-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:34:27-75
+60
+61                <data
+61-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:35:17-79
+62                    android:host="password-reset"
+62-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:35:47-76
+63                    android:scheme="rentgo" />
+63-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:35:23-46
+64            </intent-filter>
+65        </activity>
+66        <activity
+66-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:38:9-86
+67            android:name="com.rentgo.app.activities.HomeActivity"
+67-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:38:19-58
+68            android:exported="false" />
+68-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:38:59-83
+69        <activity
+69-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:39:9-91
+70            android:name="com.rentgo.app.activities.CatalogueActivity"
+70-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:39:19-63
+71            android:exported="false" />
+71-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:39:64-88
+72        <activity
+72-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:40:9-95
+73            android:name="com.rentgo.app.activities.VehicleDetailActivity"
+73-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:40:19-67
+74            android:exported="false" />
+74-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:40:68-92
+75        <activity
+75-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:41:9-97
+76            android:name="com.rentgo.app.activities.ReservationFormActivity"
+76-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:41:19-69
+77            android:exported="false" />
+77-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:41:70-94
+78        <activity
+78-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:42:9-96
+79            android:name="com.rentgo.app.activities.MyReservationsActivity"
+79-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:42:19-68
+80            android:exported="false" />
+80-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:42:69-93
+81        <activity
+81-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:43:9-90
+82            android:name="com.rentgo.app.activities.CalendarActivity"
+82-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:43:19-62
+83            android:exported="false" />
+83-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:43:63-87
+84        <activity
+84-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:44:9-99
+85            android:name="com.rentgo.app.activities.ReservationDetailActivity"
+85-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:44:19-71
+86            android:exported="false" />
+86-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:44:72-96
+87        <activity
+87-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:45:9-89
+88            android:name="com.rentgo.app.activities.ProfileActivity"
+88-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:45:19-61
+89            android:exported="false" />
+89-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:45:62-86
+90        <activity
+90-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:46:9-93
+91            android:name="com.rentgo.app.activities.ProfileEditActivity"
+91-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:46:19-65
+92            android:exported="false" />
+92-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:46:66-90
+93        <activity
+93-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:48:9-87
+94            android:name="com.rentgo.app.admin.AdminLoginActivity"
+94-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:48:19-59
+95            android:exported="false" />
+95-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:48:60-84
+96        <activity
+96-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:49:9-91
+97            android:name="com.rentgo.app.admin.AdminDashboardActivity"
+97-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:49:19-63
+98            android:exported="false" />
+98-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:49:64-88
+99        <activity
+99-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:50:9-90
+100            android:name="com.rentgo.app.admin.AdminVehiclesActivity"
+100-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:50:19-62
+101            android:exported="false" />
+101-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:50:63-87
+102        <activity
+102-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:51:9-93
+103            android:name="com.rentgo.app.admin.AdminVehicleFormActivity"
+103-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:51:19-65
+104            android:exported="false" />
+104-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:51:66-90
+105        <activity
+105-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:52:9-88
+106            android:name="com.rentgo.app.admin.AdminPhotosActivity"
+106-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:52:19-60
+107            android:exported="false" />
+107-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:52:61-85
+108        <activity
+108-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:53:9-94
+109            android:name="com.rentgo.app.admin.AdminReservationsActivity"
+109-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:53:19-66
+110            android:exported="false" />
+110-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:53:67-91
+111        <activity
+111-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:54:9-90
+112            android:name="com.rentgo.app.admin.AdminCalendarActivity"
+112-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:54:19-62
+113            android:exported="false" />
+113-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:54:63-87
+114        <activity
+114-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:55:9-89
+115            android:name="com.rentgo.app.admin.AdminClientsActivity"
+115-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:55:19-61
+116            android:exported="false" />
+116-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:55:62-86
+117        <activity
+117-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:56:9-86
+118            android:name="com.rentgo.app.admin.AdminLogsActivity"
+118-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:56:19-58
+119            android:exported="false" />
+119-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:56:59-83
+120        <activity
+120-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:57:9-94
+121            android:name="com.rentgo.app.admin.AdminTransactionsActivity"
+121-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:57:19-66
+122            android:exported="false" />
+122-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:57:67-91
+123        <activity
+123-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:58:9-102
+124            android:name="com.rentgo.app.admin.AdminTechnicalMaintenanceActivity"
+124-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:58:19-74
+125            android:exported="false" />
+125-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:58:75-99
+126        <activity
+126-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:59:9-86
+127            android:name="com.rentgo.app.admin.AdminFuelActivity"
+127-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:59:19-58
+128            android:exported="false" />
+128-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:59:59-83
+129        <activity
+129-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:60:9-93
+130            android:name="com.rentgo.app.admin.AdminInspectionsActivity"
+130-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:60:19-65
+131            android:exported="false" />
+131-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:60:66-90
+132        <activity
+132-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:61:9-87
+133            android:name="com.rentgo.app.admin.AdminPartsActivity"
+133-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:61:19-59
+134            android:exported="false" />
+134-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:61:60-84
+135        <activity
+135-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:62:9-89
+136            android:name="com.rentgo.app.admin.AdminRepairsActivity"
+136-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:62:19-61
+137            android:exported="false" />
+137-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:62:62-86
+138        <activity
+138-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:63:9-91
+139            android:name="com.rentgo.app.admin.AdminAccidentsActivity"
+139-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:63:19-63
+140            android:exported="false" />
+140-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:63:64-88
+141        <activity
+141-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:64:9-100
+142            android:name="com.rentgo.app.admin.AdminTechnicalDashboardActivity"
+142-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:64:19-72
+143            android:exported="false" />
+143-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:64:73-97
+144        <activity
+144-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:65:9-87
+145            android:name="com.rentgo.app.admin.ClientInfoActivity"
+145-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:65:19-59
+146            android:exported="false" />
+146-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:65:60-84
+147        <activity
+147-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:66:9-89
+148            android:name="com.rentgo.app.admin.AdminRentalsActivity"
+148-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:66:19-61
+149            android:exported="false" />
+149-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:66:62-86
+150        <activity
+150-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:67:9-90
+151            android:name="com.rentgo.app.admin.AdminSettingsActivity"
+151-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:67:19-62
+152            android:exported="false" />
+152-->C:\Users\Admin\Downloads\projet_devmobile_rent_ag\android\app\src\main\AndroidManifest.xml:67:63-87
+153
+154        <provider
+154-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\061aa1b4584afb90d8d45613ef7cf7c1\transformed\emoji2-1.3.0\AndroidManifest.xml:24:9-32:20
+155            android:name="androidx.startup.InitializationProvider"
+155-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\061aa1b4584afb90d8d45613ef7cf7c1\transformed\emoji2-1.3.0\AndroidManifest.xml:25:13-67
+156            android:authorities="com.rentgo.app.androidx-startup"
+156-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\061aa1b4584afb90d8d45613ef7cf7c1\transformed\emoji2-1.3.0\AndroidManifest.xml:26:13-68
+157            android:exported="false" >
+157-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\061aa1b4584afb90d8d45613ef7cf7c1\transformed\emoji2-1.3.0\AndroidManifest.xml:27:13-37
+158            <meta-data
+158-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\061aa1b4584afb90d8d45613ef7cf7c1\transformed\emoji2-1.3.0\AndroidManifest.xml:29:13-31:52
+159                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+159-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\061aa1b4584afb90d8d45613ef7cf7c1\transformed\emoji2-1.3.0\AndroidManifest.xml:30:17-75
+160                android:value="androidx.startup" />
+160-->[androidx.emoji2:emoji2:1.3.0] C:\Users\Admin\.gradle\caches\8.9\transforms\061aa1b4584afb90d8d45613ef7cf7c1\transformed\emoji2-1.3.0\AndroidManifest.xml:31:17-49
+161            <meta-data
+161-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Admin\.gradle\caches\8.9\transforms\5847ab66ef65732d3542afd6d2149bd8\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:29:13-31:52
+162                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+162-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Admin\.gradle\caches\8.9\transforms\5847ab66ef65732d3542afd6d2149bd8\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:30:17-78
+163                android:value="androidx.startup" />
+163-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Admin\.gradle\caches\8.9\transforms\5847ab66ef65732d3542afd6d2149bd8\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:31:17-49
+164            <meta-data
+164-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+165                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+165-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+166                android:value="androidx.startup" />
+166-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+167        </provider>
+168
+169        <receiver
+169-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
+170            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+170-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
+171            android:directBootAware="false"
+171-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
+172            android:enabled="true"
+172-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
+173            android:exported="true"
+173-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
+174            android:permission="android.permission.DUMP" >
+174-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
+175            <intent-filter>
+175-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
+176                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+176-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
+176-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
+177            </intent-filter>
+178            <intent-filter>
+178-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
+179                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+179-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
+179-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
+180            </intent-filter>
+181            <intent-filter>
+181-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
+182                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+182-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
+182-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
+183            </intent-filter>
+184            <intent-filter>
+184-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
+185                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+185-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
+185-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\Admin\.gradle\caches\8.9\transforms\3196a5971547b5439914a08aeac7539b\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
+186            </intent-filter>
+187        </receiver>
+188    </application>
+189
+190</manifest>

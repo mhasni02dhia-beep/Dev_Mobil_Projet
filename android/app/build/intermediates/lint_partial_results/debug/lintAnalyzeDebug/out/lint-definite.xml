@@ -7,12 +7,12 @@
         message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
-            line="270"
+            line="275"
             column="99"
-            startOffset="12670"
-            endLine="270"
+            startOffset="12954"
+            endLine="275"
             endColumn="110"
-            endOffset="12681"/>
+            endOffset="12965"/>
     </incident>
 
     <incident
@@ -21,12 +21,12 @@
         message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
-            line="271"
+            line="276"
             column="54"
-            startOffset="12738"
-            endLine="271"
+            startOffset="13022"
+            endLine="276"
             endColumn="65"
-            endOffset="12749"/>
+            endOffset="13033"/>
     </incident>
 
     <incident
@@ -35,12 +35,12 @@
         message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
-            line="762"
+            line="767"
             column="74"
-            startOffset="38370"
-            endLine="762"
+            startOffset="38654"
+            endLine="767"
             endColumn="85"
-            endOffset="38381"/>
+            endOffset="38665"/>
     </incident>
 
     <incident
@@ -49,12 +49,12 @@
         message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
-            line="763"
+            line="768"
             column="76"
-            startOffset="38460"
-            endLine="763"
+            startOffset="38744"
+            endLine="768"
             endColumn="87"
-            endOffset="38471"/>
+            endOffset="38755"/>
     </incident>
 
     <incident
@@ -63,40 +63,12 @@
         message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
-            line="764"
+            line="769"
             column="76"
-            startOffset="38550"
-            endLine="764"
+            startOffset="38834"
+            endLine="769"
             endColumn="87"
-            endOffset="38561"/>
-    </incident>
-
-    <incident
-        id="DefaultLocale"
-        severity="warning"
-        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
-        <location
-            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
-            line="772"
-            column="59"
-            startOffset="39177"
-            endLine="772"
-            endColumn="70"
-            endOffset="39188"/>
-    </incident>
-
-    <incident
-        id="DefaultLocale"
-        severity="warning"
-        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
-        <location
-            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
-            line="774"
-            column="56"
-            startOffset="39339"
-            endLine="774"
-            endColumn="67"
-            endOffset="39350"/>
+            endOffset="38845"/>
     </incident>
 
     <incident
@@ -106,11 +78,39 @@
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
             line="777"
-            column="55"
-            startOffset="39578"
+            column="59"
+            startOffset="39461"
             endLine="777"
+            endColumn="70"
+            endOffset="39472"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="779"
+            column="56"
+            startOffset="39623"
+            endLine="779"
+            endColumn="67"
+            endOffset="39634"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="782"
+            column="55"
+            startOffset="39862"
+            endLine="782"
             endColumn="66"
-            endOffset="39589"/>
+            endOffset="39873"/>
     </incident>
 
     <incident
@@ -119,12 +119,12 @@
         message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
-            line="796"
+            line="801"
             column="46"
-            startOffset="40496"
-            endLine="796"
+            startOffset="40780"
+            endLine="801"
             endColumn="57"
-            endOffset="40507"/>
+            endOffset="40791"/>
     </incident>
 
     <incident
@@ -133,12 +133,12 @@
         message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
-            line="803"
+            line="808"
             column="47"
-            startOffset="41110"
-            endLine="803"
+            startOffset="41394"
+            endLine="808"
             endColumn="58"
-            endOffset="41121"/>
+            endOffset="41405"/>
     </incident>
 
     <incident
@@ -147,12 +147,12 @@
         message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
-            line="942"
+            line="947"
             column="76"
-            startOffset="48245"
-            endLine="942"
+            startOffset="48529"
+            endLine="947"
             endColumn="87"
-            endOffset="48256"/>
+            endOffset="48540"/>
     </incident>
 
     <incident
@@ -161,12 +161,152 @@
         message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
-            line="954"
+            line="959"
             column="96"
-            startOffset="49253"
-            endLine="954"
+            startOffset="49537"
+            endLine="959"
             endColumn="107"
-            endOffset="49264"/>
+            endOffset="49548"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="1219"
+            column="76"
+            startOffset="62823"
+            endLine="1219"
+            endColumn="87"
+            endOffset="62834"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="1233"
+            column="137"
+            startOffset="64174"
+            endLine="1233"
+            endColumn="148"
+            endOffset="64185"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="1363"
+            column="76"
+            startOffset="78051"
+            endLine="1363"
+            endColumn="87"
+            endOffset="78062"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="1368"
+            column="199"
+            startOffset="78747"
+            endLine="1368"
+            endColumn="210"
+            endOffset="78758"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="1449"
+            column="214"
+            startOffset="92253"
+            endLine="1449"
+            endColumn="225"
+            endOffset="92264"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="1451"
+            column="294"
+            startOffset="92779"
+            endLine="1451"
+            endColumn="305"
+            endOffset="92790"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="1495"
+            column="394"
+            startOffset="104418"
+            endLine="1495"
+            endColumn="405"
+            endOffset="104429"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="1495"
+            column="983"
+            startOffset="105007"
+            endLine="1495"
+            endColumn="994"
+            endOffset="105018"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="1536"
+            column="564"
+            startOffset="119098"
+            endLine="1536"
+            endColumn="575"
+            endOffset="119109"/>
+    </incident>
+
+    <incident
+        id="DefaultLocale"
+        severity="warning"
+        message="Implicitly using the default locale is a common source of bugs: Use `toLowerCase(Locale)` instead. For strings meant to be internal use `Locale.ROOT`, otherwise `Locale.getDefault()`.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/local/LocalRentGoApi.java"
+            line="1536"
+            column="1210"
+            startOffset="119744"
+            endLine="1536"
+            endColumn="1221"
+            endOffset="119755"/>
     </incident>
 
     <incident
@@ -200,6 +340,34 @@
             endLine="122"
             endColumn="94"
             endOffset="4645"/>
+    </incident>
+
+    <incident
+        id="UseSwitchCompatOrMaterialCode"
+        severity="warning"
+        message="Use `SwitchCompat` from AppCompat or `MaterialSwitch` from Material library">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminFuelActivity.java"
+            line="36"
+            column="1323"
+            startOffset="5567"
+            endLine="36"
+            endColumn="1352"
+            endOffset="5596"/>
+    </incident>
+
+    <incident
+        id="UseSwitchCompatOrMaterialCode"
+        severity="warning"
+        message="Use `SwitchCompat` from AppCompat or `MaterialSwitch` from Material library">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminRepairsActivity.java"
+            line="46"
+            column="2105"
+            startOffset="6948"
+            endLine="46"
+            endColumn="2141"
+            endOffset="6984"/>
     </incident>
 
     <incident
@@ -994,6 +1162,48 @@
         severity="warning"
         message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
         <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_dashboard.xml"
+            line="2"
+            column="172"
+            startOffset="210"
+            endLine="2"
+            endColumn="210"
+            endOffset="248"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_list.xml"
+            line="2"
+            column="238"
+            startOffset="276"
+            endLine="2"
+            endColumn="276"
+            endOffset="314"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_maintenance.xml"
+            line="2"
+            column="172"
+            startOffset="210"
+            endLine="2"
+            endColumn="210"
+            endOffset="248"/>
+    </incident>
+
+    <incident
+        id="Overdraw"
+        severity="warning"
+        message="Possible overdraw: Root element paints background `@color/background` with a theme that also paints a background (inferred theme is `@style/Theme.RentGo`)">
+        <location
             file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_transactions.xml"
             line="7"
             column="5"
@@ -1293,6 +1503,48 @@
         severity="warning"
         message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
         <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminAccidentsActivity.java"
+            line="41"
+            column="281"
+            startOffset="2482"
+            endLine="41"
+            endColumn="369"
+            endOffset="2570"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminAccidentsActivity.java"
+            line="41"
+            column="296"
+            startOffset="2497"
+            endLine="41"
+            endColumn="369"
+            endOffset="2570"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminAccidentsActivity.java"
+            line="44"
+            column="629"
+            startOffset="4977"
+            endLine="44"
+            endColumn="657"
+            endOffset="5005"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminCalendarActivity.java"
             line="255"
             column="31"
@@ -1322,12 +1574,208 @@
         message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminDashboardActivity.java"
-            line="170"
+            line="172"
             column="21"
-            startOffset="7718"
-            endLine="171"
+            startOffset="7878"
+            endLine="173"
             endColumn="71"
-            endOffset="7839"/>
+            endOffset="7999"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminFuelActivity.java"
+            line="33"
+            column="486"
+            startOffset="2389"
+            endLine="33"
+            endColumn="622"
+            endOffset="2525"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminFuelActivity.java"
+            line="33"
+            column="486"
+            startOffset="2389"
+            endLine="33"
+            endColumn="499"
+            endOffset="2402"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminFuelActivity.java"
+            line="33"
+            column="557"
+            startOffset="2460"
+            endLine="33"
+            endColumn="622"
+            endOffset="2525"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminFuelActivity.java"
+            line="33"
+            column="651"
+            startOffset="2554"
+            endLine="33"
+            endColumn="676"
+            endOffset="2579"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminFuelActivity.java"
+            line="36"
+            column="1365"
+            startOffset="5609"
+            endLine="36"
+            endColumn="1380"
+            endOffset="5624"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminInspectionsActivity.java"
+            line="41"
+            column="294"
+            startOffset="2794"
+            endLine="41"
+            endColumn="389"
+            endOffset="2889"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminInspectionsActivity.java"
+            line="41"
+            column="309"
+            startOffset="2809"
+            endLine="41"
+            endColumn="389"
+            endOffset="2889"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminPartsActivity.java"
+            line="30"
+            column="439"
+            startOffset="2317"
+            endLine="30"
+            endColumn="591"
+            endOffset="2469"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminPartsActivity.java"
+            line="30"
+            column="439"
+            startOffset="2317"
+            endLine="30"
+            endColumn="466"
+            endOffset="2344"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminPartsActivity.java"
+            line="30"
+            column="543"
+            startOffset="2421"
+            endLine="30"
+            endColumn="591"
+            endOffset="2469"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminPartsActivity.java"
+            line="30"
+            column="618"
+            startOffset="2496"
+            endLine="30"
+            endColumn="638"
+            endOffset="2516"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminRepairsActivity.java"
+            line="42"
+            column="277"
+            startOffset="2460"
+            endLine="42"
+            endColumn="356"
+            endOffset="2539"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminRepairsActivity.java"
+            line="42"
+            column="292"
+            startOffset="2475"
+            endLine="42"
+            endColumn="356"
+            endOffset="2539"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminRepairsActivity.java"
+            line="46"
+            column="2161"
+            startOffset="7004"
+            endLine="46"
+            endColumn="2197"
+            endOffset="7040"/>
     </incident>
 
     <incident
@@ -1342,6 +1790,160 @@
             endLine="59"
             endColumn="72"
             endOffset="2336"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminTechnicalDashboardActivity.java"
+            line="22"
+            column="382"
+            startOffset="1348"
+            endLine="22"
+            endColumn="554"
+            endOffset="1520"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminTechnicalDashboardActivity.java"
+            line="22"
+            column="382"
+            startOffset="1348"
+            endLine="22"
+            endColumn="401"
+            endOffset="1367"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminTechnicalDashboardActivity.java"
+            line="23"
+            column="132"
+            startOffset="1672"
+            endLine="23"
+            endColumn="424"
+            endOffset="1964"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminTechnicalDashboardActivity.java"
+            line="23"
+            column="132"
+            startOffset="1672"
+            endLine="23"
+            endColumn="151"
+            endOffset="1691"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminTechnicalDashboardActivity.java"
+            line="23"
+            column="171"
+            startOffset="1711"
+            endLine="23"
+            endColumn="193"
+            endOffset="1733"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminTechnicalDashboardActivity.java"
+            line="23"
+            column="216"
+            startOffset="1756"
+            endLine="23"
+            endColumn="238"
+            endOffset="1778"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminTechnicalDashboardActivity.java"
+            line="23"
+            column="262"
+            startOffset="1802"
+            endLine="23"
+            endColumn="283"
+            endOffset="1823"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminTechnicalDashboardActivity.java"
+            line="23"
+            column="306"
+            startOffset="1846"
+            endLine="23"
+            endColumn="323"
+            endOffset="1863"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminTechnicalDashboardActivity.java"
+            line="23"
+            column="347"
+            startOffset="1887"
+            endLine="23"
+            endColumn="370"
+            endOffset="1910"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="String literal in `setText` can not be translated. Use Android resources instead.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminTechnicalDashboardActivity.java"
+            line="23"
+            column="388"
+            startOffset="1928"
+            endLine="23"
+            endColumn="406"
+            endOffset="1946"/>
+    </incident>
+
+    <incident
+        id="SetTextI18n"
+        severity="warning"
+        message="Do not concatenate text displayed with `setText`. Use resource string with placeholders.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/rentgo/app/admin/AdminTechnicalDashboardActivity.java"
+            line="24"
+            column="96"
+            startOffset="3352"
+            endLine="24"
+            endColumn="144"
+            endOffset="3400"/>
     </incident>
 
     <incident
@@ -1655,15 +2257,239 @@
     <incident
         id="HardcodedText"
         severity="warning"
+        message="Hardcoded string &quot;GESTION TECHNIQUE ET MAINTENANCE&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_dashboard.xml"
+            line="50"
+            column="17"
+            startOffset="2094"
+            endLine="50"
+            endColumn="64"
+            endOffset="2141"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
         message="Hardcoded string &quot;Gestion des clients&quot;, should use `@string` resource">
         <location
             file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_dashboard.xml"
-            line="210"
+            line="218"
             column="17"
-            startOffset="9858"
-            endLine="210"
+            startOffset="10255"
+            endLine="218"
             endColumn="51"
-            endOffset="9892"/>
+            endOffset="10289"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Tableau de bord technique&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_dashboard.xml"
+            line="4"
+            column="205"
+            startOffset="596"
+            endLine="4"
+            endColumn="246"
+            endOffset="637"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Rafraîchir + rapports réels&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_dashboard.xml"
+            line="5"
+            column="162"
+            startOffset="802"
+            endLine="5"
+            endColumn="204"
+            endOffset="844"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Dépenses par mois&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_dashboard.xml"
+            line="9"
+            column="116"
+            startOffset="2038"
+            endLine="9"
+            endColumn="148"
+            endOffset="2070"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Dépenses par véhicule&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_dashboard.xml"
+            line="10"
+            column="84"
+            startOffset="2368"
+            endLine="10"
+            endColumn="120"
+            endOffset="2404"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Consommation de carburant + coût des réparations + accidents&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_dashboard.xml"
+            line="11"
+            column="84"
+            startOffset="2704"
+            endLine="11"
+            endColumn="159"
+            endOffset="2779"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Ajouter&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_list.xml"
+            line="8"
+            column="171"
+            startOffset="1337"
+            endLine="8"
+            endColumn="193"
+            endOffset="1359"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Vérifier les alertes&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_list.xml"
+            line="9"
+            column="248"
+            startOffset="1610"
+            endLine="9"
+            endColumn="283"
+            endOffset="1645"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;GESTION TECHNIQUE ET MAINTENANCE&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_maintenance.xml"
+            line="4"
+            column="92"
+            startOffset="487"
+            endLine="4"
+            endColumn="139"
+            endOffset="534"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Carburant, visites, pièces, pannes, accidents, rapports. Données réelles uniquement.&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_maintenance.xml"
+            line="5"
+            column="123"
+            startOffset="723"
+            endLine="5"
+            endColumn="222"
+            endOffset="822"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;1. Gestion du carburant&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_maintenance.xml"
+            line="6"
+            column="200"
+            startOffset="1088"
+            endLine="6"
+            endColumn="238"
+            endOffset="1126"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;2. Visites techniques&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_maintenance.xml"
+            line="7"
+            column="251"
+            startOffset="1380"
+            endLine="7"
+            endColumn="287"
+            endOffset="1416"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;3. Pièces de rechange&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_maintenance.xml"
+            line="8"
+            column="245"
+            startOffset="1664"
+            endLine="8"
+            endColumn="281"
+            endOffset="1700"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;4. Pannes et réparations&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_maintenance.xml"
+            line="9"
+            column="247"
+            startOffset="1950"
+            endLine="9"
+            endColumn="286"
+            endOffset="1989"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;5. Accidents&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_maintenance.xml"
+            line="10"
+            column="249"
+            startOffset="2241"
+            endLine="10"
+            endColumn="276"
+            endOffset="2268"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;6. Tableau de bord et rapports&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/activity_admin_technical_maintenance.xml"
+            line="11"
+            column="249"
+            startOffset="2520"
+            endLine="11"
+            endColumn="294"
+            endOffset="2565"/>
     </incident>
 
     <incident
@@ -2042,6 +2868,48 @@
             endLine="54"
             endColumn="40"
             endOffset="2325"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Modifier&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/item_technical_card.xml"
+            line="13"
+            column="230"
+            startOffset="1998"
+            endLine="13"
+            endColumn="253"
+            endOffset="2021"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Ajouter&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/item_technical_card.xml"
+            line="14"
+            column="231"
+            startOffset="2255"
+            endLine="14"
+            endColumn="253"
+            endOffset="2277"/>
+    </incident>
+
+    <incident
+        id="HardcodedText"
+        severity="warning"
+        message="Hardcoded string &quot;Supprimer&quot;, should use `@string` resource">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*resDir*0}/layout/item_technical_card.xml"
+            line="15"
+            column="232"
+            startOffset="2512"
+            endLine="15"
+            endColumn="256"
+            endOffset="2536"/>
     </incident>
 
 </incidents>

@@ -28,6 +28,7 @@
         android:networkSecurityConfig="@xml/network_security_config"
         android:roundIcon="@drawable/ic_launcher_foreground"
         android:supportsRtl="true"
+        android:testOnly="true"
         android:theme="@style/Theme.RentGo"
         android:usesCleartextTraffic="true" >
         <activity
@@ -118,6 +119,27 @@
             android:exported="false" />
         <activity
             android:name="com.rentgo.app.admin.AdminTransactionsActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.rentgo.app.admin.AdminTechnicalMaintenanceActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.rentgo.app.admin.AdminFuelActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.rentgo.app.admin.AdminInspectionsActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.rentgo.app.admin.AdminPartsActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.rentgo.app.admin.AdminRepairsActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.rentgo.app.admin.AdminAccidentsActivity"
+            android:exported="false" />
+        <activity
+            android:name="com.rentgo.app.admin.AdminTechnicalDashboardActivity"
             android:exported="false" />
         <activity
             android:name="com.rentgo.app.admin.ClientInfoActivity"

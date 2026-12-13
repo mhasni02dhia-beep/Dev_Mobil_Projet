@@ -79,6 +79,8 @@ public class AdminDashboardActivity extends AppCompatActivity {
                 startActivity(new Intent(this, AdminLogsActivity.class)));
         findViewById(R.id.btnAdminTransactions).setOnClickListener(v ->
                 startActivity(new Intent(this, AdminTransactionsActivity.class)));
+        findViewById(R.id.btnAdminTechnical).setOnClickListener(v ->
+                startActivity(new Intent(this, AdminTechnicalMaintenanceActivity.class)));
         findViewById(R.id.btnAdminSettings).setOnClickListener(v ->
                 startActivity(new Intent(this, AdminSettingsActivity.class)));
         findViewById(R.id.btnAddVehicle).setOnClickListener(v ->

@@ -17,6 +17,7 @@ import com.rentgo.app.models.RegisterRequest;
 import com.rentgo.app.models.Rental;
 import com.rentgo.app.models.Reservation;
 import com.rentgo.app.models.ReservationRequest;
+import com.rentgo.app.models.TechnicalModels;
 import com.rentgo.app.models.User;
 import com.rentgo.app.models.Vehicle;
 import com.rentgo.app.models.VehicleImage;
@@ -188,4 +189,94 @@ public interface RentGoApi {
     // ---------- Notifications ----------
     @GET("notifications/")
     Call<List<AppNotification>> notifications();
+
+    // ---------- Gestion technique et maintenance ----------
+    @GET("admin/technical/fuel/")
+    Call<List<TechnicalModels.FuelRecord>> technicalFuel(@QueryMap Map<String, String> filters);
+    @POST("admin/technical/fuel/")
+    Call<TechnicalModels.FuelRecord> technicalFuelCreate(@Body Map<String, Object> body);
+    @PATCH("admin/technical/fuel/{id}/")
+    Call<TechnicalModels.FuelRecord> technicalFuelUpdate(@Path("id") int id, @Body Map<String, Object> patch);
+    @DELETE("admin/technical/fuel/{id}/")
+    Call<Void> technicalFuelDelete(@Path("id") int id);
+    @GET("admin/technical/fuel/statistics/")
+    Call<java.util.Map<String, Object>> technicalFuelStatistics(@QueryMap Map<String, String> filters);
+    @GET("admin/technical/fuel/monthly/")
+    Call<List<java.util.Map<String, Object>>> technicalFuelMonthly();
+
+    @GET("admin/technical/inspections/")
+    Call<List<TechnicalModels.TechnicalInspection>> technicalInspections(@QueryMap Map<String, String> filters);
+    @POST("admin/technical/inspections/")
+    Call<TechnicalModels.TechnicalInspection> technicalInspectionCreate(@Body Map<String, Object> body);
+    @PATCH("admin/technical/inspections/{id}/")
+    Call<TechnicalModels.TechnicalInspection> technicalInspectionUpdate(@Path("id") int id, @Body Map<String, Object> patch);
+    @DELETE("admin/technical/inspections/{id}/")
+    Call<Void> technicalInspectionDelete(@Path("id") int id);
+    @POST("admin/technical/inspections/scan-alerts/")
+    Call<java.util.Map<String, Object>> technicalInspectionScanAlerts(@Body Map<String, Object> body);
+    @Multipart
+    @POST("admin/technical/inspections/{id}/attachments/")
+    Call<List<TechnicalModels.InspectionAttachment>> technicalInspectionAttachmentUpload(
+            @Path("id") int id, @Part MultipartBody.Part file, @Part("kind") String kind);
+    @DELETE("admin/technical/inspections/{id}/attachments/{attachmentId}/")
+    Call<Void> technicalInspectionAttachmentDelete(@Path("id") int id, @Path("attachmentId") int attachmentId);
+
+    @GET("admin/technical/parts/")
+    Call<List<TechnicalModels.SparePart>> technicalParts(@QueryMap Map<String, String> filters);
+    @POST("admin/technical/parts/")
+    Call<TechnicalModels.SparePart> technicalPartCreate(@Body Map<String, Object> body);
+    @PATCH("admin/technical/parts/{id}/")
+    Call<TechnicalModels.SparePart> technicalPartUpdate(@Path("id") int id, @Body Map<String, Object> patch);
+    @DELETE("admin/technical/parts/{id}/")
+    Call<Void> technicalPartDelete(@Path("id") int id);
+    @POST("admin/technical/parts/{id}/stock-in/")
+    Call<TechnicalModels.StockMovement> technicalStockIn(@Path("id") int id, @Body Map<String, Object> body);
+    @POST("admin/technical/parts/{id}/stock-out/")
+    Call<TechnicalModels.StockMovement> technicalStockOut(@Path("id") int id, @Body Map<String, Object> body);
+    @GET("admin/technical/parts/stock-movements/")
+    Call<List<TechnicalModels.StockMovement>> technicalStockMovements(@QueryMap Map<String, String> filters);
+    @GET("admin/technical/parts/low-stock/")
+    Call<List<TechnicalModels.SparePart>> technicalLowStock();
+    @GET("admin/technical/parts/stock-value/")
+    Call<java.util.Map<String, Object>> technicalStockValue();
+
+    @GET("admin/technical/repairs/")
+    Call<List<TechnicalModels.Repair>> technicalRepairs(@QueryMap Map<String, String> filters);
+    @POST("admin/technical/repairs/")
+    Call<TechnicalModels.Repair> technicalRepairCreate(@Body Map<String, Object> body);
+    @PATCH("admin/technical/repairs/{id}/")
+    Call<TechnicalModels.Repair> technicalRepairUpdate(@Path("id") int id, @Body Map<String, Object> patch);
+    @DELETE("admin/technical/repairs/{id}/")
+    Call<Void> technicalRepairDelete(@Path("id") int id);
+    @POST("admin/technical/repairs/{id}/add-part/")
+    Call<TechnicalModels.Repair> technicalRepairAddPart(@Path("id") int id, @Body Map<String, Object> body);
+    @POST("admin/technical/repairs/{id}/assign-garage/")
+    Call<TechnicalModels.Repair> technicalRepairAssignGarage(@Path("id") int id, @Body Map<String, Object> body);
+    @POST("admin/technical/repairs/{id}/mark-unavailable/")
+    Call<TechnicalModels.Repair> technicalRepairMarkUnavailable(@Path("id") int id, @Body Map<String, Object> body);
+    @Multipart
+    @POST("admin/technical/repairs/{id}/attachments/")
+    Call<List<TechnicalModels.RepairAttachment>> technicalRepairAttachmentUpload(@Path("id") int id, @Part MultipartBody.Part file);
+    @DELETE("admin/technical/repairs/{id}/attachments/{attachmentId}/")
+    Call<Void> technicalRepairAttachmentDelete(@Path("id") int id, @Path("attachmentId") int attachmentId);
+
+    @GET("admin/technical/accidents/")
+    Call<List<TechnicalModels.Accident>> technicalAccidents(@QueryMap Map<String, String> filters);
+    @POST("admin/technical/accidents/")
+    Call<TechnicalModels.Accident> technicalAccidentCreate(@Body Map<String, Object> body);
+    @PATCH("admin/technical/accidents/{id}/")
+    Call<TechnicalModels.Accident> technicalAccidentUpdate(@Path("id") int id, @Body Map<String, Object> patch);
+    @DELETE("admin/technical/accidents/{id}/")
+    Call<Void> technicalAccidentDelete(@Path("id") int id);
+    @Multipart
+    @POST("admin/technical/accidents/{id}/attachments/")
+    Call<List<TechnicalModels.AccidentAttachment>> technicalAccidentAttachmentUpload(
+            @Path("id") int id, @Part MultipartBody.Part file, @Part("kind") String kind);
+    @DELETE("admin/technical/accidents/{id}/attachments/{attachmentId}/")
+    Call<Void> technicalAccidentAttachmentDelete(@Path("id") int id, @Path("attachmentId") int attachmentId);
+
+    @GET("admin/technical-dashboard/")
+    Call<TechnicalModels.Dashboard> technicalDashboard();
+    @GET("admin/technical-reports/")
+    Call<java.util.Map<String, Object>> technicalReports();
 }

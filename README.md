@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # RentGo V3 — Location de voitures (une seule agence, Tunisie)
 
 Application Android **Java + XML** connectée à un backend **Django REST Framework**.  
@@ -182,7 +181,8 @@ Détails : [`docs/COMPTES_DEMO.md`](docs/COMPTES_DEMO.md).
 
 ## 7. Tests et documentation
 
-- Tests backend : `python manage.py test agency reservations accounts rentals vehicles --verbosity 1` (**37 tests OK**).
+- Tests backend : `python manage.py test agency reservations accounts rentals vehicles notifications technical_maintenance --verbosity 1` (**52 tests OK**, dont 10 techniques).
+- Tests JVM Android : `cd android; .\gradlew.bat testDebugUnitTest --no-daemon --console=plain` (`TechnicalReportingTest` 3 + `ApiClientErrorMessageTest` 2, 5/5).
 - Contrôle API : `python smoke_api.py`.
 - Build Android : `cd android; .\gradlew.bat assembleDebug --no-daemon --console=plain`.
 - Lint Android : `cd android; .\gradlew.bat lint --no-daemon --console=plain` (aucune erreur ; warnings de qualité restants).
@@ -191,7 +191,7 @@ Détails : [`docs/COMPTES_DEMO.md`](docs/COMPTES_DEMO.md).
 - Scénarios : [`docs/TESTS.md`](docs/TESTS.md).
 - Design : [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md), maquettes : [`docs/MAQUETTES.md`](docs/MAQUETTES.md) et [`docs/MAQUETTES_CALENDAR.md`](docs/MAQUETTES_CALENDAR.md).
 
-Résultats vérifiés lors du développement V3 : **37/37 tests backend OK**, **build Android `assembleDebug` OK**, **lint Android OK (no errors)**, `smoke_api.py` OK, installation debug APK + lancement + runtime admin/Mode sombre sur `Small_Phone_API_35`. Inspection par pixels, petits écrans, téléphone physique et SMTP production restent non vérifiés.
+Résultats vérifiés lors du développement V3 : **52/52 tests backend OK** (dont 10 techniques), **build Android `assembleDebug` OK**, **`testDebugUnitTest` 5/5**, **lint Android OK (0 erreur, 318 warnings)**, `smoke_api.py` OK, installation debug APK + lancement + runtime admin / AGENCE / client / Mode sombre sur `Small_Phone_API_35`. Inspection par pixels, petits écrans, téléphone physique et SMTP production restent non vérifiés. APK debug `7901653` octets, SHA-256 `F9D62F79F5A935D2F4C84FDD548396D951D8E24BF881854ECD493C03007A014B`.
 
 ---
 
@@ -201,6 +201,13 @@ Résultats vérifiés lors du développement V3 : **37/37 tests backend OK**, **
 - Les photos de démonstration sont générées automatiquement et doivent être remplacées par de vraies photos de l'agence.
 - Les notifications sont exposées par API mais pas affichées dans un écran dédié côté Android (les actions métier affichent des messages).
 - `ALLOWED_HOSTS` et `DEBUG=True` sont configurés pour le développement local uniquement.
-=======
-# Dev_Mobil_Projet
->>>>>>> b02316c400ea64e12467ab5a76100bc598eca2ea
+
+---
+
+## Gestion technique et maintenance (ajout RentGo V3)
+
+Six sous-modules **ADMIN + AGENCE** : carburant Litres/kWh + plein/partiel + coûts + statistiques + consommation plein complet, visites `VALIDE` / `EXPIRE` / `REFUSE` / `A_REVOIR` + expiration + alertes 30/15/7 + pièces jointes, pièces + stock `IN` / `OUT` + no-overdraw + traçabilité, pannes `DECLARED` / `DIAGNOSIS` / `IN_REPAIR` / `WAITING_PARTS` / `REPAIRED` / `CLOSED` + pièces + garage + coûts + `mark-unavailable`, accidents `DECLARED` / `INSURANCE_PENDING` / `UNDER_REVIEW` / `IN_REPAIR` / `REPAIRED` / `CLOSED` + assurance + dégâts + photos avant/après + documents, dashboard + rapports. `CLIENT` refusé; `AGENCE` `Vehicle.owner` + `SparePart.owner`. 
+
+Point d'entrée `btnAdminTechnical`. Backend `technical_maintenance`, migration `technical_maintenance.0001_initial`, `python manage.py migrate`. Offline SQLite `rentgo_local.sqlite` / `rentgo_state` ajouts `technicalFuel`, `technicalInspections`, `technicalParts`, `stockMovements`, `repairParts`, `technicalRepairs`, `technicalAccidents`, `inspectionAttachments`, `repairAttachments`, `accidentAttachments`, `nextTechnicalId`, `event_key`, `event_type`; **aucune synchronisation Django ↔ Offline**. 
+
+Commandes + endpoints + statuts + tested / pending + APK : [`docs/RENTGO_TECHNICAL_MAINTENANCE.md`](docs/RENTGO_TECHNICAL_MAINTENANCE.md). APK debug `android/app/build/outputs/apk/debug/app-debug.apk`. `DT`, `JJ/MM/AAAA`, `+216`, `RG-XXXXXX`, `[start_date,end_date)`. Conflits `CONFIRMED` / `IN_PROGRESS` : `409` + confirmation explicite `force=true`; aucune réservation modifiée; explicit unavailable `Vehicle.is_active=false`. Aucune donnée inventée.

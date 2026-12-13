@@ -55,6 +55,13 @@
         <activity android:name=".admin.AdminClientsActivity" android:exported="false" />
         <activity android:name=".admin.AdminLogsActivity" android:exported="false" />
         <activity android:name=".admin.AdminTransactionsActivity" android:exported="false" />
+        <activity android:name=".admin.AdminTechnicalMaintenanceActivity" android:exported="false" />
+        <activity android:name=".admin.AdminFuelActivity" android:exported="false" />
+        <activity android:name=".admin.AdminInspectionsActivity" android:exported="false" />
+        <activity android:name=".admin.AdminPartsActivity" android:exported="false" />
+        <activity android:name=".admin.AdminRepairsActivity" android:exported="false" />
+        <activity android:name=".admin.AdminAccidentsActivity" android:exported="false" />
+        <activity android:name=".admin.AdminTechnicalDashboardActivity" android:exported="false" />
         <activity android:name=".admin.ClientInfoActivity" android:exported="false" />
         <activity android:name=".admin.AdminRentalsActivity" android:exported="false" />
         <activity android:name=".admin.AdminSettingsActivity" android:exported="false" />
