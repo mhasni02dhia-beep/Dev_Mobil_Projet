@@ -41,11 +41,20 @@ Le système vérifie automatiquement qu'une voiture n'est pas déjà réservée 
 
 ```mermaid
 flowchart LR
-    C["👤 Client ou invité"] --> A(("RentGo"))
-    A --> G["🏢 Agence"]
-    C -.- C1["Consulter le catalogue<br/>Simuler et réserver<br/>Suivre ses réservations"]
-    G -.- G1["Gérer les voitures<br/>Accepter ou refuser<br/>Démarrer et clôturer une location"]
+    C["👤 Client ou invité"] --> R(("RentGo"))
+    A["🏢 Agence"] --> R
+    AD["🛠️ Administrateur"] --> R
+    R --> C1["Consulter les voitures<br/>Estimer et réserver<br/>Suivre ses demandes"]
+    R --> A1["Gérer les véhicules<br/>Traiter les réservations<br/>Suivre les locations<br/>Gérer la maintenance"]
+    R --> AD1["Gérer l'activité<br/>Consulter les indicateurs<br/>Gérer les paramètres"]
 ```
+
+- **Client :** possède un compte et accède à ses propres réservations.
+- **Invité :** peut envoyer une demande sans créer de compte. Une référence et un code secret lui permettent de retrouver sa réservation.
+- **Agence (`AGENCE`) :** gère ses véhicules et les opérations qui concernent sa flotte.
+- **Administrateur (`ADMIN`) :** dispose des fonctions d'administration de l'agence.
+
+Les permissions sont contrôlées côté serveur en mode Django. L'application ne peut pas transformer elle-même un compte client en administrateur.
 
 ## 🔄 La vie d'une réservation
 
@@ -59,13 +68,13 @@ flowchart LR
 
 | Étape | Ce qui se passe |
 |---|---|
-| **En attente** | Le client envoie sa demande |
-| **Confirmée** | L'agence accepte |
-| **En cours** | La voiture est remise au client |
-| **Terminée** | Le retour est enregistré |
-| **Refusée** | L'agence refuse, avec un motif |
-| **Annulée** | Le client annule sa demande |
-| **Expirée** | L'agence n'a pas répondu à temps |
+| **En attente (`PENDING`)** | Le client envoie sa demande. Elle doit être traitée par l'agence. |
+| **Confirmée (`CONFIRMED`)** | L'agence accepte la demande après vérification de la disponibilité. |
+| **En cours (`IN_PROGRESS`)** | La voiture est remise au client et la location démarre. |
+| **Terminée (`COMPLETED`)** | Le retour du véhicule est enregistré. |
+| **Refusée (`REJECTED`)** | L'agence refuse la demande, avec une note éventuelle. |
+| **Annulée (`CANCELLED`)** | La demande est annulée selon les règles prévues. |
+| **Expirée** | La demande en attente dépasse le délai de réponse configuré. |
 
 ## 🇹🇳 Pensé pour la Tunisie
 
